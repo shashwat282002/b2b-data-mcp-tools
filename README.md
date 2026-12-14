@@ -14,10 +14,10 @@ Most web data pipelines burn budget on headless Chrome instances, residential pr
 
 | Tool / Actor Slug | Our Price | Typical Store Incumbent | Core Output & Zero-Charge Guarantee |
 | :--- | :---: | :---: | :--- |
-| **`shashwatbindal/b2b-website-contact-email-verifier`** | **`$1.20 / 1k`** | `$2.00 – $12.00 / 1k` (stacked events) | Ranked `bestEmail`, `/team` decision-makers, E.164 phones, 65+ B2B tech-stack tags, `llms.txt`, people email pattern finder, live DNS MX/SPF/DMARC grades (`A–F`). **`$0` on unreachable domains.** |
-| **`shashwatbindal/unified-ats-jobs-hiring-leads`** | **`$1.50 / 1k`** | `$6.30 – $12.00 / 1k` | 10 public ATS JSON/XML APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, BreezyHR, Pinpoint, Personio, Rippling), disclosed USD salaries, 40+ tech tags, `hiringSurgeScore`, stateful `onlyNewOrChanged` delta mode. **`$0` board-check fee.** |
+| **`shashwatbindal/b2b-website-contact-email-verifier`** | **`$1.20 / 1k`** | `$2.00 – $12.00 / 1k` (stacked events) | Ranked `bestEmail`, `/team` + JSON-LD founder titles, up to 6 socials (`sameAs`), E.164 phones, HTTP-header + SPF/HTML tech stack (28–33+ live tools on SaaS sites; 65+ signatures), `llms.txt`, people email pattern finder, live DNS MX/SPF/DMARC grades (`A–F`). **`$0` on unreachable domains.** |
+| **`shashwatbindal/unified-ats-jobs-hiring-leads`** | **`$1.50 / 1k`** | `$6.30 – $12.00 / 1k` | 12 public ATS JSON/XML APIs (**Greenhouse, Ashby, Lever, Workday CXS, Teamtailor, SmartRecruiters, Workable, Recruitee, BreezyHR, Pinpoint, Personio, Rippling**), disclosed USD salaries, 40+ tech tags, `hiringSurgeScore`, stateful `onlyNewOrChanged` delta mode. **`$0` board-check fee.** |
 | **`shashwatbindal/google-news-rss-markdown-feed`** | **`$1.00 / 1k`** (`+$0.50` MD) | `$3.75 – $4.00+ / 1k` | Breaks Google's 100-item RSS cap via date-window slicing, **`$0` canonical URL decoding**, multi-region matrix (`US:en`, `GB:en`, `IN:en`, `DE:de`), clean Markdown + `markdownChunks` for RAG, tickers, and hourly dedup (`onlyNewArticles`). |
-| **`shashwatbindal/shopify-store-catalog-intelligence`** | **`$1.60 / 1k`** stores<br>**`$0.60 / 1k`** SKUs | `$5.00 – $5.79 / 1k` | Verifies Shopify & Shopify Plus, inspects homepage + sample `/products/{handle}` + `/sitemap.xml` to detect 62 apps (`requireApps` / `excludeApps`), themes, SKU variants, and MX-checked emails. **`$0` on non-Shopify or filtered stores.** |
+| **`shashwatbindal/shopify-store-catalog-intelligence`** | **`$1.60 / 1k`** stores<br>**`$0.60 / 1k`** SKUs | `$5.00 – $5.79 / 1k` | Verifies Shopify, Shopify Plus & **WooCommerce Store API** (`/wp-json/wc/store/v1/products`) + detects BigCommerce/Magento/Squarespace/Webflow; inspects homepage + sample `/products/{handle}` + `/sitemap.xml` for 62+ apps (`requireApps` / `excludeApps`), themes, full SKU depth (`productVariants[]`, `productImages`, `productDescription`, `productTags`, `productInStock`), and MX-checked emails. **`$0` on non-matching stores.** |
 | **`shashwatbindal/app-store-play-store-reviews`** | **`$1.50 / 1k`** apps/ASO<br>**`$0.30 / 1k`** reviews | `$3.00 / 1k` (iOS-only) | Single 5-mode Apple App Store + Google Play suite: `reviews` (churn/bug score + unanswered filter), `app_details` (developer emails), `search_aso`, `top_charts`, and `developer_portfolio`, plus cross-platform comparison JSON. |
 
 ---
@@ -32,7 +32,7 @@ Each lightweight demo (`<100 KB`, ~10s loop) shows schema-validated Input JSON -
 ### 2. Unified Apple App Store & Google Play 5-Mode Intelligence (`$1.50/1k` apps / `$0.30/1k` reviews)
 ![App Store & Play Store Reviews Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_10_app_reviews_demo.gif)
 
-### 3. Unified 10-ATS Jobs & Hiring Leads (`$1.50/1k`, `$0` empty boards)
+### 3. Unified 12-ATS Jobs & Hiring Leads — incl. Workday CXS (`$1.50/1k`, `$0` empty boards)
 ![Unified 10-ATS Jobs & Hiring Leads Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_11_ats_jobs_demo.gif)
 
 ### 4. Google News RSS & RAG Markdown Feed (`$1.00/1k` + `$0.50/1k` MD, `$0` URL decode)
@@ -92,7 +92,7 @@ node examples/node_quickstart.mjs
 Open [`examples/clay_http_enrichment.json`](examples/clay_http_enrichment.json) for copy-paste Clay HTTP API column definitions covering:
 1. **B2B Domain -> Ranked Email + Decision-Maker + DNS MX Grade** (`$1.20/1k`)
 2. **Domain -> Shopify Plus + 62-App Stack + Contact Email** (`$1.60/1k`, `$0` on non-Shopify)
-3. **Domain -> Live 10-ATS Open Roles + Disclosed Salaries** (`$1.50/1k`, `$0` on unresolved boards)
+3. **Domain -> Live 12-ATS Open Roles + Disclosed Salaries (incl. Workday CXS)** (`$1.50/1k`, `$0` on unresolved boards)
 
 ---
 
