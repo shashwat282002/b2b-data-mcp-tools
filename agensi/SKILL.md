@@ -45,7 +45,7 @@ Use this skill whenever the user needs real-time B2B domain enrichment, multi-AT
   "outputFormat": "llm_markdown"
 }
 ```
-Returns `bestEmail`, `mxGrade`, `spfRecord`, `dmarcPolicy`, `peopleFound[]` (Founders/C-suite/VPs + LinkedIn), `socialLinks` (via JSON-LD `sameAs`), `techStack[]` (HTML + HTTP headers + DNS SPF/TXT), `hasLlmsTxt`, and `enrichmentScore`.
+Returns `bestEmail`, `mxGrade`, `spfRecord`, `dmarcPolicy`, `peopleFound[]` (Founders/C-suite/VPs + LinkedIn), social URLs (`linkedinUrl`, `twitterUrl`, `githubUrl`, `youtubeUrl` via JSON-LD `sameAs`), `techStack[]` (HTML + HTTP headers + DNS SPF/TXT), `hasLlmsTxt`, and `enrichmentScore`.
 
 ### 2. Scrape 12-ATS Open Roles & Workday CXS (`unified-ats-jobs-hiring-leads`)
 ```json
@@ -97,7 +97,7 @@ Decodes canonical publisher URLs automatically and charges `$0` for `article-mar
   "outputFormat": "llm_markdown"
 }
 ```
-Returns `churnRiskScore`, `isBugReport`, `issueCategories[]`, `sentimentLabel`, and `actionableSummary`.
+Returns `churnRiskScore`, `isBugReport`, `issueCategories[]`, `sentiment`, and `actionableSummary`.
 
 ---
 
