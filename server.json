@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.shashwat282002/b2b-data-mcp-tools",
   "title": "B2B Lead, ATS Jobs, Shopify, Google News & App Store Intel MCP",
-  "description": "Zero-proxy hosted MCP tools via Apify for B2B contact/MX verification, 12-ATS job leads (incl. Workday CXS), Google News RAG Markdown, Shopify/WooCommerce app-stack prospecting, and unified iOS/Android App Store intelligence.",
+  "description": "Hosted Apify MCP tools for B2B emails/MX, 12-ATS jobs, Google News RAG, Shopify & App Store intel.",
   "version": "1.0.0",
   "websiteUrl": "https://apify.com/shashwatbindal",
   "repository": {
