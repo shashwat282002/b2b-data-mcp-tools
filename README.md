@@ -12,7 +12,7 @@ Hosted remote MCP configuration, AI agent rules & skills, Google Sheets Apps Scr
 
 ## Why These 5 Tools Exist
 
-Most web data pipelines burn budget on headless Chrome instances, residential proxies, and stacked per-event fees—even when an input domain is dead, non-Shopify, or has zero matching jobs. Every Actor in this suite uses direct HTTP/JSON/XML/RSS/DNS resolution, uses a flat **`$0.00005`** start fee, enforces `Limited permissions`, supports **`outputFormat: "llm_markdown"` (~65% token savings for LLM & MCP loops)**, and charges **`$0.00`** for unreachable, duplicate, non-matching, or empty targets.
+Most web data pipelines burn budget on headless Chrome instances, residential proxies, and stacked per-event fees, even when an input domain is dead, non-Shopify, or has zero matching jobs. Every Actor in this suite uses direct HTTP/JSON/XML/RSS/DNS resolution, uses a flat **`$0.00005`** start fee, enforces `Limited permissions`, supports **`outputFormat: "llm_markdown"` (~65% token savings for LLM & MCP loops)**, and charges **`$0.00`** for unreachable, duplicate, non-matching, or empty targets.
 
 ---
 
@@ -83,7 +83,7 @@ Copy [`examples/mcp_cursor_config.json`](examples/mcp_cursor_config.json) into y
 
 ## No-Code & AI Agent Connectors Included
 
-Everything in this repository is ready to copy, import, or wire directly into your stack—zero proxy infrastructure, zero custom backend servers:
+Everything in this repository is ready to copy, import, or wire directly into your stack, zero proxy infrastructure, zero custom backend servers:
 
 | Platform / Runtime | Included Asset | What It Does |
 | :--- | :--- | :--- |
@@ -107,7 +107,7 @@ Each lightweight demo (`<100 KB`, ~10s loop) shows schema-validated Input JSON -
 ### 2. Unified Apple App Store & Google Play 5-Mode Intelligence (`$1.50/1k` apps / `$0.30/1k` reviews)
 ![App Store & Play Store Reviews Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_10_app_reviews_demo.gif)
 
-### 3. Unified 12-ATS Jobs & Hiring Leads — incl. Workday CXS (`$1.50/1k`, `$0` empty boards)
+### 3. Unified 12-ATS Jobs & Hiring Leads - incl. Workday CXS (`$1.50/1k`, `$0` empty boards)
 ![Unified 12-ATS Jobs & Hiring Leads Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_11_ats_jobs_demo.gif)
 
 ### 4. Google News RSS & RAG Markdown Feed (`$1.00/1k` + `$0.50/1k` MD, `$0` URL decode)
@@ -171,4 +171,4 @@ Public companion repository: [`shashwat282002/b2b-data-mcp-tools`](https://githu
 
 ## License
 
-MIT — Client wrappers, connectors, rules, configuration templates, and manifests in this repository are free to fork, modify, and embed in commercial automation workflows.
+MIT - Client wrappers, connectors, rules, configuration templates, and manifests in this repository are free to fork, modify, and embed in commercial automation workflows.

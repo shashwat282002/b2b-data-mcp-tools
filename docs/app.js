@@ -28,7 +28,7 @@
         2
       ),
       markdown: [
-        '# stripe.com — Stripe (HTTP 200)',
+        '# stripe.com - Stripe (HTTP 200)',
         '- **Best Email:** `support@stripe.com` | **MX Grade:** `A` (Google Workspace)',
         '- **Social Profiles (6):** X, LinkedIn, GitHub, YouTube, Instagram, Facebook',
         '- **Tech Stack (28 tools):** Cloudflare, Fastly, Datadog, Segment (+24)',
@@ -58,7 +58,7 @@
         2
       ),
       markdown: [
-        '# Salesforce (`salesforce.com`) — Workday CXS',
+        '# Salesforce (`salesforce.com`) - Workday CXS',
         '- **Role:** Director Strategy & Programs (`DIRECTOR` · Hybrid · Bangalore)',
         '- **Surge Score:** `76/100` (`40` open roles) | **Signals:** `executive_hire`',
         '- **Also Verified:** Cohere Ashby RevOps Analyst (`$110k–$140k USD`)',
@@ -88,7 +88,7 @@
         2
       ),
       markdown: [
-        '# Allbirds (`allbirds.com`) — Shopify Plus',
+        '# Allbirds (`allbirds.com`) - Shopify Plus',
         '- **Catalog Depth:** `309` sitemap SKUs · `1,356` collections · `90.0%` in stock',
         '- **Pricing:** `$12–$130` (`$17` median, `16.93%` avg discount)',
         '- **Dual-Surface Apps (`/` + `/products/{handle}`):** Attentive, Klaviyo, Yotpo',
@@ -114,7 +114,7 @@
         2
       ),
       markdown: [
-        '# Crunchbase News — Decoded Canonical Article (`4,367` chars)',
+        '# Crunchbase News - Decoded Canonical Article (`4,367` chars)',
         '- **URL Decode Fee:** `$0.00` (Google News redirect stripped natively)',
         '- **RAG Output:** `4` pre-split `markdownChunks` ready for vector stores',
         '- **Extracted Metadata:** `eventCategories: [funding]` · `tickers: [NVDA, MSFT]`',
@@ -369,31 +369,31 @@
     '09': {
       img: 'https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_09_b2b_contact_demo.gif',
       alt: 'B2B Website Contact and DNS MX Verifier live console demo',
-      caption: 'actor_09_b2b_contact_demo.gif — Input JSON → Live Status Telemetry → Flat Dataset & PPE Billing',
+      caption: 'actor_09_b2b_contact_demo.gif - Input JSON → Live Status Telemetry → Flat Dataset & PPE Billing',
       slug: 'b2b-website-contact-email-verifier',
     },
     '10': {
       img: 'https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_10_app_reviews_demo.gif',
       alt: 'App Store and Play Store 5-Mode Reviews live console demo',
-      caption: 'actor_10_app_reviews_demo.gif — Unified iOS + Android 5-Mode Suite & Churn Scoring',
+      caption: 'actor_10_app_reviews_demo.gif - Unified iOS + Android 5-Mode Suite & Churn Scoring',
       slug: 'app-store-play-store-reviews',
     },
     '11': {
       img: 'https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_11_ats_jobs_demo.gif',
       alt: 'Unified 12-ATS Jobs and Hiring Leads live console demo',
-      caption: 'actor_11_ats_jobs_demo.gif — 12 Public ATS JSON/XML APIs incl. Workday CXS ($0 Proxies)',
+      caption: 'actor_11_ats_jobs_demo.gif - 12 Public ATS JSON/XML APIs incl. Workday CXS ($0 Proxies)',
       slug: 'unified-ats-jobs-hiring-leads',
     },
     '12': {
       img: 'https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_12_google_news_demo.gif',
       alt: 'Google News RSS and RAG Markdown Feed live console demo',
-      caption: 'actor_12_google_news_demo.gif — $0 Canonical URL Decoding + HTTP/2 Markdown RAG Chunks',
+      caption: 'actor_12_google_news_demo.gif - $0 Canonical URL Decoding + HTTP/2 Markdown RAG Chunks',
       slug: 'google-news-rss-markdown-feed',
     },
     '13': {
       img: 'https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_13_shopify_intel_demo.gif',
       alt: 'Shopify and WooCommerce Store Catalog Intelligence live console demo',
-      caption: 'actor_13_shopify_intel_demo.gif — Shopify Plus & WooCommerce 62-App Stack + SKU Depth',
+      caption: 'actor_13_shopify_intel_demo.gif - Shopify Plus & WooCommerce 62-App Stack + SKU Depth',
       slug: 'shopify-store-catalog-intelligence',
     },
   };
@@ -449,7 +449,7 @@
       desc: 'Works on n8n Cloud & self-hosted via standard HTTP Request nodes (4 validated JSON workflows in repo)',
       url: 'https://github.com/shashwat282002/b2b-data-mcp-tools/tree/main/n8n_templates',
       isJson: false,
-      code: `// n8n HTTP Request Node — POST Synchronous Dataset Run
+      code: `// n8n HTTP Request Node - POST Synchronous Dataset Run
 // URL: https://api.apify.com/v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items?memory=256&timeout=120
 // Header: Authorization: Bearer YOUR_APIFY_API_TOKEN
 
@@ -468,7 +468,7 @@
 // 04_ios_android_churn_bug_radar_linear_slack.json`,
     },
     clay: {
-      desc: 'Clay HTTP API Enrichment Column — single-pass contacts, founders, 65+ tech stack & live DNS MX grade',
+      desc: 'Clay HTTP API Enrichment Column - single-pass contacts, founders, 65+ tech stack & live DNS MX grade',
       url: 'https://github.com/shashwat282002/b2b-data-mcp-tools/blob/main/examples/clay_http_enrichment.json',
       isJson: false,
       code: `POST https://api.apify.com/v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items?memory=256&timeout=60
@@ -488,7 +488,7 @@ Content-Type: application/json
 // 0.bestEmail | 0.acceptsEmail | 0.mxGrade | 0.peopleFound | 0.techStack`,
     },
     sheets: {
-      desc: 'Google Sheets Apps Script — adds a 5-tool "Apify B2B Data" menu with private UserProperties token storage',
+      desc: 'Google Sheets Apps Script - adds a 5-tool "Apify B2B Data" menu with private UserProperties token storage',
       url: 'https://github.com/shashwat282002/b2b-data-mcp-tools/blob/main/connectors/google_sheets/SETUP_IN_60_SECONDS.md',
       isJson: false,
       code: `// 1. Open Extensions -> Apps Script in Google Sheets
