@@ -1,0 +1,134 @@
+{
+  "name": "Apify #11 — 12-ATS & Workday Executive Hiring Surge Alerts to Slack",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items?timeout=240&memory=256&format=json&clean=true",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer apify_api_your_token_here"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "timeout": 240,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "data": "{\"companyBoards\": [\"greenhouse:stripe\", \"ashby:openai\", \"workday:nvidia:wd5:NVIDIAExternalCareerSite\"], \"presetPacks\": [\"AI_STARTUPS\", \"FINTECH\"], \"seniorityLevels\": [\"C_SUITE_VP\", \"DIRECTOR\", \"STAFF_PRINCIPAL\"], \"postedWithinDays\": 7, \"onlyNewOrChanged\": true, \"stateKey\": \"make-hiring-surge-alerts\", \"descriptionFormat\": \"none\", \"outputFormat\": \"structured\", \"maxItemsPerCompany\": 5, \"maxResults\": 25}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Apify #11 — Fetch New 12-ATS Roles"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Iterate Hiring Signal Roles"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "slack:CreateMessage",
+      "version": 4,
+      "parameters": {
+        "__IMTCONN__": "replace-with-slack-connection-id"
+      },
+      "filter": {
+        "name": "High-Intent Hiring Surge (Score >= 60)",
+        "conditions": [
+          [
+            {
+              "a": "{{2.leadSignalScore}}",
+              "b": "60",
+              "o": "number:greaterOrEqual"
+            }
+          ],
+          [
+            {
+              "a": "{{2.hiringSurgeScore}}",
+              "b": "60",
+              "o": "number:greaterOrEqual"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "enterChannel": "manual",
+        "channelId": "replace-with-slack-channel-id",
+        "text": "*Hiring Surge Alert: {{2.companyName}}* ({{2.companyDomain}})\n*Role:* {{2.jobTitle}} [{{2.seniorityLevel}}] via `{{2.atsPlatform}}`\n*Location:* {{2.location}} ({{2.workplaceType}}) | *Open Roles:* {{2.companyOpenRoleCount}}\n*Salary:* {{if(2.hasDisclosedSalary; 2.salaryMinUsd + \"-\" + 2.salaryMaxUsd + \" \" + 2.salaryCurrency; \"Undisclosed\")}}\n*Scores:* Lead Signal `{{2.leadSignalScore}}/100` | Surge `{{2.hiringSurgeScore}}/100`\n*Buying Signals:* {{join(2.b2bHiringSignals; \", \")}}\n*Detected Stack:* {{join(2.detectedTechStack; \", \")}}\n*Apply / Listing:* {{2.applyUrl}}",
+        "mrkdwn": true,
+        "unfurlLinks": false,
+        "unfurlMedia": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Post Hiring Signal to Slack"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "notes": [
+      {
+        "moduleIds": [1],
+        "content": "Schedule daily in Make.com. Uses onlyNewOrChanged=true with stateKey='make-hiring-surge-alerts' so repeat runs charge $0 for previously alerted jobs. Pricing: $0.00005 start + $1.50/1k jobs ($0 board-check fee).",
+        "isFilterNote": false,
+        "metadata": { "color": "#1F2937" }
+      }
+    ]
+  }
+}

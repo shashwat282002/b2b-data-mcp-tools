@@ -1,0 +1,1693 @@
+openapi: 3.1.0
+info:
+  title: Apify B2B Intelligence Suite API (Actors #9-#13)
+  version: 2.2.0
+  summary: Synchronous REST endpoints for 5 zero-proxy B2B data, hiring, e-commerce, news, and mobile intelligence Actors on Apify.
+  description: |
+    Drop-in OpenAPI 3.1.0 specification for ChatGPT Custom GPT Actions, OpenAI Assistants, Relevance AI, Dify, LangChain, and CrewAI.
+    Every endpoint calls Apify's synchronous `run-sync-get-dataset-items` API and returns a JSON array of typed dataset items in a single HTTP request.
+
+    Authentication: Supply your Apify Personal API token (`apify_api_your_token_here`) as an HTTP Bearer token (`Authorization: Bearer <token>`).
+
+    Pay-Per-Event Rates (`$0.00005` actor start fee across all 5 Actors):
+    - `shashwatbindal~b2b-website-contact-email-verifier`: `$1.20/1k` enriched domains
+    - `shashwatbindal~app-store-play-store-reviews`: `$1.50/1k` app records, `$0.30/1k` reviews
+    - `shashwatbindal~unified-ats-jobs-hiring-leads`: `$1.50/1k` extracted jobs (`$0` board-check fee)
+    - `shashwatbindal~google-news-rss-markdown-feed`: `$1.00/1k` articles, `+$0.50/1k` extracted Markdown
+    - `shashwatbindal~shopify-store-catalog-intelligence`: `$1.60/1k` stores, `$0.60/1k` product SKUs (`$0` non-matching domains)
+  contact:
+    name: Apify B2B Data Suite
+    url: https://apify.com/shashwatbindal
+  license:
+    name: MIT
+    url: https://github.com/shashwat282002/b2b-data-mcp-tools
+
+servers:
+  - url: https://api.apify.com
+    description: Apify Production REST API v2
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: B2B Contacts & MX
+    description: Website contact discovery, decision-makers, 65+ tech-stack tags, and live DNS MX/SPF/DMARC grading.
+  - name: Mobile App Intel
+    description: Apple App Store (iOS) and Google Play (Android) reviews, churn scoring, ASO ranks, top charts, and developer B2B leads.
+  - name: 12-ATS Hiring Signals
+    description: Live job boards, disclosed salaries, hiring surge scores, and B2B buying intent across 12 ATS platforms including Workday.
+  - name: Decoded Google News
+    description: Decoded canonical publisher URLs, sentiment scores, event tags, stock tickers, Markdown, and RAG chunks.
+  - name: E-Commerce Store Audit
+    description: Shopify, Shopify Plus, and WooCommerce store intelligence, 62+ apps, themes, sitemaps, and SKU catalog extraction.
+
+paths:
+  /v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items:
+    post:
+      operationId: enrichB2BWebsites
+      tags:
+        - B2B Contacts & MX
+      summary: Enrich B2B domains with verified emails, decision-makers, tech stack, and MX/SPF/DMARC grades
+      description: |
+        Runs `shashwatbindal~b2b-website-contact-email-verifier` synchronously and returns enriched B2B company records.
+        Supports direct `domains`, `startUrls`, `csvUrl`, upstream `datasetId`, and `{firstName, lastName, domain}` email pattern verification.
+      parameters:
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/MemoryParam'
+        - $ref: '#/components/parameters/CleanParam'
+        - $ref: '#/components/parameters/FormatParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/B2BContactVerifierInput'
+            example:
+              domains:
+                - stripe.com
+                - linear.app
+                - vercel.com
+              maxPagesPerDomain: 5
+              includePeople: true
+              verifyDnsEmail: true
+              detectTechStack: true
+              excludeRoleEmails: false
+              maxResults: 10
+              outputFormat: structured
+      responses:
+        '200':
+          description: Array of enriched B2B domain records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/B2BContactVerifierRecord'
+        '201':
+          description: Array of enriched B2B domain records (Apify sync run created and completed).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/B2BContactVerifierRecord'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '402':
+          $ref: '#/components/responses/PaymentRequiredError'
+        '408':
+          $ref: '#/components/responses/TimeoutError'
+
+  /v2/acts/shashwatbindal~app-store-play-store-reviews/run-sync-get-dataset-items:
+    post:
+      operationId: extractAppStoreIntelligence
+      tags:
+        - Mobile App Intel
+      summary: Extract iOS App Store and Google Play churn/bug reviews, app profiles, ASO ranks, or top charts
+      description: |
+        Runs `shashwatbindal~app-store-play-store-reviews` synchronously across Apple App Store (`ios`) and Google Play (`android`).
+        Supports 5 modes: `reviews`, `app_details`, `search_aso`, `top_charts`, and `developer_portfolio`.
+      parameters:
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/MemoryParam'
+        - $ref: '#/components/parameters/CleanParam'
+        - $ref: '#/components/parameters/FormatParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppStoreIntelInput'
+            example:
+              mode: reviews
+              platforms:
+                - ios
+                - android
+              countries:
+                - us
+              iosAppIds:
+                - '618783545'
+              androidPackageIds:
+                - com.Slack
+              maxRating: 3
+              onlyIssuesOrChurn: true
+              maxResults: 25
+              outputFormat: structured
+      responses:
+        '200':
+          description: Array of unified iOS/Android app intelligence or churn-scored review records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppStoreIntelRecord'
+        '201':
+          description: Array of unified iOS/Android app intelligence or churn-scored review records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AppStoreIntelRecord'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '402':
+          $ref: '#/components/responses/PaymentRequiredError'
+        '408':
+          $ref: '#/components/responses/TimeoutError'
+
+  /v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items:
+    post:
+      operationId: fetchAtsHiringJobs
+      tags:
+        - 12-ATS Hiring Signals
+      summary: Pull live open roles, disclosed salaries, tech stacks, and hiring surge scores across 12 ATS platforms
+      description: |
+        Runs `shashwatbindal~unified-ats-jobs-hiring-leads` synchronously across Greenhouse, Ashby, Lever, Workday CXS, Teamtailor,
+        SmartRecruiters, Workable, Recruitee, BreezyHR, Pinpoint, Personio, and Rippling.
+      parameters:
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/MemoryParam'
+        - $ref: '#/components/parameters/CleanParam'
+        - $ref: '#/components/parameters/FormatParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnifiedAtsJobsInput'
+            example:
+              companyBoards:
+                - greenhouse:stripe
+                - ashby:openai
+                - workday:nvidia:wd5:NVIDIAExternalCareerSite
+              seniorityLevels:
+                - C_SUITE_VP
+                - DIRECTOR
+                - STAFF_PRINCIPAL
+              postedWithinDays: 14
+              descriptionFormat: none
+              maxItemsPerCompany: 10
+              maxResults: 30
+              outputFormat: structured
+      responses:
+        '200':
+          description: Array of normalized ATS job postings with salaries, tech stack, and hiring surge signals.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UnifiedAtsJobRecord'
+        '201':
+          description: Array of normalized ATS job postings with salaries, tech stack, and hiring surge signals.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UnifiedAtsJobRecord'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '402':
+          $ref: '#/components/responses/PaymentRequiredError'
+        '408':
+          $ref: '#/components/responses/TimeoutError'
+
+  /v2/acts/shashwatbindal~google-news-rss-markdown-feed/run-sync-get-dataset-items:
+    post:
+      operationId: fetchGoogleNewsFeed
+      tags:
+        - Decoded Google News
+      summary: Fetch decoded Google News publisher URLs, sentiment scores, event triggers, tickers, and optional Markdown/RAG chunks
+      description: |
+        Runs `shashwatbindal~google-news-rss-markdown-feed` synchronously. Decodes canonical publisher URLs at zero extra charge,
+        breaks Google News's 100-article RSS ceiling via date-window slicing, and tags sentiment, financial events, and stock tickers.
+      parameters:
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/MemoryParam'
+        - $ref: '#/components/parameters/CleanParam'
+        - $ref: '#/components/parameters/FormatParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GoogleNewsFeedInput'
+            example:
+              queries:
+                - AI funding
+                - NVIDIA earnings
+              timeRange: 7d
+              country: US
+              language: en
+              decodeArticleUrl: true
+              extractMarkdown: false
+              chunkMarkdownForRag: false
+              maxResults: 25
+              outputFormat: structured
+      responses:
+        '200':
+          description: Array of deduplicated Google News articles with decoded publisher URLs and event metadata.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GoogleNewsArticleRecord'
+        '201':
+          description: Array of deduplicated Google News articles with decoded publisher URLs and event metadata.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GoogleNewsArticleRecord'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '402':
+          $ref: '#/components/responses/PaymentRequiredError'
+        '408':
+          $ref: '#/components/responses/TimeoutError'
+
+  /v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items:
+    post:
+      operationId: auditEcommerceStores
+      tags:
+        - E-Commerce Store Audit
+      summary: Audit Shopify, Shopify Plus, and WooCommerce storefronts for apps, themes, pricing, sitemaps, contacts, and SKUs
+      description: |
+        Runs `shashwatbindal~shopify-store-catalog-intelligence` synchronously. Supports `STORE_INTELLIGENCE` (1 row per store)
+        and `PRODUCT_CATALOG` (1 row per product SKU), plus 1-click curated DTC niche packs and agency app-stack filters.
+      parameters:
+        - $ref: '#/components/parameters/TimeoutParam'
+        - $ref: '#/components/parameters/MemoryParam'
+        - $ref: '#/components/parameters/CleanParam'
+        - $ref: '#/components/parameters/FormatParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShopifyStoreIntelInput'
+            example:
+              domains:
+                - allbirds.com
+                - colourpop.com
+                - chubbiesshorts.com
+              mode: STORE_INTELLIGENCE
+              skipNonShopify: true
+              includeWooCommerce: true
+              inspectSampleProductPage: true
+              detectShopifyApps: true
+              extractContacts: true
+              verifyEmailDns: true
+              maxResults: 10
+              outputFormat: structured
+      responses:
+        '200':
+          description: Array of store intelligence or product SKU catalog records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShopifyStoreIntelRecord'
+        '201':
+          description: Array of store intelligence or product SKU catalog records.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShopifyStoreIntelRecord'
+        '400':
+          $ref: '#/components/responses/BadRequestError'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '402':
+          $ref: '#/components/responses/PaymentRequiredError'
+        '408':
+          $ref: '#/components/responses/TimeoutError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Apify API Token
+      description: Personal Apify API token (`apify_api_your_token_here`) from Apify Console -> Settings -> Integrations.
+
+  parameters:
+    TimeoutParam:
+      name: timeout
+      in: query
+      required: false
+      description: Maximum synchronous wait time in seconds before returning HTTP 408 (Apify allows up to 300s).
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 300
+        default: 240
+    MemoryParam:
+      name: memory
+      in: query
+      required: false
+      description: Container memory allocation in MB (all 5 Actors run comfortably at 256 MB).
+      schema:
+        type: integer
+        enum: [128, 256, 512, 1024]
+        default: 256
+    CleanParam:
+      name: clean
+      in: query
+      required: false
+      description: Return only non-empty dataset items without hidden Apify internal fields.
+      schema:
+        type: boolean
+        default: true
+    FormatParam:
+      name: format
+      in: query
+      required: false
+      description: Response serialization format.
+      schema:
+        type: string
+        enum: [json, csv, jsonl]
+        default: json
+
+  responses:
+    BadRequestError:
+      description: Invalid Actor input payload or query parameter.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApifyErrorResponse'
+    UnauthorizedError:
+      description: Missing or invalid Apify API Bearer token.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApifyErrorResponse'
+    PaymentRequiredError:
+      description: Apify usage limit or credit balance reached.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApifyErrorResponse'
+    TimeoutError:
+      description: Synchronous Actor execution exceeded the requested timeout window.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApifyErrorResponse'
+
+  schemas:
+    ApifyErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            type:
+              type: string
+            message:
+              type: string
+
+    # =========================================================================
+    # ACTOR #9: b2b-website-contact-email-verifier
+    # =========================================================================
+    B2BPersonTarget:
+      type: object
+      properties:
+        firstName:
+          type: string
+          description: Contact first name.
+        lastName:
+          type: string
+          description: Contact last name.
+        domain:
+          type: string
+          description: Target company domain (e.g., acme.io).
+      required:
+        - firstName
+        - lastName
+        - domain
+
+    B2BContactVerifierInput:
+      type: object
+      description: Exact input schema for shashwatbindal~b2b-website-contact-email-verifier.
+      properties:
+        domains:
+          type: array
+          items:
+            type: string
+          description: List of B2B company domains or full URLs to enrich.
+          default: [stripe.com, linear.app, vercel.com]
+        startUrls:
+          type: array
+          items:
+            oneOf:
+              - type: string
+              - type: object
+                properties:
+                  url:
+                    type: string
+          description: Standard Apify startUrls list accepting {url} objects or plain URL strings.
+        csvUrl:
+          type: string
+          description: Optional public HTTPS URL to a CSV file or published Google Sheets CSV export.
+        datasetId:
+          type: string
+          description: Optional upstream Apify Dataset ID for pipeline chaining.
+        datasetUrlField:
+          type: string
+          default: website
+          description: Field name in upstream dataset containing the website URL or domain.
+        people:
+          type: array
+          items:
+            $ref: '#/components/schemas/B2BPersonTarget'
+          description: Optional array of {firstName, lastName, domain} objects for email pattern generation and MX ranking.
+        maxPagesPerDomain:
+          type: integer
+          minimum: 1
+          maximum: 10
+          default: 5
+          description: Maximum same-domain HTML pages to fetch per company (1-10).
+        includePeople:
+          type: boolean
+          default: true
+          description: Extract founders, executives, and team members from JSON-LD and /about, /team, /imprint pages.
+        defaultPhoneCountry:
+          type: string
+          default: US
+          description: Default ISO-2 country code for E.164 phone normalization.
+        verifyDnsEmail:
+          type: boolean
+          default: true
+          description: Run live DNS MX, SPF, and DMARC checks and grade deliverability (A/B/C/F).
+        detectTechStack:
+          type: boolean
+          default: true
+          description: Fingerprint 65+ B2B SaaS tools from headers and HTML.
+        excludeRoleEmails:
+          type: boolean
+          default: false
+          description: Strip generic role inboxes (info@, sales@, support@) and keep only personal emails.
+        minEnrichmentScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 0
+          description: Minimum 0-100 quality score required to emit and charge a domain record.
+        maxResults:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 50
+          description: Maximum enriched domain records to return.
+        outputFormat:
+          type: string
+          enum: [structured, llm_markdown, raw]
+          default: structured
+          description: Dataset item payload shape.
+        requestTimeoutSec:
+          type: integer
+          minimum: 5
+          maximum: 30
+          default: 12
+          description: Per-request HTTP timeout in seconds (5-30).
+
+    B2BPersonFound:
+      type: object
+      properties:
+        name:
+          type: string
+        title:
+          type: [string, 'null']
+        linkedinUrl:
+          type: [string, 'null']
+        email:
+          type: [string, 'null']
+
+    B2BGeneratedEmailCandidate:
+      type: object
+      properties:
+        email:
+          type: string
+        firstName:
+          type: string
+        lastName:
+          type: string
+        pattern:
+          type: string
+        confidence:
+          type: number
+        mxVerified:
+          type: boolean
+        foundOnSite:
+          type: boolean
+
+    B2BContactVerifierRecord:
+      type: object
+      properties:
+        domain:
+          type: string
+        websiteUrl:
+          type: string
+        httpStatus:
+          type: [integer, 'null']
+        companyName:
+          type: [string, 'null']
+        metaDescription:
+          type: [string, 'null']
+        bestEmail:
+          type: [string, 'null']
+        emails:
+          type: array
+          items:
+            type: string
+        personalEmails:
+          type: array
+          items:
+            type: string
+        roleEmails:
+          type: array
+          items:
+            type: string
+        emailCount:
+          type: integer
+        peopleFound:
+          type: array
+          items:
+            $ref: '#/components/schemas/B2BPersonFound'
+        generatedEmailCandidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/B2BGeneratedEmailCandidate'
+        phones:
+          type: array
+          items:
+            type: string
+        contactFormUrls:
+          type: array
+          items:
+            type: string
+        bookingUrls:
+          type: array
+          items:
+            type: string
+        messagingLinks:
+          type: array
+          items:
+            type: string
+        linkedinUrl:
+          type: [string, 'null']
+        twitterUrl:
+          type: [string, 'null']
+        githubUrl:
+          type: [string, 'null']
+        youtubeUrl:
+          type: [string, 'null']
+        instagramUrl:
+          type: [string, 'null']
+        facebookUrl:
+          type: [string, 'null']
+        techStack:
+          type: array
+          items:
+            type: string
+        techStackCount:
+          type: integer
+        hasPricingPage:
+          type: boolean
+        hasCareersPage:
+          type: boolean
+        hasLlmsTxt:
+          type: boolean
+        hasSitemapXml:
+          type: boolean
+        pagesCrawled:
+          type: integer
+        crawledUrls:
+          type: array
+          items:
+            type: string
+        dnsChecked:
+          type: boolean
+        acceptsEmail:
+          type: [boolean, 'null']
+        mxGrade:
+          type: [string, 'null']
+        isDisposableDomain:
+          type: boolean
+        isFreeEmailProvider:
+          type: boolean
+        mailProvider:
+          type: [string, 'null']
+        mxRecords:
+          type: array
+          items:
+            type: string
+        hasSpf:
+          type: [boolean, 'null']
+        spfRecord:
+          type: [string, 'null']
+        hasDmarc:
+          type: [boolean, 'null']
+        dmarcPolicy:
+          type: [string, 'null']
+        enrichmentScore:
+          type: integer
+        enrichmentSignals:
+          type: array
+          items:
+            type: string
+        dedupKey:
+          type: string
+        scrapedAt:
+          type: string
+          format: date-time
+        llmMarkdown:
+          type: [string, 'null']
+        raw:
+          type: [object, 'null']
+      required:
+        - domain
+        - websiteUrl
+        - emails
+        - personalEmails
+        - roleEmails
+        - emailCount
+        - peopleFound
+        - generatedEmailCandidates
+        - phones
+        - contactFormUrls
+        - bookingUrls
+        - messagingLinks
+        - techStack
+        - techStackCount
+        - hasPricingPage
+        - hasCareersPage
+        - hasLlmsTxt
+        - hasSitemapXml
+        - pagesCrawled
+        - crawledUrls
+        - dnsChecked
+        - isDisposableDomain
+        - isFreeEmailProvider
+        - mxRecords
+        - enrichmentScore
+        - enrichmentSignals
+        - dedupKey
+        - scrapedAt
+
+    # =========================================================================
+    # ACTOR #10: app-store-play-store-reviews
+    # =========================================================================
+    AppStoreIntelInput:
+      type: object
+      description: Exact input schema for shashwatbindal~app-store-play-store-reviews.
+      properties:
+        mode:
+          type: string
+          enum: [reviews, app_details, search_aso, top_charts, developer_portfolio]
+          default: reviews
+        platforms:
+          type: array
+          items:
+            type: string
+            enum: [ios, android]
+          default: [ios, android]
+        countries:
+          type: array
+          items:
+            type: string
+          default: [us]
+          description: Two-letter ISO 3166-1 alpha-2 storefront country codes.
+        iosAppIds:
+          type: array
+          items:
+            type: string
+          default: []
+          description: Numeric Apple App Store IDs or full apps.apple.com URLs.
+        androidPackageIds:
+          type: array
+          items:
+            type: string
+          default: []
+          description: Android package IDs (e.g., com.Slack) or Google Play URLs.
+        searchQuery:
+          type: string
+          default: ''
+          description: App name auto-resolve query when explicit IDs are omitted.
+        searchQueries:
+          type: array
+          items:
+            type: string
+          default: []
+          description: ASO search keywords for search_aso mode.
+        chartType:
+          type: string
+          enum: [top_free, top_paid, top_grossing]
+          default: top_free
+        developerIds:
+          type: array
+          items:
+            type: string
+          default: []
+        developerQuery:
+          type: string
+          default: ''
+        datasetId:
+          type: string
+          default: ''
+        datasetField:
+          type: string
+          default: ''
+        sortBy:
+          type: string
+          enum: [mostrecent, mosthelpful]
+          default: mostrecent
+        minRating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          default: 1
+        maxRating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          default: 5
+        onlyIssuesOrChurn:
+          type: boolean
+          default: false
+        onlyUnansweredComplaints:
+          type: boolean
+          default: false
+        reviewKeywords:
+          type: array
+          items:
+            type: string
+          default: []
+        appVersions:
+          type: array
+          items:
+            type: string
+          default: []
+        sinceDate:
+          type: string
+          pattern: '^(\d{4}-\d{2}-\d{2})?$'
+          default: ''
+        onlyNewReviews:
+          type: boolean
+          default: false
+        stateKey:
+          type: string
+          default: ''
+        maxResults:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 50
+        outputFormat:
+          type: string
+          enum: [structured, llm_markdown, raw]
+          default: structured
+
+    AppStoreIntelRecord:
+      type: object
+      properties:
+        recordType:
+          type: string
+        platform:
+          type: string
+        appId:
+          type: string
+        bundleId:
+          type: [string, 'null']
+        appName:
+          type: [string, 'null']
+        appDeveloper:
+          type: [string, 'null']
+        developerId:
+          type: [string, 'null']
+        developerEmail:
+          type: [string, 'null']
+        developerWebsite:
+          type: [string, 'null']
+        privacyPolicyUrl:
+          type: [string, 'null']
+        appStoreUrl:
+          type: [string, 'null']
+        country:
+          type: string
+        appAverageRating:
+          type: [number, 'null']
+        ratingCount:
+          type: [integer, 'null']
+        reviewCount:
+          type: [integer, 'null']
+        ratingHistogram:
+          type: [object, 'null']
+        installs:
+          type: [string, 'null']
+        installsMin:
+          type: [integer, 'null']
+        price:
+          type: [number, 'null']
+        formattedPrice:
+          type: [string, 'null']
+        currency:
+          type: [string, 'null']
+        isFree:
+          type: [boolean, 'null']
+        hasInAppPurchases:
+          type: [boolean, 'null']
+        inAppPurchasesRange:
+          type: [string, 'null']
+        containsAds:
+          type: [boolean, 'null']
+        category:
+          type: [string, 'null']
+        genres:
+          type: [array, 'null']
+          items:
+            type: string
+        appVersion:
+          type: [string, 'null']
+        releaseDate:
+          type: [string, 'null']
+        lastUpdatedDate:
+          type: [string, 'null']
+        contentRating:
+          type: [string, 'null']
+        screenshotsCount:
+          type: [integer, 'null']
+        iconUrl:
+          type: [string, 'null']
+        description:
+          type: [string, 'null']
+        releaseNotes:
+          type: [string, 'null']
+        searchQuery:
+          type: [string, 'null']
+        searchRank:
+          type: [integer, 'null']
+        titleContainsKeyword:
+          type: [boolean, 'null']
+        chartType:
+          type: [string, 'null']
+        chartRank:
+          type: [integer, 'null']
+        reviewId:
+          type: [string, 'null']
+        authorName:
+          type: [string, 'null']
+        rating:
+          type: [integer, 'null']
+        title:
+          type: [string, 'null']
+        content:
+          type: [string, 'null']
+        reviewDate:
+          type: [string, 'null']
+        thumbsUpCount:
+          type: [integer, 'null']
+        hasDeveloperReply:
+          type: [boolean, 'null']
+        developerReplyText:
+          type: [string, 'null']
+        developerReplyDate:
+          type: [string, 'null']
+        reviewUrl:
+          type: [string, 'null']
+        sentiment:
+          type: [string, 'null']
+        issueCategories:
+          type: [array, 'null']
+          items:
+            type: string
+        isFeatureRequest:
+          type: [boolean, 'null']
+        isBugReport:
+          type: [boolean, 'null']
+        isCompetitorMention:
+          type: [boolean, 'null']
+        churnRiskScore:
+          type: [integer, 'null']
+        actionableSummary:
+          type: [string, 'null']
+        dedupKey:
+          type: string
+        scrapedAt:
+          type: string
+          format: date-time
+        llmMarkdown:
+          type: [string, 'null']
+        raw:
+          type: [object, 'null']
+      required:
+        - recordType
+        - platform
+        - appId
+        - country
+        - dedupKey
+        - scrapedAt
+
+    # =========================================================================
+    # ACTOR #11: unified-ats-jobs-hiring-leads
+    # =========================================================================
+    UnifiedAtsJobsInput:
+      type: object
+      description: Exact input schema for shashwatbindal~unified-ats-jobs-hiring-leads.
+      properties:
+        companyBoards:
+          type: array
+          items:
+            type: string
+          default: []
+          description: Explicit boards across 12 ATS platforms (e.g., greenhouse:stripe, workday:nvidia:wd5:NVIDIAExternalCareerSite).
+        presetPacks:
+          type: array
+          items:
+            type: string
+            enum:
+              - AI_STARTUPS
+              - FINTECH
+              - DEVTOOLS_SAAS
+              - ENTERPRISE_TECH
+              - CYBERSECURITY
+              - CLOUD_DATA
+              - HEALTH_BIOTECH
+              - ECOMMERCE_CONSUMER
+          default: [AI_STARTUPS]
+        domains:
+          type: array
+          items:
+            type: string
+          default: []
+          description: Plain company domains or career page URLs for automatic ATS board resolution.
+        csvUrl:
+          type: string
+          default: ''
+        datasetId:
+          type: string
+          default: ''
+        datasetDomainField:
+          type: string
+          default: domain
+        atsPlatforms:
+          type: array
+          items:
+            type: string
+            enum:
+              - greenhouse
+              - ashby
+              - lever
+              - smartrecruiters
+              - workable
+              - recruitee
+              - breezy
+              - pinpoint
+              - personio
+              - rippling
+              - workday
+              - teamtailor
+          default: []
+        keywords:
+          type: array
+          items:
+            type: string
+          default: []
+        excludeKeywords:
+          type: array
+          items:
+            type: string
+          default: []
+        keywordScope:
+          type: string
+          enum: [title_and_description, title]
+          default: title_and_description
+        departments:
+          type: array
+          items:
+            type: string
+          default: []
+        locations:
+          type: array
+          items:
+            type: string
+          default: []
+        remoteOnly:
+          type: boolean
+          default: false
+        workplaceTypes:
+          type: array
+          items:
+            type: string
+            enum: [remote, hybrid, onsite]
+          default: []
+        employmentTypes:
+          type: array
+          items:
+            type: string
+            enum: [full_time, part_time, contract, internship, temporary]
+          default: []
+        salaryDisclosedOnly:
+          type: boolean
+          default: false
+        minSalaryUsd:
+          type: integer
+          minimum: 0
+          maximum: 2000000
+          default: 0
+        salaryCurrency:
+          type: string
+          default: ''
+        seniorityLevels:
+          type: array
+          items:
+            type: string
+            enum:
+              - C_SUITE_VP
+              - DIRECTOR
+              - STAFF_PRINCIPAL
+              - SENIOR
+              - MID
+              - ENTRY
+          default: []
+        postedWithinDays:
+          type: integer
+          minimum: 0
+          maximum: 365
+          default: 0
+        descriptionFormat:
+          type: string
+          enum: [plain_text, markdown, html, none]
+          default: plain_text
+        outputFormat:
+          type: string
+          enum: [structured, llm_markdown, raw]
+          default: structured
+        onlyNewOrChanged:
+          type: boolean
+          default: false
+        stateKey:
+          type: string
+          default: default
+        maxItemsPerCompany:
+          type: integer
+          minimum: 0
+          maximum: 500
+          default: 0
+        maxResults:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 50
+
+    UnifiedAtsJobRecord:
+      type: object
+      properties:
+        atsPlatform:
+          type: string
+        companySlug:
+          type: string
+        companyName:
+          type: string
+        companyDomain:
+          type: [string, 'null']
+        companyOpenRoleCount:
+          type: integer
+        hiringSurgeScore:
+          type: integer
+        jobId:
+          type: string
+        jobTitle:
+          type: string
+        department:
+          type: [string, 'null']
+        team:
+          type: [string, 'null']
+        location:
+          type: [string, 'null']
+        isRemote:
+          type: boolean
+        workplaceType:
+          type: string
+        employmentType:
+          type: string
+        seniorityLevel:
+          type: string
+        postedDate:
+          type: [string, 'null']
+        updatedDate:
+          type: [string, 'null']
+        jobUrl:
+          type: string
+        applyUrl:
+          type: string
+        salaryMinUsd:
+          type: [integer, 'null']
+        salaryMaxUsd:
+          type: [integer, 'null']
+        salaryCurrency:
+          type: [string, 'null']
+        hasDisclosedSalary:
+          type: boolean
+        detectedTechStack:
+          type: array
+          items:
+            type: string
+        b2bHiringSignals:
+          type: array
+          items:
+            type: string
+        descriptionSnippet:
+          type: string
+        description:
+          type: string
+        leadSignalScore:
+          type: integer
+        changeType:
+          type: string
+        dedupeKey:
+          type: string
+        dedupKey:
+          type: string
+        extractedAt:
+          type: string
+          format: date-time
+        scrapedAt:
+          type: string
+          format: date-time
+        llmMarkdown:
+          type: [string, 'null']
+      required:
+        - atsPlatform
+        - companySlug
+        - companyName
+        - companyOpenRoleCount
+        - hiringSurgeScore
+        - jobId
+        - jobTitle
+        - isRemote
+        - workplaceType
+        - employmentType
+        - seniorityLevel
+        - jobUrl
+        - applyUrl
+        - hasDisclosedSalary
+        - detectedTechStack
+        - b2bHiringSignals
+        - descriptionSnippet
+        - description
+        - leadSignalScore
+        - changeType
+        - dedupeKey
+        - dedupKey
+        - extractedAt
+        - scrapedAt
+
+    # =========================================================================
+    # ACTOR #12: google-news-rss-markdown-feed
+    # =========================================================================
+    GoogleNewsFeedInput:
+      type: object
+      description: Exact input schema for shashwatbindal~google-news-rss-markdown-feed.
+      properties:
+        queries:
+          type: array
+          items:
+            type: string
+          default: [AI funding, NVIDIA earnings]
+        topics:
+          type: array
+          items:
+            type: string
+            enum:
+              - TOP_HEADLINES
+              - BUSINESS
+              - TECHNOLOGY
+              - WORLD
+              - NATION
+              - SCIENCE
+              - HEALTH
+              - SPORTS
+              - ENTERTAINMENT
+          default: []
+        topicUrls:
+          type: array
+          items:
+            type: string
+          default: []
+        datasetId:
+          type: string
+          default: ''
+        datasetQueryField:
+          type: string
+          default: ''
+        timeRange:
+          type: string
+          enum: [any, 1h, 24h, 7d, 30d]
+          default: 7d
+        dateFrom:
+          type: string
+          pattern: '^(\d{4}-\d{2}-\d{2})?$'
+          default: ''
+        dateTo:
+          type: string
+          pattern: '^(\d{4}-\d{2}-\d{2})?$'
+          default: ''
+        country:
+          type: string
+          default: US
+        language:
+          type: string
+          default: en
+        regions:
+          type: array
+          items:
+            type: string
+          default: []
+        includeDomains:
+          type: array
+          items:
+            type: string
+          default: []
+        excludeDomains:
+          type: array
+          items:
+            type: string
+          default: []
+        decodeArticleUrl:
+          type: boolean
+          default: true
+        extractMarkdown:
+          type: boolean
+          default: false
+        chunkMarkdownForRag:
+          type: boolean
+          default: false
+        outputFormat:
+          type: string
+          enum: [structured, llm_markdown, raw]
+          default: structured
+        onlyNewArticles:
+          type: boolean
+          default: false
+        stateKey:
+          type: string
+          default: default
+        maxResults:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 50
+
+    GoogleNewsArticleRecord:
+      type: object
+      properties:
+        articleId:
+          type: string
+        queryOrTopic:
+          type: string
+        title:
+          type: string
+        cleanTitle:
+          type: string
+        publisherName:
+          type: [string, 'null']
+        publisherDomain:
+          type: [string, 'null']
+        publisherUrl:
+          type: [string, 'null']
+        publishedAt:
+          type: [string, 'null']
+        ageHours:
+          type: [number, 'null']
+        googleNewsUrl:
+          type: string
+        decodedArticleUrl:
+          type: [string, 'null']
+        snippet:
+          type: [string, 'null']
+        articleMarkdown:
+          type: [string, 'null']
+        wordCount:
+          type: integer
+        ogImage:
+          type: [string, 'null']
+        author:
+          type: [string, 'null']
+        metaDescription:
+          type: [string, 'null']
+        canonicalUrl:
+          type: [string, 'null']
+        readingTimeMin:
+          type: [number, 'null']
+        country:
+          type: string
+        language:
+          type: string
+        sentimentHint:
+          type: string
+        sentimentScore:
+          type: number
+        eventCategories:
+          type: array
+          items:
+            type: string
+        detectedTickers:
+          type: array
+          items:
+            type: string
+        markdownChunks:
+          type: array
+          items:
+            type: string
+        isBreaking:
+          type: boolean
+        dedupKey:
+          type: string
+        scrapedAt:
+          type: string
+          format: date-time
+        llmMarkdown:
+          type: [string, 'null']
+      required:
+        - articleId
+        - queryOrTopic
+        - title
+        - cleanTitle
+        - googleNewsUrl
+        - wordCount
+        - country
+        - language
+        - sentimentHint
+        - sentimentScore
+        - eventCategories
+        - detectedTickers
+        - markdownChunks
+        - isBreaking
+        - dedupKey
+        - scrapedAt
+
+    # =========================================================================
+    # ACTOR #13: shopify-store-catalog-intelligence
+    # =========================================================================
+    ShopifyStoreIntelInput:
+      type: object
+      description: Exact input schema for shashwatbindal~shopify-store-catalog-intelligence.
+      properties:
+        domains:
+          type: array
+          items:
+            type: string
+          default: [allbirds.com, colourpop.com, chubbiesshorts.com]
+        startUrls:
+          type: array
+          items:
+            oneOf:
+              - type: string
+              - type: object
+                properties:
+                  url:
+                    type: string
+          default: []
+        presetNiches:
+          type: array
+          items:
+            type: string
+            enum:
+              - APPAREL_FITNESS
+              - BEAUTY_COSMETICS
+              - FOOD_BEVERAGE
+              - HOME_LIFESTYLE
+              - TECH_ACCESSORIES
+              - JEWELRY_WATCHES
+              - PETS_OUTDOORS
+          default: []
+        csvUrl:
+          type: string
+          default: ''
+        datasetId:
+          type: string
+          default: ''
+        datasetUrlField:
+          type: string
+          default: website
+        mode:
+          type: string
+          enum: [STORE_INTELLIGENCE, PRODUCT_CATALOG]
+          default: STORE_INTELLIGENCE
+        skipNonShopify:
+          type: boolean
+          default: true
+        includeWooCommerce:
+          type: boolean
+          default: true
+        inspectSampleProductPage:
+          type: boolean
+          default: true
+        maxProductsPerStore:
+          type: integer
+          minimum: 0
+          maximum: 1000
+          default: 250
+        detectShopifyApps:
+          type: boolean
+          default: true
+        extractContacts:
+          type: boolean
+          default: true
+        verifyEmailDns:
+          type: boolean
+          default: false
+        requireApps:
+          type: array
+          items:
+            type: string
+          default: []
+        excludeApps:
+          type: array
+          items:
+            type: string
+          default: []
+        shopifyPlusOnly:
+          type: boolean
+          default: false
+        onlyWithEmail:
+          type: boolean
+          default: false
+        currencies:
+          type: array
+          items:
+            type: string
+          default: []
+        minProducts:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+          default: 0
+        maxProducts:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+          default: 0
+        onlyNewStores:
+          type: boolean
+          default: false
+        historyName:
+          type: string
+          default: default
+        minStoreScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 0
+        maxResults:
+          type: integer
+          minimum: 0
+          maximum: 5000
+          default: 50
+        outputFormat:
+          type: string
+          enum: [structured, llm_markdown, raw]
+          default: structured
+
+    ShopifyProductOption:
+      type: object
+      properties:
+        name:
+          type: string
+        values:
+          type: array
+          items:
+            type: string
+
+    ShopifyProductVariant:
+      type: object
+      properties:
+        id:
+          type: [integer, string, 'null']
+        title:
+          type: [string, 'null']
+        sku:
+          type: [string, 'null']
+        price:
+          type: [number, 'null']
+        compareAtPrice:
+          type: [number, 'null']
+        available:
+          type: [boolean, 'null']
+
+    ShopifyStoreIntelRecord:
+      type: object
+      properties:
+        recordType:
+          type: string
+        domain:
+          type: string
+        storeUrl:
+          type: string
+        isShopify:
+          type: boolean
+        ecommercePlatform:
+          type: string
+        shopName:
+          type: [string, 'null']
+        currency:
+          type: [string, 'null']
+        shopifyThemeName:
+          type: [string, 'null']
+        isShopifyPlus:
+          type: boolean
+        isB2bWholesale:
+          type: boolean
+        productCountSampled:
+          type: integer
+        collectionCountSampled:
+          type: integer
+        sitemapProductCount:
+          type: [integer, 'null']
+        sitemapCollectionCount:
+          type: [integer, 'null']
+        minPrice:
+          type: [number, 'null']
+        maxPrice:
+          type: [number, 'null']
+        medianPrice:
+          type: [number, 'null']
+        pctOnSale:
+          type: [number, 'null']
+        avgDiscountPct:
+          type: [number, 'null']
+        pctInStock:
+          type: [number, 'null']
+        latestProductPublishedAt:
+          type: [string, 'null']
+        topVendors:
+          type: array
+          items:
+            type: string
+        topProductTypes:
+          type: array
+          items:
+            type: string
+        detectedShopifyApps:
+          type: array
+          items:
+            type: string
+        appCount:
+          type: integer
+        contactEmails:
+          type: array
+          items:
+            type: string
+        emailMxValid:
+          type: [boolean, 'null']
+        socialLinks:
+          type: array
+          items:
+            type: string
+        productTitle:
+          type: [string, 'null']
+        productHandle:
+          type: [string, 'null']
+        productUrl:
+          type: [string, 'null']
+        productPrice:
+          type: [number, 'null']
+        productCompareAtPrice:
+          type: [number, 'null']
+        productInStock:
+          type: [boolean, 'null']
+        productDescription:
+          type: [string, 'null']
+        productImages:
+          type: array
+          items:
+            type: string
+        productTags:
+          type: array
+          items:
+            type: string
+        productOptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShopifyProductOption'
+        productVariants:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShopifyProductVariant'
+        variantCount:
+          type: [integer, 'null']
+        primarySku:
+          type: [string, 'null']
+        hasSubscriptionSellingPlan:
+          type: boolean
+        ecommerceLeadScore:
+          type: integer
+        dedupKey:
+          type: string
+        scrapedAt:
+          type: string
+          format: date-time
+        llmMarkdown:
+          type: [string, 'null']
+      required:
+        - recordType
+        - domain
+        - storeUrl
+        - isShopify
+        - ecommercePlatform
+        - isShopifyPlus
+        - isB2bWholesale
+        - productCountSampled
+        - collectionCountSampled
+        - topVendors
+        - topProductTypes
+        - detectedShopifyApps
+        - appCount
+        - contactEmails
+        - socialLinks
+        - productImages
+        - productTags
+        - productOptions
+        - productVariants
+        - hasSubscriptionSellingPlan
+        - ecommerceLeadScore
+        - dedupKey
+        - scrapedAt

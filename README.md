@@ -1,6 +1,10 @@
-# B2B Data, ATS Jobs, Shopify, News RAG & App Store MCP Tools
+<p align="left">
+  <img src="https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/logo_400.png" alt="B2B Data MCP Tools Logo" width="76" height="76" />
+</p>
 
-Thin client wrappers, MCP server manifests, and Clay HTTP enrichment recipes for five zero-proxy, 256 MB RAM hosted Apify Actors built under [`shashwatbindal`](https://apify.com/shashwatbindal).
+# B2B Data, 12-ATS Jobs, Shopify/WooCommerce, News RAG & App Store MCP Tools
+
+Hosted remote MCP configuration, AI agent rules & skills, Google Sheets Apps Script, OpenAPI 3.1 spec, Make.com blueprints, n8n workflows, Clay HTTP recipes, and zero-dependency client wrappers for five zero-proxy, `256 MB` RAM hosted Apify Actors built under [`shashwatbindal`](https://apify.com/shashwatbindal).
 
 > **Apify API Token:** Create a free Apify account with monthly test credits here: `https://apify.com/shashwatbindal?utm_source=github&utm_medium=organic&utm_campaign=launch_dec2026`
 
@@ -8,17 +12,88 @@ Thin client wrappers, MCP server manifests, and Clay HTTP enrichment recipes for
 
 ## Why These 5 Tools Exist
 
-Most web data pipelines burn budget on headless Chrome instances, residential proxies, and stacked per-event fees—even when an input domain is dead, non-Shopify, or has zero matching jobs. Every Actor in this suite uses direct HTTP/JSON/XML/RSS/DNS resolution, uses a flat **`$0.00005`** start fee, enforces `Limited permissions`, and charges **`$0.00`** for unreachable, duplicate, non-matching, or empty targets.
+Most web data pipelines burn budget on headless Chrome instances, residential proxies, and stacked per-event fees—even when an input domain is dead, non-Shopify, or has zero matching jobs. Every Actor in this suite uses direct HTTP/JSON/XML/RSS/DNS resolution, uses a flat **`$0.00005`** start fee, enforces `Limited permissions`, supports **`outputFormat: "llm_markdown"` (~65% token savings for LLM & MCP loops)**, and charges **`$0.00`** for unreachable, duplicate, non-matching, or empty targets.
+
+---
+
+## Tools
+
+All 5 hosted MCP tools are exposed over Apify's official Streamable-HTTP MCP server (`https://mcp.apify.com`) with zero local runtime or Docker setup required.
+
+### 1. `shashwatbindal/b2b-website-contact-email-verifier`
+- **Price:** **`$1.20 / 1k`** domains (`$0.00005` start fee; **`$0.00`** on unreachable or dead domains; `-10%` to `-30%` on paid Apify tiers).
+- **Capabilities:** Ranked `bestEmail`, `/team` + JSON-LD founder titles (`peopleFound[]`), up to 6 social profiles (`sameAs`), E.164 phones, HTTP-header + SPF/HTML tech stack (28–33+ live tools on SaaS sites across 65+ signatures), `llms.txt` check, corporate people email pattern finder, and live DNS MX/SPF/DMARC deliverability grades (`A–F`).
+- **Key Inputs:** `domains`, `startUrls`, `csvUrl`, `datasetId`, `people`, `verifyDnsEmail`, `detectTechStack`, `outputFormat` (`structured` | `llm_markdown` | `raw`).
+
+### 2. `shashwatbindal/unified-ats-jobs-hiring-leads`
+- **Price:** **`$1.50 / 1k`** jobs (`$0.00005` start fee; **`$0.00`** board-check fee on empty or zero-match boards).
+- **Capabilities:** Direct public JSON/XML APIs across **12 ATS platforms** (**Greenhouse, Ashby, Lever, Workday CXS, Teamtailor, SmartRecruiters, Workable, Recruitee, BreezyHR, Pinpoint, Personio, Rippling**), disclosed USD salary ranges, 40+ tech tags, `hiringSurgeScore`, commercial B2B buying signals, and stateful `onlyNewOrChanged` delta monitoring.
+- **Key Inputs:** `companyBoards`, `presetPacks`, `domains`, `datasetId`, `postedWithinDays`, `minSalaryUsd`, `onlyNewOrChanged`, `outputFormat`.
+
+### 3. `shashwatbindal/shopify-store-catalog-intelligence`
+- **Price:** **`$1.60 / 1k`** verified stores / **`$0.60 / 1k`** product SKUs (`$0.00005` start fee; **`$0.00`** on non-matching stores).
+- **Capabilities:** Verifies Shopify, Shopify Plus & **WooCommerce Store API** (`/wp-json/wc/store/v1/products`) + detects BigCommerce/Magento/Squarespace/Webflow; inspects homepage + sample `/products/{handle}` + `/sitemap.xml` for 62+ apps (`requireApps` / `excludeApps`), themes, full SKU depth (`productVariants[]`, `productImages`, `productDescription`, `productTags`, `productInStock`), and MX-checked contact emails.
+- **Key Inputs:** `domains`, `presetNiches`, `mode` (`STORE_INTELLIGENCE` | `PRODUCT_CATALOG`), `includeWooCommerce`, `inspectSampleProductPage`, `requireApps`, `excludeApps`, `outputFormat`.
+
+### 4. `shashwatbindal/google-news-rss-markdown-feed`
+- **Price:** **`$1.00 / 1k`** articles (`+$0.50 / 1k` optional full-text Markdown; `$0.00005` start fee; **`$0.00`** canonical URL decoding & `$0` Markdown fee on blocked publishers).
+- **Capabilities:** Breaks Google's 100-item RSS cap via date-window slicing, decodes canonical publisher URLs for free, supports multi-region matrices (`US:en`, `GB:en`, `IN:en`, `DE:de`), outputs clean HTTP/2 Markdown + pre-split `markdownChunks` for RAG, extracts tickers & event categories, and deduplicates hourly runs via `onlyNewArticles`.
+- **Key Inputs:** `queries`, `topics`, `timeRange`, `regions`, `decodeArticleUrl`, `extractMarkdown`, `chunkMarkdownForRag`, `onlyNewArticles`, `outputFormat`.
+
+### 5. `shashwatbindal/app-store-play-store-reviews`
+- **Price:** **`$1.50 / 1k`** apps/ASO/charts & **`$0.30 / 1k`** reviews (`$0.00005` start fee).
+- **Capabilities:** Unified 5-mode Apple App Store (iOS) + Google Play (Android) suite: `reviews` (`churnRiskScore`, bug flags, unanswered complaint filter), `app_details` (developer emails & metadata), `search_aso`, `top_charts`, and `developer_portfolio`, plus cross-platform comparison output.
+- **Key Inputs:** `mode`, `platforms`, `countries`, `iosAppIds`, `androidPackageIds`, `onlyIssuesOrChurn`, `onlyUnansweredComplaints`, `outputFormat`.
 
 ### Side-by-Side Pricing & Capability Matrix (Base / Free Tier per 1,000 Records; -10% to -30% on Paid Plans)
 
 | Tool / Actor Slug | Our Price | Typical Store Incumbent | Core Output & Zero-Charge Guarantee |
 | :--- | :---: | :---: | :--- |
-| **`shashwatbindal/b2b-website-contact-email-verifier`** | **`$1.20 / 1k`** | `$2.00 – $12.00 / 1k` (stacked events) | Ranked `bestEmail`, `/team` + JSON-LD founder titles, up to 6 socials (`sameAs`), E.164 phones, HTTP-header + SPF/HTML tech stack (28–33+ live tools on SaaS sites; 65+ signatures), `llms.txt`, people email pattern finder, live DNS MX/SPF/DMARC grades (`A–F`). **`$0` on unreachable domains.** |
-| **`shashwatbindal/unified-ats-jobs-hiring-leads`** | **`$1.50 / 1k`** | `$6.30 – $12.00 / 1k` | 12 public ATS JSON/XML APIs (**Greenhouse, Ashby, Lever, Workday CXS, Teamtailor, SmartRecruiters, Workable, Recruitee, BreezyHR, Pinpoint, Personio, Rippling**), disclosed USD salaries, 40+ tech tags, `hiringSurgeScore`, stateful `onlyNewOrChanged` delta mode. **`$0` board-check fee.** |
-| **`shashwatbindal/google-news-rss-markdown-feed`** | **`$1.00 / 1k`** (`+$0.50` MD) | `$3.75 – $4.00+ / 1k` | Breaks Google's 100-item RSS cap via date-window slicing, **`$0` canonical URL decoding**, multi-region matrix (`US:en`, `GB:en`, `IN:en`, `DE:de`), clean Markdown + `markdownChunks` for RAG, tickers, and hourly dedup (`onlyNewArticles`). |
-| **`shashwatbindal/shopify-store-catalog-intelligence`** | **`$1.60 / 1k`** stores<br>**`$0.60 / 1k`** SKUs | `$5.00 – $5.79 / 1k` | Verifies Shopify, Shopify Plus & **WooCommerce Store API** (`/wp-json/wc/store/v1/products`) + detects BigCommerce/Magento/Squarespace/Webflow; inspects homepage + sample `/products/{handle}` + `/sitemap.xml` for 62+ apps (`requireApps` / `excludeApps`), themes, full SKU depth (`productVariants[]`, `productImages`, `productDescription`, `productTags`, `productInStock`), and MX-checked emails. **`$0` on non-matching stores.** |
-| **`shashwatbindal/app-store-play-store-reviews`** | **`$1.50 / 1k`** apps/ASO<br>**`$0.30 / 1k`** reviews | `$3.00 / 1k` (iOS-only) | Single 5-mode Apple App Store + Google Play suite: `reviews` (churn/bug score + unanswered filter), `app_details` (developer emails), `search_aso`, `top_charts`, and `developer_portfolio`, plus cross-platform comparison JSON. |
+| **`shashwatbindal/b2b-website-contact-email-verifier`** | **`$1.20 / 1k`** | `$2.00 – $12.00 / 1k` (stacked events) | Ranked `bestEmail`, `/team` + JSON-LD founders, 6 socials, E.164 phones, 65+ tech stack, `llms.txt`, live DNS MX/SPF/DMARC (`A–F`). **`$0` on unreachable domains.** |
+| **`shashwatbindal/unified-ats-jobs-hiring-leads`** | **`$1.50 / 1k`** | `$6.30 – $12.00 / 1k` | 12 public ATS JSON/XML APIs (incl. Workday CXS & Teamtailor), USD salaries, 40+ tech tags, `hiringSurgeScore`, stateful `onlyNewOrChanged` deltas. **`$0` board-check fee.** |
+| **`shashwatbindal/shopify-store-catalog-intelligence`** | **`$1.60 / 1k`** stores<br>**`$0.60 / 1k`** SKUs | `$5.00 – $5.79 / 1k` | Shopify, Shopify Plus & WooCommerce Store API verification, 62+ homepage/product-page apps (`requireApps`/`excludeApps`), full SKU variants/images/stock, MX-checked emails. **`$0` on non-matches.** |
+| **`shashwatbindal/google-news-rss-markdown-feed`** | **`$1.00 / 1k`** (`+$0.50` MD) | `$3.75 – $4.00+ / 1k` | Date-window slicing past 100-item cap, **`$0` canonical URL decoding**, multi-region feeds, HTTP/2 Markdown + RAG `markdownChunks`, tickers, hourly dedup. |
+| **`shashwatbindal/app-store-play-store-reviews`** | **`$1.50 / 1k`** apps/ASO<br>**`$0.30 / 1k`** reviews | `$3.00 / 1k` (iOS-only) | Unified 5-mode iOS + Android suite: churn/bug-scored `reviews`, `app_details` (dev emails), `search_aso`, `top_charts`, `developer_portfolio`. |
+
+### Connect via Hosted MCP (Cline, Claude Desktop, Claude Code, Cursor, Windsurf)
+
+Copy [`examples/mcp_cursor_config.json`](examples/mcp_cursor_config.json) into your MCP client settings (`cline_mcp_settings.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`) and replace `YOUR_APIFY_API_TOKEN`:
+
+```json
+{
+  "mcpServers": {
+    "shashwatbindal-b2b-intel": {
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,shashwatbindal/b2b-website-contact-email-verifier,shashwatbindal/unified-ats-jobs-hiring-leads,shashwatbindal/shopify-store-catalog-intelligence,shashwatbindal/google-news-rss-markdown-feed,shashwatbindal/app-store-play-store-reviews",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+### Example Agent Prompts
+- *"Enrich `stripe.com`, `linear.app`, and `posthog.com` with `outputFormat: "llm_markdown"` for ranked emails, `/team` founders, tech stack, and DNS MX grades."*
+- *"Pull full-time Ashby and Workday jobs from AI startups paying at least `$160,000` USD posted in the past 14 days."*
+- *"Find Shopify apparel brands using Klaviyo without Gorgias that have an MX-verified contact email."*
+- *"Fetch the last 24 hours of US and UK Google News on AI funding with decoded canonical publisher URLs and RAG Markdown chunks."*
+- *"Extract unanswered 1–3 star iOS and Android reviews for Slack (`618783545` / `com.Slack`) flagged as crashes or billing issues."*
+
+---
+
+## No-Code & AI Agent Connectors Included
+
+Everything in this repository is ready to copy, import, or wire directly into your stack—zero proxy infrastructure, zero custom backend servers:
+
+| Platform / Runtime | Included Asset | What It Does |
+| :--- | :--- | :--- |
+| **Google Sheets (No-Code)** | [`connectors/google_sheets/ApifyB2BSuite.gs`](connectors/google_sheets/ApifyB2BSuite.gs) ([60s Setup](connectors/google_sheets/SETUP_IN_60_SECONDS.md)) | Adds a 5-tool **Apify B2B Data** menu directly inside Google Sheets with private `UserProperties` token storage and automatic batching. |
+| **ChatGPT Custom GPTs / Dify / LangChain / CrewAI** | [`connectors/openapi/apify_b2b_suite_openapi_3_1.yaml`](connectors/openapi/apify_b2b_suite_openapi_3_1.yaml) | Strict OpenAPI 3.1.0 spec for synchronous `run-sync-get-dataset-items` REST calls across all 5 Actors. |
+| **Make.com (No-Code)** | [`connectors/make_blueprints/`](connectors/make_blueprints/) | 3 importable Scenario blueprints: [B2B Domain Enrichment -> Sheets](connectors/make_blueprints/01_b2b_domain_enrichment_to_sheets.json), [12-ATS Hiring Surge -> Slack](connectors/make_blueprints/02_ats_hiring_surge_to_slack.json), and [Shopify/WooCommerce Audit -> Sheets](connectors/make_blueprints/03_shopify_woocommerce_audit_to_sheets.json). |
+| **n8n (Cloud & Self-Hosted)** | [`n8n_templates/`](n8n_templates/) | 4 validated importable workflow JSONs: [SEC + ATS -> Verified Emails](n8n_templates/01_funded_and_hiring_startups_to_verified_emails.json), [Shopify Klaviyo-without-Gorgias](n8n_templates/02_shopify_agency_prospecting_klaviyo_no_gorgias.json), [AI News RAG Slack Digest](n8n_templates/03_ai_news_rag_daily_digest_slack.json), and [iOS/Android Churn Bug Radar](n8n_templates/04_ios_android_churn_bug_radar_linear_slack.json). |
+| **Cursor AI** | [`.cursor/rules/b2b-data-apify-mcp.mdc`](.cursor/rules/b2b-data-apify-mcp.mdc) | Drop-in Cursor `.mdc` rule that routes data tasks to all 5 hosted MCP tools using `outputFormat: "llm_markdown"` (~65% token savings). |
+| **Claude Code / Agensi / Agent Skills** | [`agensi/SKILL.md`](agensi/SKILL.md) | Portable `SKILL.md` package with tool routing, schema-verified JSON templates, and zero-glue `datasetId` chaining patterns. |
+| **Clay HTTP API** | [`examples/clay_http_enrichment.json`](examples/clay_http_enrichment.json) | Copy-paste Clay HTTP API waterfall columns for B2B Contacts + MX, Shopify 62-App Stack, and 12-ATS Open Roles. |
 
 ---
 
@@ -33,45 +108,17 @@ Each lightweight demo (`<100 KB`, ~10s loop) shows schema-validated Input JSON -
 ![App Store & Play Store Reviews Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_10_app_reviews_demo.gif)
 
 ### 3. Unified 12-ATS Jobs & Hiring Leads — incl. Workday CXS (`$1.50/1k`, `$0` empty boards)
-![Unified 10-ATS Jobs & Hiring Leads Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_11_ats_jobs_demo.gif)
+![Unified 12-ATS Jobs & Hiring Leads Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_11_ats_jobs_demo.gif)
 
 ### 4. Google News RSS & RAG Markdown Feed (`$1.00/1k` + `$0.50/1k` MD, `$0` URL decode)
 ![Google News RSS & RAG Markdown Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_12_google_news_demo.gif)
 
-### 5. Shopify Store & Catalog Intelligence (`$1.60/1k` stores / `$0.60/1k` SKUs, `$0` non-Shopify)
+### 5. Shopify & WooCommerce Store & Catalog Intelligence (`$1.60/1k` stores / `$0.60/1k` SKUs, `$0` non-matching)
 ![Shopify Store & Catalog Intelligence Demo](https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_13_shopify_intel_demo.gif)
 
-*(These raw GitHub URLs are also ready to embed directly in Dev.to articles and Apify Actor Store READMEs.)*
-
 ---
 
-## 1. Connect via Hosted MCP (Claude Desktop, Cursor, Windsurf, Cline)
-
-Copy [`examples/mcp_cursor_config.json`](examples/mcp_cursor_config.json) into your MCP client settings and replace `YOUR_APIFY_API_TOKEN`:
-
-```json
-{
-  "mcpServers": {
-    "shashwatbindal-b2b-intel": {
-      "url": "https://mcp.apify.com/?tools=fetch-actor-details,shashwatbindal/b2b-website-contact-email-verifier,shashwatbindal/unified-ats-jobs-hiring-leads,shashwatbindal/google-news-rss-markdown-feed,shashwatbindal/shopify-store-catalog-intelligence,shashwatbindal/app-store-play-store-reviews",
-      "headers": {
-        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
-      }
-    }
-  }
-}
-```
-
-### Example Agent Prompts
-- *"Enrich `stripe.com`, `linear.app`, and `posthog.com` with ranked emails, `/team` founders, tech stack, and DNS MX grades."*
-- *"Pull full-time Ashby jobs from AI startups paying at least `$160,000` USD posted in the past 14 days."*
-- *"Find Shopify apparel brands using Klaviyo without Gorgias that have an MX-verified contact email."*
-- *"Fetch the last 24 hours of US and UK Google News on AI funding with decoded canonical publisher URLs and RAG Markdown chunks."*
-- *"Extract unanswered 1–3 star iOS and Android reviews for Slack (`618783545` / `com.Slack`) flagged as crashes or billing issues."*
-
----
-
-## 2. Python & Node.js Quickstarts (Zero External Dependencies)
+## Python & Node.js Quickstarts (Zero External Dependencies)
 
 Both client scripts call Apify's synchronous dataset endpoint (`run-sync-get-dataset-items`) using only built-in HTTP libraries (`urllib.request` in Python 3, native `fetch` in Node.js 18+).
 
@@ -87,37 +134,41 @@ node examples/node_quickstart.mjs
 
 ---
 
-## 3. Clay HTTP API Waterfall Recipes
-
-Open [`examples/clay_http_enrichment.json`](examples/clay_http_enrichment.json) for copy-paste Clay HTTP API column definitions covering:
-1. **B2B Domain -> Ranked Email + Decision-Maker + DNS MX Grade** (`$1.20/1k`)
-2. **Domain -> Shopify Plus + 62-App Stack + Contact Email** (`$1.60/1k`, `$0` on non-Shopify)
-3. **Domain -> Live 12-ATS Open Roles + Disclosed Salaries (incl. Workday CXS)** (`$1.50/1k`, `$0` on unresolved boards)
-
----
-
-## 4. Repository Layout & MCP Registry Manifests
+## Repository Layout & MCP Registry Manifests
 
 Public companion repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shashwat282002/b2b-data-mcp-tools)
 
 ```text
 .
 ├── README.md
-├── server.json                         # Official MCP Registry manifest (schema 2025-10-17)
-├── glama.json                          # Glama.ai directory manifest
-├── smithery.yaml                       # Smithery.ai remote HTTP config schema
+├── server.json                                             # Official MCP Registry manifest (schema 2025-10-17)
+├── glama.json                                              # Glama.ai directory manifest
+├── smithery.yaml                                           # Smithery.ai remote HTTP config schema
+├── .cursor/
+│   └── rules/
+│       └── b2b-data-apify-mcp.mdc                          # Cursor AI MCP routing & llm_markdown rule
+├── agensi/
+│   └── SKILL.md                                            # Portable Claude Code / Agensi Agent Skill
 ├── assets/
-│   └── demos/                          # 5 lightweight silent console demo GIFs (<100 KB each)
-├── n8n_templates/                      # 4 validated, importable n8n workflow JSON templates
+│   ├── logo_400.png                                        # 400x400 brand icon (Cline MCP Marketplace)
+│   └── demos/                                              # 5 lightweight silent console demo GIFs (<100 KB)
+├── connectors/
+│   ├── google_sheets/
+│   │   ├── ApifyB2BSuite.gs                                # One-click Google Sheets Apps Script suite
+│   │   └── SETUP_IN_60_SECONDS.md                          # 3-step Google Sheets installation guide
+│   ├── make_blueprints/                                    # 3 importable Make.com Scenario JSON blueprints
+│   └── openapi/
+│       └── apify_b2b_suite_openapi_3_1.yaml                # OpenAPI 3.1.0 spec for Custom GPTs / Dify / LangChain
+├── n8n_templates/                                          # 4 validated, importable n8n workflow JSONs
 └── examples/
-    ├── clay_http_enrichment.json       # Copy-paste Clay HTTP API enrichment columns
-    ├── mcp_cursor_config.json          # Claude Desktop / Cursor / Windsurf MCP config
-    ├── node_quickstart.mjs             # Zero-dependency Node.js >=18 REST client
-    └── python_quickstart.py            # Zero-dependency Python 3 REST client
+    ├── clay_http_enrichment.json                           # Copy-paste Clay HTTP API enrichment columns
+    ├── mcp_cursor_config.json                              # Claude Desktop / Cursor / Windsurf / Cline MCP config
+    ├── node_quickstart.mjs                                 # Zero-dependency Node.js >=18 REST client
+    └── python_quickstart.py                                # Zero-dependency Python 3 REST client
 ```
 
 ---
 
 ## License
 
-MIT — Client wrappers, configuration templates, and manifests in this repository are free to fork, modify, and embed in commercial automation workflows.
+MIT — Client wrappers, connectors, rules, configuration templates, and manifests in this repository are free to fork, modify, and embed in commercial automation workflows.
