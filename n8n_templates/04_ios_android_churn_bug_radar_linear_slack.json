@@ -1,0 +1,233 @@
+{
+  "name": "iOS & Android Churn/Bug Review Radar to Slack + Linear/Jira",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## iOS + Android Churn & Bug Review Radar\n\n**What this workflow does:**\n1. Pulls fresh, unanswered user complaints from BOTH Apple App Store (iOS) and Google Play (Android) in a single run via `shashwatbindal/app-store-play-store-reviews` ($0.30/1k churn-scored reviews; $1.50/1k app profiles/ASO).\n2. Uses `onlyUnansweredComplaints: true` + `onlyNewReviews: true` + `stateKey` so daily runs emit only unseen negative reviews.\n3. Filters for high-severity churn & crash triggers (`churnRiskScore >= 70`).\n4. Alerts `#product-bugs` in Slack AND creates an actionable issue payload for Linear or Jira via webhook.\n\n**Setup (2 minutes):**\n- Create an Apify account: https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n- Replace `iosAppIds` and `androidPackageIds` with your own (or competitor) app IDs.\n- Add a **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer <YOUR_APIFY_TOKEN>`).\n- Configure your Slack channel and Linear/Jira webhook URL.",
+        "height": 420,
+        "width": 460,
+        "color": 4
+      },
+      "id": "wf04-note-overview",
+      "name": "Setup & Architecture",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Cross-Platform Parity Report\nWhen both `ios` and `android` run together, the Actor automatically writes a `PLATFORM_COMPARISON` JSON report to its Key-Value Store comparing iOS vs Android avg rating, churn %, and top 3 bug categories.",
+        "height": 170,
+        "width": 350,
+        "color": 5
+      },
+      "id": "wf04-note-parity",
+      "name": "Cross-Platform Bonus",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "wf04-trigger-daily",
+      "name": "Daily 9AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~app-store-play-store-reviews/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"mode\": \"reviews\",\n  \"platforms\": [\"ios\", \"android\"],\n  \"countries\": [\"us\"],\n  \"iosAppIds\": [\"544007664\"],\n  \"androidPackageIds\": [\"com.google.android.youtube\"],\n  \"sortBy\": \"mostrecent\",\n  \"minRating\": 1,\n  \"maxRating\": 3,\n  \"onlyUnansweredComplaints\": true,\n  \"onlyNewReviews\": true,\n  \"stateKey\": \"n8n_churn_bug_radar\",\n  \"maxResults\": 80\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "wf04-apify-reviews",
+      "name": "Apify: iOS & Android Churn Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-churn-70",
+              "leftValue": "={{ Number($json.churnRiskScore || 0) }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "wf04-if-churn-70",
+      "name": "Filter churnRiskScore >= 70",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*High Churn-Risk Review ({{ $json.platform.toUpperCase() }})* | {{ $json.appName }} (v{{ $json.appVersion || 'unknown' }})\n• *Rating:* {{ $json.rating }}/5 | *Churn Risk:* *{{ $json.churnRiskScore }}/100* | *Bug:* {{ $json.isBugReport }} | *Competitor Mention:* {{ $json.isCompetitorMention }}\n• *Issues:* `{{ ($json.issueCategories || []).join(', ') || 'general' }}`\n• *Summary:* {{ $json.actionableSummary || $json.title }}\n> {{ ($json.content || '').slice(0, 320) }}",
+        "otherOptions": {}
+      },
+      "id": "wf04-slack-bugs",
+      "name": "Slack: Alert #product-bugs",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1060,
+        100
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://example.com/webhooks/linear-or-jira-intake",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ title: '[' + ($json.platform || 'mobile').toUpperCase() + ' Churn ' + $json.churnRiskScore + '] ' + ($json.title || $json.actionableSummary || 'User Bug Report'), description: 'App: ' + ($json.appName || '') + ' (v' + ($json.appVersion || 'unknown') + ')\\nRating: ' + $json.rating + '/5\\nIssues: ' + ($json.issueCategories || []).join(', ') + '\\nCompetitor Mention: ' + $json.isCompetitorMention + '\\n\\nReview:\\n' + ($json.content || '') + '\\n\\nURL: ' + ($json.reviewUrl || ''), priority: $json.churnRiskScore >= 85 ? 1 : 2, labels: ['app-review-radar', $json.platform || 'mobile', ...($json.issueCategories || [])] }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "wf04-webhook-issue",
+      "name": "Linear / Jira Intake Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1060,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_ISSUE_TRACKER_AUTH_ID",
+          "name": "Linear or Jira Webhook Auth"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily 9AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify: iOS & Android Churn Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: iOS & Android Churn Reviews": {
+      "main": [
+        [
+          {
+            "node": "Filter churnRiskScore >= 70",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter churnRiskScore >= 70": {
+      "main": [
+        [
+          {
+            "node": "Slack: Alert #product-bugs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Linear / Jira Intake Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "44444444-4444-4444-8444-444444444404",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Product"
+    },
+    {
+      "name": "Customer Support"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}

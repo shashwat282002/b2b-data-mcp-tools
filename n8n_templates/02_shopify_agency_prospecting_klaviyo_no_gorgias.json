@@ -1,0 +1,254 @@
+{
+  "name": "Shopify Agency Prospecting: Klaviyo Stores Without Gorgias",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Shopify Agency Prospecting (Klaviyo YES, Gorgias NO)\n\n**What this workflow does:**\n1. Scans curated DTC Shopify niches (or your own CSV/Apify dataset) using `shashwatbindal/shopify-store-catalog-intelligence` ($1.60/1k verified stores vs $5.00–$5.79/1k competitors).\n2. Inspects BOTH the homepage and a sample `/products/{handle}` page to detect 62 Shopify apps (including subscriptions, helpdesks, and review widgets that only load on product pages).\n3. Filters directly inside the Actor for `requireApps: [\"Klaviyo\"]`, `excludeApps: [\"Gorgias\"]`, `onlyWithEmail: true`, and `onlyNewStores: true` — charging **$0** for non-Shopify or filtered-out domains.\n4. Keeps high-value prospects (`ecommerceLeadScore >= 75`), logs them to Google Sheets, and notifies Slack `#agency-prospects`.\n\n**Setup (2 minutes):**\n- Create an Apify account: https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n- Add a **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer <YOUR_APIFY_TOKEN>`).\n- Adjust `requireApps` / `excludeApps` or supply your own `csvUrl` / `domains` array.",
+        "height": 420,
+        "width": 460,
+        "color": 4
+      },
+      "id": "wf02-note-overview",
+      "name": "Setup & Architecture",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Swap Target App Pairs Easily\n- **CX / Support Agencies:** `requireApps: [\"Klaviyo\"]`, `excludeApps: [\"Gorgias\", \"Zendesk\"]`\n- **Retention Agencies:** `requireApps: [\"Shopify Plus\"]`, `excludeApps: [\"Recharge\", \"Skio\"]`\n- **CRO / Review Agencies:** `requireApps: [\"Klaviyo\"]`, `excludeApps: [\"Okendo\", \"Yotpo\"]`\n\nStateful dedup (`onlyNewStores: true`) ensures weekly runs never double-bill previously qualified stores.",
+        "height": 210,
+        "width": 360,
+        "color": 5
+      },
+      "id": "wf02-note-recipes",
+      "name": "Agency Filter Recipes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "wf02-trigger-weekly",
+      "name": "Weekly Monday 9AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"mode\": \"STORE_INTELLIGENCE\",\n  \"presetNiches\": [\"APPAREL_FITNESS\", \"BEAUTY_COSMETICS\", \"FOOD_BEVERAGE\", \"HOME_LIFESTYLE\"],\n  \"skipNonShopify\": true,\n  \"inspectSampleProductPage\": true,\n  \"detectShopifyApps\": true,\n  \"extractContacts\": true,\n  \"verifyEmailDns\": true,\n  \"requireApps\": [\"Klaviyo\"],\n  \"excludeApps\": [\"Gorgias\"],\n  \"onlyWithEmail\": true,\n  \"onlyNewStores\": true,\n  \"historyName\": \"n8n_klaviyo_no_gorgias\",\n  \"maxResults\": 50\n}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "wf02-apify-shopify",
+      "name": "Apify: Shopify Store Intel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-lead-score-75",
+              "leftValue": "={{ Number($json.ecommerceLeadScore || 0) }}",
+              "rightValue": 75,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "wf02-if-score-75",
+      "name": "Filter ecommerceLeadScore >= 75",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Shopify_Prospects",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "shopName": "={{ $json.shopName }}",
+            "ecommerceLeadScore": "={{ $json.ecommerceLeadScore }}",
+            "isShopifyPlus": "={{ $json.isShopifyPlus }}",
+            "shopifyThemeName": "={{ $json.shopifyThemeName || '' }}",
+            "sitemapProductCount": "={{ $json.sitemapProductCount || $json.productCountSampled || 0 }}",
+            "medianPrice": "={{ $json.medianPrice || '' }}",
+            "currency": "={{ $json.currency || '' }}",
+            "contactEmail": "={{ ($json.contactEmails || [])[0] || '' }}",
+            "emailMxValid": "={{ $json.emailMxValid }}",
+            "detectedShopifyApps": "={{ ($json.detectedShopifyApps || []).join(', ') }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "wf02-sheets-append",
+      "name": "Google Sheets: Save Prospect",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1060,
+        100
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*High-Score Shopify Prospect* | {{ $json.shopName || $json.domain }} ({{ $json.isShopifyPlus ? 'Shopify Plus' : 'Shopify' }})\n• *Lead Score:* {{ $json.ecommerceLeadScore }}/100 | *Catalog:* {{ $json.sitemapProductCount || $json.productCountSampled }} SKUs (Median: {{ $json.currency }} {{ $json.medianPrice }})\n• *Email:* `{{ ($json.contactEmails || [])[0] || 'N/A' }}` (MX Valid: {{ $json.emailMxValid }})\n• *Theme:* {{ $json.shopifyThemeName || 'Custom' }} | *Apps:* {{ ($json.detectedShopifyApps || []).slice(0, 8).join(', ') }}\n• *Store:* {{ $json.storeUrl || ('https://' + $json.domain) }}",
+        "otherOptions": {}
+      },
+      "id": "wf02-slack-alert",
+      "name": "Slack: Post #agency-prospects",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1060,
+        300
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Weekly Monday 9AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify: Shopify Store Intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Shopify Store Intel": {
+      "main": [
+        [
+          {
+            "node": "Filter ecommerceLeadScore >= 75",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter ecommerceLeadScore >= 75": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Save Prospect",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack: Post #agency-prospects",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "22222222-2222-4222-8222-222222222202",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Shopify"
+    },
+    {
+      "name": "Ecommerce"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}

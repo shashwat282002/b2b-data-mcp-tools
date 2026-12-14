@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.shashwat282002/b2b-data-mcp-tools",
+  "title": "B2B Lead, ATS Jobs, Shopify, Google News & App Store Intel MCP",
+  "description": "Zero-proxy hosted MCP tools via Apify for B2B contact/MX verification, 10-ATS job leads, Google News RAG Markdown, Shopify app-stack prospecting, and unified iOS/Android App Store intelligence.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/shashwatbindal",
+  "repository": {
+    "url": "https://github.com/shashwat282002/b2b-data-mcp-tools",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=fetch-actor-details,shashwatbindal/b2b-website-contact-email-verifier,shashwatbindal/unified-ats-jobs-hiring-leads,shashwatbindal/google-news-rss-markdown-feed,shashwatbindal/shopify-store-catalog-intelligence,shashwatbindal/app-store-play-store-reviews",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN>",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

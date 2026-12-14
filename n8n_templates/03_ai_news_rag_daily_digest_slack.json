@@ -1,0 +1,223 @@
+{
+  "name": "AI News & RAG Market-Intel Digest to Slack (Google News Markdown)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI News & RAG Daily Market-Intel Digest\n\n**What this workflow does:**\n1. Runs hourly or daily via `shashwatbindal/google-news-rss-markdown-feed` ($1.00/1k decoded headlines + $0.50/1k clean Markdown vs $3.75–$4.00/1k competitors).\n2. Decodes Google News redirect URLs to canonical publisher URLs at **$0 extra cost**.\n3. Deduplicates across runs using `onlyNewArticles: true` + `stateKey` so cron schedules never alert twice or double-bill.\n4. Extracts full article Markdown + pre-split `markdownChunks` ready for RAG/vector DB ingestion.\n5. Filters for high-signal `eventCategories` (`funding`, `ma_acquisition`, `earnings`) and posts a structured briefing to Slack `#market-intel`.\n\n**Setup (2 minutes):**\n- Create an Apify account: https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n- Add a **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer <YOUR_APIFY_TOKEN>`).\n- Connect Slack and select your `#market-intel` channel.",
+        "height": 420,
+        "width": 460,
+        "color": 4
+      },
+      "id": "wf03-note-overview",
+      "name": "Setup & Architecture",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Optional RAG / Vector DB Extension\nEach passing article already contains `markdownChunks` (pre-chunked clean Markdown), `detectedTickers`, `eventCategories`, and `sentimentScore`. Wire a Pinecone, Qdrant, or Supabase Vector Store node straight off `Filter Deal & Earnings Events` to index every story automatically.",
+        "height": 180,
+        "width": 360,
+        "color": 6
+      },
+      "id": "wf03-note-rag",
+      "name": "RAG Pipeline Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        520,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "wf03-trigger-6h",
+      "name": "Every 6 Hours Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~google-news-rss-markdown-feed/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"queries\": [\"AI startup funding\", \"SaaS acquisition\", \"NVIDIA earnings\"],\n  \"timeRange\": \"24h\",\n  \"country\": \"US\",\n  \"language\": \"en\",\n  \"decodeArticleUrl\": true,\n  \"extractMarkdown\": true,\n  \"chunkMarkdownForRag\": true,\n  \"onlyNewArticles\": true,\n  \"stateKey\": \"n8n_market_intel_digest\",\n  \"maxResults\": 40\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "wf03-apify-news",
+      "name": "Apify: Google News Markdown Feed",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-target-events",
+              "leftValue": "={{ ($json.eventCategories || []).some(c => ['funding', 'ma_acquisition', 'earnings'].includes(c)) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "wf03-if-events",
+      "name": "Filter Deal & Earnings Events",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build a crisp Slack briefing digest and preserve RAG chunks for optional downstream vector ingestion.\nconst items = $input.all();\nif (items.length === 0) return [];\n\nconst lines = items.slice(0, 15).map((item, idx) => {\n  const a = item.json;\n  const events = (a.eventCategories || []).join(', ');\n  const tickers = (a.detectedTickers || []).length ? (' | Tickers: ' + (a.detectedTickers || []).join(', ')) : '';\n  const url = a.decodedArticleUrl || a.canonicalUrl || a.googleNewsUrl || '';\n  const chunks = Array.isArray(a.markdownChunks) ? a.markdownChunks.length : 0;\n  const excerpt = (a.metaDescription || a.snippet || '').slice(0, 180);\n  return '*' + (idx + 1) + '. <' + url + '|' + (a.cleanTitle || a.title) + '>*\\n_' + (a.publisherName || a.publisherDomain) + '_ | Events: `' + events + '`' + tickers + ' | Sentiment: ' + (a.sentimentHint || 'neutral') + ' | RAG Chunks: ' + chunks + '\\n> ' + excerpt;\n});\n\nreturn [{\n  json: {\n    articleCount: items.length,\n    slackMessage: '*Market-Intel News Digest (' + items.length + ' new funding / M&A / earnings stories)*\\n\\n' + lines.join('\\n\\n'),\n    ragPayload: items.map(i => ({\n      articleId: i.json.articleId,\n      url: i.json.decodedArticleUrl || i.json.canonicalUrl,\n      title: i.json.cleanTitle || i.json.title,\n      eventCategories: i.json.eventCategories || [],\n      detectedTickers: i.json.detectedTickers || [],\n      markdownChunks: i.json.markdownChunks || []\n    }))\n  }\n}];"
+      },
+      "id": "wf03-code-digest",
+      "name": "Format Slack & RAG Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackMessage }}",
+        "otherOptions": {}
+      },
+      "id": "wf03-slack-digest",
+      "name": "Slack: Post #market-intel",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        200
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every 6 Hours Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify: Google News Markdown Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Google News Markdown Feed": {
+      "main": [
+        [
+          {
+            "node": "Filter Deal & Earnings Events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Deal & Earnings Events": {
+      "main": [
+        [
+          {
+            "node": "Format Slack & RAG Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Slack & RAG Digest": {
+      "main": [
+        [
+          {
+            "node": "Slack: Post #market-intel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "33333333-3333-4333-8333-333333333303",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "AI"
+    },
+    {
+      "name": "RAG"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}

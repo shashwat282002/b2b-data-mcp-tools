@@ -1,0 +1,431 @@
+{
+  "name": "Funded & Hiring Startups to MX-Verified B2B Emails (SEC + ATS + DNS)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Funded & Hiring Startups -> MX-Verified Emails\n\n**What this workflow does:**\n1. Pulls newly funded US startups from SEC EDGAR Form D & Form C (`shashwatbindal/sec-startup-funding-leads`, $5.00/1k).\n2. Pulls live open engineering & GTM roles across 10 public ATS platforms (`shashwatbindal/unified-ats-jobs-hiring-leads`, $1.50/1k vs $12/1k incumbents).\n3. Merges and deduplicates company domains into a single batch.\n4. Crawls each domain with zero headless browsers to extract decision-makers, ranked emails, 65+ tech-stack tools, and live DNS MX/SPF/DMARC grades (`shashwatbindal/b2b-website-contact-email-verifier`, $1.20/1k).\n5. Filters for deliverability (`mxGrade` A or B, `acceptsEmail: true`), logs to Google Sheets & HubSpot, and posts high-intent alerts to Slack.\n\n**Setup (2 minutes):**\n- Create an Apify account: https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n- Add a **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer <YOUR_APIFY_TOKEN>`).\n- Connect your Google Sheets, HubSpot, and Slack credentials.\n- Optional: swap HTTP Request nodes for the verified Apify community node if installed.",
+        "height": 420,
+        "width": 460,
+        "color": 4
+      },
+      "id": "wf01-note-overview",
+      "name": "Setup & Architecture",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -320,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Cost Control Tip\nBoth `unified-ats-jobs-hiring-leads` (`$1.50/1k`) and `b2b-website-contact-email-verifier` (`$1.20/1k`) charge **$0** on dead, unreachable, or zero-match domains and use a `$0.00005` start fee. Set `onlyNewOrChanged: true` on the ATS node so daily runs only return fresh openings.",
+        "height": 180,
+        "width": 340,
+        "color": 6
+      },
+      "id": "wf01-note-cost",
+      "name": "Cost & Delta Tip",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        -240
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "wf01-trigger-daily",
+      "name": "Daily 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~sec-startup-funding-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"forms\": [\"D\", \"C\"],\n  \"daysBack\": 7,\n  \"excludePooledFunds\": true,\n  \"excludeRealEstate\": true,\n  \"minLeadScore\": 60,\n  \"maxResults\": 30\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "wf01-apify-sec",
+      "name": "Apify: SEC Funding Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        120
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"presetPacks\": [\"AI_STARTUPS\", \"FINTECH\", \"DEVTOOLS_SAAS\"],\n  \"keywords\": [\"Account Executive\", \"Head of Sales\", \"Staff Engineer\", \"RevOps\"],\n  \"postedWithinDays\": 7,\n  \"onlyNewOrChanged\": true,\n  \"stateKey\": \"n8n_funded_hiring_pipeline\",\n  \"maxItemsPerCompany\": 3,\n  \"maxResults\": 50\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "wf01-apify-ats",
+      "name": "Apify: Unified ATS Hiring Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        360
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "wf01-merge-signals",
+      "name": "Merge SEC & ATS Signals",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        760,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize websites from SEC Form D/C filings and ATS job boards into unique clean domains.\nconst domainMap = new Map();\n\nfunction cleanDomain(raw) {\n  if (!raw || typeof raw !== 'string') return '';\n  let v = raw.trim().toLowerCase();\n  v = v.replace(/^https?:\\/\\//, '').replace(/^www\\./, '');\n  v = v.split('/')[0].split('?')[0].split('#')[0];\n  if (!v.includes('.') || v.includes('sec.gov') || v.includes('greenhouse.io') || v.includes('lever.co') || v.includes('ashbyhq.com')) {\n    return '';\n  }\n  return v;\n}\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const domain = cleanDomain(d.companyDomain || d.website || '');\n  if (!domain) continue;\n  const existing = domainMap.get(domain) || {\n    domain,\n    companyName: d.companyName || domain,\n    sources: [],\n    fundingUsd: 0,\n    openRolesSampled: 0,\n    hiringSignals: []\n  };\n  if (d.formType) {\n    if (!existing.sources.includes('SEC_' + d.formType)) existing.sources.push('SEC_' + d.formType);\n    existing.fundingUsd = Math.max(existing.fundingUsd, Number(d.amountSoldUsd || d.totalOfferingUsd || 0));\n  }\n  if (d.atsPlatform) {\n    if (!existing.sources.includes('ATS_' + d.atsPlatform)) existing.sources.push('ATS_' + d.atsPlatform);\n    existing.openRolesSampled += 1;\n    if (Array.isArray(d.b2bHiringSignals)) {\n      for (const sig of d.b2bHiringSignals) {\n        if (!existing.hiringSignals.includes(sig)) existing.hiringSignals.push(sig);\n      }\n    }\n  }\n  domainMap.set(domain, existing);\n}\n\nconst domains = Array.from(domainMap.keys()).slice(0, 50);\nif (domains.length === 0) {\n  return [];\n}\n\nreturn [{\n  json: {\n    domains,\n    domainMetadata: Object.fromEntries(domainMap.entries()),\n    totalUniqueDomains: domains.length\n  }\n}];"
+      },
+      "id": "wf01-code-dedupe",
+      "name": "Deduplicate Target Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, maxPagesPerDomain: 5, includePeople: true, defaultPhoneCountry: 'US', verifyDnsEmail: true, detectTechStack: true, excludeRoleEmails: false, minEnrichmentScore: 40, maxResults: 50 }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "wf01-apify-verifier",
+      "name": "Apify: Verify Emails & Tech Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1260,
+        240
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-accepts-email",
+              "leftValue": "={{ $json.acceptsEmail }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cond-best-email-exists",
+              "leftValue": "={{ $json.bestEmail }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "cond-mx-grade-ab",
+              "leftValue": "={{ ['A', 'B'].includes($json.mxGrade) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "wf01-if-mx-ab",
+      "name": "Filter MX Grade A/B Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Verified_Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "companyName": "={{ $json.companyName }}",
+            "bestEmail": "={{ $json.bestEmail }}",
+            "mxGrade": "={{ $json.mxGrade }}",
+            "mailProvider": "={{ $json.mailProvider }}",
+            "enrichmentScore": "={{ $json.enrichmentScore }}",
+            "techStack": "={{ ($json.techStack || []).join(', ') }}",
+            "linkedinUrl": "={{ $json.linkedinUrl || '' }}",
+            "decisionMakersCount": "={{ ($json.peopleFound || []).length }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "wf01-sheets-append",
+      "name": "Google Sheets: Log Verified Lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1800,
+        80
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $json.bestEmail }}",
+        "additionalFields": {
+          "companyName": "={{ $json.companyName }}",
+          "websiteUrl": "={{ $json.websiteUrl || ('https://' + $json.domain) }}"
+        }
+      },
+      "id": "wf01-hubspot-upsert",
+      "name": "HubSpot: Upsert Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        1800,
+        240
+      ],
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_WITH_HUBSPOT_CRED_ID",
+          "name": "HubSpot App Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*New Verified Startup Lead* | {{ $json.companyName || $json.domain }}\n• *Email:* `{{ $json.bestEmail }}` (MX Grade *{{ $json.mxGrade }}* | {{ $json.mailProvider || 'Custom MX' }})\n• *Enrichment Score:* {{ $json.enrichmentScore }}/100 | *Decision Makers:* {{ ($json.peopleFound || []).length }}\n• *Tech Stack:* {{ ($json.techStack || []).slice(0, 6).join(', ') || 'None detected' }}\n• *Site:* {{ $json.websiteUrl || ('https://' + $json.domain) }}",
+        "otherOptions": {}
+      },
+      "id": "wf01-slack-alert",
+      "name": "Slack: Alert #outbound-leads",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1800,
+        400
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily 8AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Apify: SEC Funding Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Apify: Unified ATS Hiring Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: SEC Funding Leads": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC & ATS Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Unified ATS Hiring Leads": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC & ATS Signals",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge SEC & ATS Signals": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate Target Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate Target Domains": {
+      "main": [
+        [
+          {
+            "node": "Apify: Verify Emails & Tech Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Verify Emails & Tech Stack": {
+      "main": [
+        [
+          {
+            "node": "Filter MX Grade A/B Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter MX Grade A/B Only": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Log Verified Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HubSpot: Upsert Contact",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Slack: Alert #outbound-leads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "11111111-1111-4111-8111-111111111101",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Lead Generation"
+    },
+    {
+      "name": "B2B Sales"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}

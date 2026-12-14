@@ -1,0 +1,98 @@
+{
+  "description": "Ready-to-paste Clay HTTP API column templates calling Apify run-sync-get-dataset-items endpoints. Replace YOUR_APIFY_API_TOKEN with your Apify token (get free monthly test credits at https://apify.com/shashwatbindal?utm_source=clay&utm_medium=organic&utm_campaign=launch_dec2026) and map {{domain}} to your Clay table column.",
+  "recipes": [
+    {
+      "name": "1. B2B Website Contact, Decision-Makers, Tech Stack & Live MX/SPF/DMARC Grade ($1.20/1k, $0 on unreachable)",
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items?memory=256&timeout=60",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "domains": [
+          "{{domain}}"
+        ],
+        "maxPagesPerDomain": 5,
+        "includePeople": true,
+        "defaultPhoneCountry": "US",
+        "verifyDnsEmail": true,
+        "detectTechStack": true,
+        "excludeRoleEmails": false,
+        "maxResults": 1
+      },
+      "recommendedClayOutputFields": [
+        "0.bestEmail",
+        "0.acceptsEmail",
+        "0.mxGrade",
+        "0.mailProvider",
+        "0.phones.0",
+        "0.peopleFound.0.name",
+        "0.peopleFound.0.title",
+        "0.peopleFound.0.linkedinUrl",
+        "0.techStack",
+        "0.enrichmentScore"
+      ]
+    },
+    {
+      "name": "2. Shopify Store Verification, 62-App Stack & Contact Email Check ($1.60/1k verified stores, $0 on non-Shopify)",
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items?memory=256&timeout=60",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "domains": [
+          "{{domain}}"
+        ],
+        "mode": "STORE_INTELLIGENCE",
+        "skipNonShopify": true,
+        "inspectSampleProductPage": true,
+        "maxProductsPerStore": 50,
+        "detectShopifyApps": true,
+        "extractContacts": true,
+        "verifyEmailDns": true,
+        "maxResults": 1
+      },
+      "recommendedClayOutputFields": [
+        "0.isShopify",
+        "0.isShopifyPlus",
+        "0.shopifyThemeName",
+        "0.detectedShopifyApps",
+        "0.sitemapProductCount",
+        "0.contactEmails.0",
+        "0.emailMxValid",
+        "0.ecommerceLeadScore"
+      ]
+    },
+    {
+      "name": "3. Live 10-ATS Hiring Signals & Disclosed Salaries by Company Domain ($1.50/1k jobs, $0 on unresolved boards)",
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items?memory=256&timeout=60",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN",
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "domains": [
+          "{{domain}}"
+        ],
+        "postedWithinDays": 30,
+        "descriptionFormat": "none",
+        "maxItemsPerCompany": 10,
+        "maxResults": 10
+      },
+      "recommendedClayOutputFields": [
+        "0.atsPlatform",
+        "0.companyName",
+        "0.jobTitle",
+        "0.department",
+        "0.salaryMinUsd",
+        "0.salaryMaxUsd",
+        "0.hiringSurgeScore",
+        "0.jobUrl"
+      ]
+    }
+  ]
+}
