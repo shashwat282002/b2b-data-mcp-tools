@@ -433,6 +433,7 @@
     mcp: {
       desc: 'Drop into .cursor/mcp.json, claude_desktop_config.json, or cline_mcp_settings.json (Streamable-HTTP MCP)',
       url: 'https://github.com/shashwat282002/b2b-data-mcp-tools/blob/main/examples/mcp_cursor_config.json',
+      linkLabel: 'View file on GitHub ↗',
       isJson: true,
       code: `{
   "mcpServers": {
@@ -445,11 +446,26 @@
   }
 }`,
     },
-    n8n: {
-      desc: 'Works on n8n Cloud & self-hosted via standard HTTP Request nodes (4 validated JSON workflows in repo)',
-      url: 'https://github.com/shashwat282002/b2b-data-mcp-tools/tree/main/n8n_templates',
+    standby: {
+      desc: 'Live Apify Standby Mode (<1s Instant REST API, 59 to 74 MB avg RAM) for #9 Contacts & MX and #11 12-ATS Jobs',
+      url: 'https://apify.com/shashwatbindal?utm_source=github_pages',
+      linkLabel: 'Open Standby Actors on Apify ↗',
       isJson: false,
-      code: `// n8n HTTP Request Node - POST Synchronous Dataset Run
+      code: `# #9 B2B Website Contact, Tech Stack & Live DNS MX Verifier (Standby <1s, 59 to 74 MB avg RAM)
+curl -H "Authorization: Bearer $APIFY_TOKEN" "https://shashwatbindal--b2b-website-contact-email-verifier.apify.actor/verify?url=stripe.com"
+
+# #11 Unified 12-ATS Jobs & Hiring Leads (Standby <1s, 59 to 74 MB avg RAM)
+curl -H "Authorization: Bearer $APIFY_TOKEN" "https://shashwatbindal--unified-ats-jobs-hiring-leads.apify.actor/jobs?target=greenhouse:stripe&maxJobs=5"`,
+    },
+    n8n: {
+      desc: 'Official Approved n8n Template #25191 live on n8n.io + 4 validated JSON workflows for n8n Cloud & self-hosted',
+      url: 'https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/',
+      linkLabel: 'Open Official n8n Template #25191 ↗',
+      isJson: false,
+      code: `// Official Approved n8n Template #25191 (1-Click Import on n8n.io):
+// https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/
+//
+// n8n HTTP Request Node - POST Synchronous Dataset Run
 // URL: https://api.apify.com/v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items?memory=256&timeout=120
 // Header: Authorization: Bearer YOUR_APIFY_API_TOKEN
 
@@ -462,7 +478,7 @@
 }
 
 // Included importable templates in n8n_templates/:
-// 01_funded_and_hiring_startups_to_verified_emails.json
+// 01_funded_and_hiring_startups_to_verified_emails.json (Live as Official n8n Template #25191)
 // 02_shopify_agency_prospecting_klaviyo_no_gorgias.json
 // 03_ai_news_rag_daily_digest_slack.json
 // 04_ios_android_churn_bug_radar_linear_slack.json`,
@@ -530,12 +546,17 @@ function onOpen() {
   const integDesc = document.getElementById('integ-desc');
   const integRepoLink = document.getElementById('integ-repo-link');
   const integCode = document.getElementById('integ-code');
+  const n8nTrustCallout = document.getElementById('n8n-trust-callout');
 
   function renderInteg(key) {
     const item = INTEGRATIONS[key];
     if (!item || !integCode) return;
     integDesc.textContent = item.desc;
     integRepoLink.href = item.url;
+    integRepoLink.textContent = item.linkLabel || 'View file on GitHub ↗';
+    if (n8nTrustCallout) {
+      n8nTrustCallout.hidden = key !== 'n8n';
+    }
     integCode.dataset.raw = item.code;
     if (item.isJson) {
       integCode.innerHTML = highlightJson(item.code);

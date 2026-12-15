@@ -67,7 +67,7 @@
         <div class="hero-copy">
           <div class="kicker mono">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>10/10 LIVE NOW · 30 SEO TASKS · OFFICIAL MCP REGISTRY io.github.shashwat282002/b2b-data-mcp-tools@1.0.0</span>
+            <span>10/10 LIVE · STANDBY &lt;1s REST (#9 &amp; #11) · OFFICIAL N8N TEMPLATE #25191</span>
           </div>
           <h1>Zero-Proxy B2B &amp; Public-Registry Data Engines.</h1>
           <p class="hero-lead">
@@ -95,6 +95,8 @@
             <span>Works with:</span>
             <span>Claude / Cursor MCP</span>
             <span>·</span>
+            <span>Standby &lt;1s REST</span>
+            <span>·</span>
             <span>Clay HTTP</span>
             <span>·</span>
             <span>n8n</span>
@@ -102,6 +104,40 @@
             <span>Make.com</span>
             <span>·</span>
             <span>Google Sheets</span>
+          </div>
+
+          <div class="eco-bar mono" aria-label="Verified Live Ecosystem Links">
+            <span class="eco-label">VERIFIED LIVE:</span>
+            <a
+              class="eco-link eco-link-featured"
+              href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Official Approved n8n Template #25191 ↗</a>
+            <a
+              class="eco-link"
+              href="https://www.agensi.io/creators/shashwat-bindal"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Agensi v2.0.0 ↗</a>
+            <a
+              class="eco-link"
+              href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Glama Healthy Connector ↗</a>
+            <a
+              class="eco-link"
+              href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools"
+              target="_blank"
+              rel="noopener noreferrer"
+            >mcpservers.org ↗</a>
+            <a
+              class="eco-link"
+              href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Official MCP Registry ↗</a>
           </div>
 
           <dl class="metric-rail" aria-label="Verified architecture metrics">
@@ -464,7 +500,7 @@
                 <tr>
                   <td>
                     <a class="slug-link mono" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages" target="_blank" rel="noopener noreferrer">b2b-website-contact-email-verifier</a>
-                    <div class="row-sub">Contacts, Founders, Tech Stack &amp; DNS MX</div>
+                    <div class="row-sub">Contacts, Founders, Tech Stack &amp; DNS MX · <span class="accent-emerald mono">Live Standby &lt;1s REST</span></div>
                   </td>
                   <td class="mono num num-col accent-emerald">$1.20 / 1k</td>
                   <td class="mono num num-col muted">$2-$12 / 1k</td>
@@ -484,7 +520,7 @@
                 <tr>
                   <td>
                     <a class="slug-link mono" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">unified-ats-jobs-hiring-leads</a>
-                    <div class="row-sub">12 Public ATS JSON/XML APIs</div>
+                    <div class="row-sub">12 Public ATS JSON/XML APIs · <span class="accent-emerald mono">Live Standby &lt;1s REST</span></div>
                   </td>
                   <td class="mono num num-col accent-emerald">$1.50 / 1k</td>
                   <td class="mono num num-col muted">$6.30-$12 / 1k</td>
@@ -672,13 +708,57 @@
           </p>
         </div>
 
+        <!-- LIVE APIFY STANDBY MODE (<1s INSTANT REST API) -->
+        <div id="standby" class="standby-panel" aria-label="Live Apify Standby Mode Instant REST API">
+          <div class="standby-head">
+            <div class="standby-title-group">
+              <span class="badge badge-live mono">STANDBY MODE LIVE · &lt;1s REST API</span>
+              <h3>Instant HTTP Endpoints for #9 (Contacts &amp; MX) &amp; #11 (12-ATS Jobs)</h3>
+            </div>
+            <span class="mono ledger-meta">59 to 74 MB avg RAM · Zero Cold-Start Queue · Direct GET JSON</span>
+          </div>
+          <div class="standby-grid">
+            <div class="standby-cell">
+              <div class="standby-cell-top">
+                <div>
+                  <div class="standby-cell-label mono">#9 B2B Contacts &amp; DNS MX (/verify)</div>
+                  <div class="standby-cell-meta mono">59 to 74 MB avg RAM · $1.20/1k · $0 dead domains</div>
+                </div>
+                <button type="button" class="copy-chip mono" data-copy-target="standby-curl-9">Copy cURL</button>
+              </div>
+              <pre class="standby-code"><code id="standby-curl-9">curl -H "Authorization: Bearer $APIFY_TOKEN" "https://shashwatbindal--b2b-website-contact-email-verifier.apify.actor/verify?url=stripe.com"</code></pre>
+            </div>
+            <div class="standby-cell">
+              <div class="standby-cell-top">
+                <div>
+                  <div class="standby-cell-label mono">#11 12-ATS Jobs &amp; Hiring Leads (/jobs)</div>
+                  <div class="standby-cell-meta mono">59 to 74 MB avg RAM · $1.50/1k · $0 empty boards</div>
+                </div>
+                <button type="button" class="copy-chip mono" data-copy-target="standby-curl-11">Copy cURL</button>
+              </div>
+              <pre class="standby-code"><code id="standby-curl-11">curl -H "Authorization: Bearer $APIFY_TOKEN" "https://shashwatbindal--unified-ats-jobs-hiring-leads.apify.actor/jobs?target=greenhouse:stripe&amp;maxJobs=5"</code></pre>
+            </div>
+          </div>
+        </div>
+
         <div class="integ-shell">
           <div class="integ-tabs" role="tablist" aria-label="Integration target">
             <button type="button" class="integ-tab is-active" role="tab" aria-selected="true" data-integ="mcp">Claude / Cursor MCP</button>
-            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="n8n">n8n Workflow</button>
+            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="standby">Standby &lt;1s REST</button>
+            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="n8n">n8n (#25191)</button>
             <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="clay">Clay / HTTP API</button>
             <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="sheets">Google Sheets</button>
             <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="python">Python / cURL</button>
+          </div>
+
+          <div class="n8n-callout" id="n8n-trust-callout" hidden>
+            <span><strong class="accent-emerald mono">OFFICIAL APPROVED N8N TEMPLATE #25191:</strong> Generate MX-Verified B2B Startup Leads with Apify, Google Sheets, HubSpot &amp; Slack.</span>
+            <a
+              class="btn btn-contra btn-sm mono"
+              href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open Official n8n Template #25191 ↗</a>
           </div>
 
           <div class="integ-meta-bar">
@@ -796,8 +876,8 @@
         <!-- OPEN DATASETS & PROOF LINKS -->
         <div class="proof-strip">
           <div class="proof-col">
-            <span class="mono proof-kicker">APIFY CREATOR PROFILE &amp; MCP REGISTRY</span>
-            <p>10/10 live Actors, 30 published SEO Tasks, Official MCP Registry (<code>io.github.shashwat282002/b2b-data-mcp-tools@1.0.0</code>), <a class="table-link mono" href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Connector</a>, and <a class="table-link mono" href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">mcpservers.org</a>.</p>
+            <span class="mono proof-kicker">VERIFIED ECOSYSTEM &amp; REGISTRY LISTINGS</span>
+            <p>10/10 live Actors, 30 published SEO Tasks, <a class="table-link mono" href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">Official Approved n8n Template #25191</a>, <a class="table-link mono" href="https://www.agensi.io/creators/shashwat-bindal" target="_blank" rel="noopener noreferrer">Agensi v2.0.0</a>, <a class="table-link mono" href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Healthy Connector</a>, <a class="table-link mono" href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">mcpservers.org</a>, and <a class="table-link mono" href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>.</p>
             <a class="table-link mono" href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">apify.com/shashwatbindal ↗</a>
           </div>
           <div class="proof-col">
@@ -831,6 +911,8 @@
       <div class="footer-links mono">
         <a href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Apify Store</a>
         <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">n8n Template #25191</a>
+        <a href="https://www.agensi.io/creators/shashwat-bindal" target="_blank" rel="noopener noreferrer">Agensi</a>
         <a href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">MCP Registry</a>
         <a href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Connector</a>
         <a href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">mcpservers.org</a>
