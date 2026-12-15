@@ -1,5 +1,5 @@
 /* ==========================================================================
-   b2b-data-mcp-tools — Precision Swiss Technical / Hardware Editorial System
+   b2b-data-mcp-tools - Precision Swiss Technical / Hardware Editorial System
    Zero gradients. Zero glow blobs. Crisp 1px hairlines & tabular numerics.
    ========================================================================== */
 
@@ -300,6 +300,103 @@ input:focus-visible {
   background: var(--bg-surface);
   color: var(--ink-primary);
   border-color: var(--border-strong);
+}
+
+.btn-contra {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  border-color: var(--emerald-border);
+  font-weight: 600;
+}
+
+.btn-contra:hover {
+  background: rgba(16, 185, 129, 0.17);
+  border-color: rgba(16, 185, 129, 0.52);
+  color: #34D399;
+}
+
+.tier-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- SAMPLE CSV PROOF STRIP ---------- */
+.sample-strip {
+  margin-top: 28px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.sample-strip-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sample-kicker {
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  color: var(--emerald);
+}
+
+.sample-title {
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.sample-sub {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.sample-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sample-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 11px 13px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+.sample-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--emerald-border);
+}
+
+.sample-btn:active {
+  transform: translateY(1px);
+}
+
+.sample-btn-main {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.sample-btn-meta {
+  font-size: 0.71rem;
+  color: var(--emerald);
 }
 
 .copy-chip {
@@ -1513,7 +1610,8 @@ h3 {
   }
 
   .tier-grid,
-  .proof-strip {
+  .proof-strip,
+  .sample-strip {
     grid-template-columns: 1fr;
   }
 
@@ -1552,7 +1650,8 @@ h3 {
   }
 
   .readout-top,
-  .savings-grid {
+  .savings-grid,
+  .sample-actions {
     grid-template-columns: 1fr;
   }
 

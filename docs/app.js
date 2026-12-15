@@ -61,7 +61,7 @@
         '# Salesforce (`salesforce.com`) - Workday CXS',
         '- **Role:** Director Strategy & Programs (`DIRECTOR` · Hybrid · Bangalore)',
         '- **Surge Score:** `76/100` (`40` open roles) | **Signals:** `executive_hire`',
-        '- **Also Verified:** Cohere Ashby RevOps Analyst (`$110k–$140k USD`)',
+        '- **Also Verified:** Cohere Ashby RevOps Analyst (`$110k-$140k USD`)',
         '- **Proxy Cost:** `$0.00` | **Empty Board Fee:** `$0.00`',
       ].join('\n'),
     },
@@ -90,7 +90,7 @@
       markdown: [
         '# Allbirds (`allbirds.com`) - Shopify Plus',
         '- **Catalog Depth:** `309` sitemap SKUs · `1,356` collections · `90.0%` in stock',
-        '- **Pricing:** `$12–$130` (`$17` median, `16.93%` avg discount)',
+        '- **Pricing:** `$12-$130` (`$17` median, `16.93%` avg discount)',
         '- **Dual-Surface Apps (`/` + `/products/{handle}`):** Attentive, Klaviyo, Yotpo',
         '- **Non-Match Guarantee:** `$0.00` charge on non-Shopify or filtered stores',
       ].join('\n'),
