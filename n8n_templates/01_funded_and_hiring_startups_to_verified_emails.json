@@ -1,36 +1,100 @@
 {
-  "name": "Funded & Hiring Startups to MX-Verified B2B Emails (SEC + ATS + DNS)",
+  "name": "AI B2B Revenue Intelligence: SEC Funding & 12-ATS Hiring to MX-Verified Leads",
   "nodes": [
     {
       "parameters": {
-        "content": "## Funded & Hiring Startups -> MX-Verified Emails\n\n**What this workflow does:**\n1. Pulls newly funded US startups from SEC EDGAR Form D & Form C (`shashwatbindal/sec-startup-funding-leads`, $5.00/1k).\n2. Pulls live open engineering & GTM roles across 10 public ATS platforms (`shashwatbindal/unified-ats-jobs-hiring-leads`, $1.50/1k vs $12/1k incumbents).\n3. Merges and deduplicates company domains into a single batch.\n4. Crawls each domain with zero headless browsers to extract decision-makers, ranked emails, 65+ tech-stack tools, and live DNS MX/SPF/DMARC grades (`shashwatbindal/b2b-website-contact-email-verifier`, $1.20/1k).\n5. Filters for deliverability (`mxGrade` A or B, `acceptsEmail: true`), logs to Google Sheets & HubSpot, and posts high-intent alerts to Slack.\n\n**Setup (2 minutes):**\n- Create an Apify account: https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n- Add a **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer <YOUR_APIFY_TOKEN>`).\n- Connect your Google Sheets, HubSpot, and Slack credentials.\n- Optional: swap HTTP Request nodes for the verified Apify community node if installed.",
-        "height": 420,
-        "width": 460,
-        "color": 4
+        "content": "## AI B2B Revenue Intelligence Engine (SEC + 12-ATS + DNS MX + AI)\n\n**What this workflow builds:**\nA daily multi-signal outbound pipeline that combines US SEC Form D/C funding filings with live 12-ATS hiring surges, deduplicates domains across runs, verifies DNS MX/SPF/DMARC deliverability and tech stacks in paced batches of 25, scores every company (0 to 100), uses an AI chain with structured JSON output to write tailored qualification briefs for Tier 1 Hot leads, and routes Tier 1, Tier 2, and Suppressed leads automatically.\n\n**Apify Actors & Transparent Cost ($1.20-$1.50/1k core enrichment):**\n- `shashwatbindal/sec-startup-funding-leads` ($5.00/1k filings)\n- `shashwatbindal/unified-ats-jobs-hiring-leads` ($1.50/1k jobs, stateful delta mode)\n- `shashwatbindal/b2b-website-contact-email-verifier` ($1.20/1k domains, $0 on dead domains)\n- Start fee: $0.00005 per Actor run.\n\n**Quick Setup (3 minutes):**\n1. Create an Apify account (includes free monthly credits): https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n2. Create an n8n **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer YOUR_APIFY_TOKEN`).\n3. Connect OpenAI, HubSpot, Google Sheets, and Slack credentials.\n4. Edit thresholds once inside **Set Workflow Config** and click **Manual Test Trigger**.",
+        "height": 600,
+        "width": 540,
+        "color": 5
       },
       "id": "wf01-note-overview",
-      "name": "Setup & Architecture",
+      "name": "Setup & Architecture Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -320,
-        -240
+        -560,
+        -140
       ]
     },
     {
       "parameters": {
-        "content": "### Cost Control Tip\nBoth `unified-ats-jobs-hiring-leads` (`$1.50/1k`) and `b2b-website-contact-email-verifier` (`$1.20/1k`) charge **$0** on dead, unreachable, or zero-match domains and use a `$0.00005` start fee. Set `onlyNewOrChanged: true` on the ATS node so daily runs only return fresh openings.",
-        "height": 180,
-        "width": 340,
-        "color": 6
+        "content": "### Stage 1: Dual Triggers & Central Config\nRuns automatically every weekday at 8:00 AM or on demand via Manual Test Trigger. Edit minimum funding, target ATS vertical packs, ICP keywords, MX grades, and tier score cutoffs in one node.",
+        "height": 600,
+        "width": 560,
+        "color": 4
       },
-      "id": "wf01-note-cost",
-      "name": "Cost & Delta Tip",
+      "id": "wf01-note-stage1",
+      "name": "Stage 1 Header",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        460,
-        -240
+        40,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 2: Parallel Multi-Source Signal Ingestion\nQueries SEC Form D/C raises and 12 live ATS job boards in parallel, merges results, strips ATS/personal hostnames, flags dual-signal accounts (`hasFundingSignal` + `hasHiringSurge`), and deduplicates against 30-day workflow static data.",
+        "height": 600,
+        "width": 860,
+        "color": 6
+      },
+      "id": "wf01-note-stage2",
+      "name": "Stage 2 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 3: Batched MX / SPF / DMARC & ICP Scoring\nProcesses domains in safe batches of 25 via Split In Batches (`executeOnce: true` on the bulk verifier HTTP call). Computes a deterministic 0 to 100 Composite ICP & Deliverability Score before routing.",
+        "height": 600,
+        "width": 900,
+        "color": 1
+      },
+      "id": "wf01-note-stage3",
+      "name": "Stage 3 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 4: AI Lead Research & Multi-Tier CRM Routing\nSwitch routes leads into 3 lanes:\n- **Tier 1 Hot (Score >= 75 & MX A/B):** OpenAI Structured LLM Chain -> HubSpot Upsert -> Slack `#hot-leads`\n- **Tier 2 Warm (Score 45 to 74):** Google Sheets `Warm_Nurture_Pipeline` (upsert by domain)\n- **Tier 3 Suppressed (< 45 or Bad MX):** Google Sheets `Suppressed_Domains_Audit` log",
+        "height": 980,
+        "width": 1280,
+        "color": 2
+      },
+      "id": "wf01-note-stage4",
+      "name": "Stage 4 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2540,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 5: Daily Run Summary & Error Safety Net\nAggregates per-run counts (`totalProcessed`, `tier1Hot`, `tier2Warm`, `suppressed`) into one Slack digest after all batches finish, paired with an Error Trigger alerting ops on any runtime failure.",
+        "height": 520,
+        "width": 900,
+        "color": 7
+      },
+      "id": "wf01-note-stage5",
+      "name": "Stage 5 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        520
       ]
     },
     {
@@ -38,21 +102,95 @@
         "rule": {
           "interval": [
             {
-              "field": "days",
-              "daysInterval": 1,
-              "triggerAtHour": 8,
-              "triggerAtMinute": 0
+              "field": "cronExpression",
+              "expression": "0 8 * * 1-5"
             }
           ]
         }
       },
-      "id": "wf01-trigger-daily",
-      "name": "Daily 8AM Trigger",
+      "id": "wf01-trigger-schedule",
+      "name": "Schedule Trigger (Weekday 8AM)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        200,
-        240
+        120,
+        60
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "wf01-trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        120,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-min-funding",
+              "name": "minFundingUsd",
+              "value": 500000,
+              "type": "number"
+            },
+            {
+              "id": "cfg-sec-days",
+              "name": "secDaysBack",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "cfg-ats-days",
+              "name": "atsPostedWithinDays",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "cfg-ats-packs",
+              "name": "targetAtsPacks",
+              "value": "={{ ['AI_STARTUPS', 'FINTECH', 'DEVTOOLS_SAAS'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-icp-keywords",
+              "name": "icpKeywords",
+              "value": "={{ ['Account Executive', 'Head of Sales', 'Staff Engineer', 'RevOps'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-mx-grades",
+              "name": "allowedMxGrades",
+              "value": "={{ ['A', 'B'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-tier1-min",
+              "name": "tier1MinScore",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "cfg-tier2-min",
+              "name": "tier2MinScore",
+              "value": 45,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf01-set-config",
+      "name": "Set Workflow Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        170
       ]
     },
     {
@@ -63,19 +201,22 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"forms\": [\"D\", \"C\"],\n  \"daysBack\": 7,\n  \"excludePooledFunds\": true,\n  \"excludeRealEstate\": true,\n  \"minLeadScore\": 60,\n  \"maxResults\": 30\n}",
+        "jsonBody": "={{ JSON.stringify({ forms: ['D', 'C'], daysBack: $json.secDaysBack || 7, excludePooledFunds: true, excludeRealEstate: true, minAmountRaisedUsd: $json.minFundingUsd || 500000, minLeadScore: 60, outputFormat: 'structured', maxResults: 30 }) }}",
         "options": {
           "timeout": 180000
         }
       },
       "id": "wf01-apify-sec",
-      "name": "Apify: SEC Funding Leads",
+      "name": "Apify: SEC Form D & C Funding",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        120
+        740,
+        40
       ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
@@ -91,19 +232,22 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"presetPacks\": [\"AI_STARTUPS\", \"FINTECH\", \"DEVTOOLS_SAAS\"],\n  \"keywords\": [\"Account Executive\", \"Head of Sales\", \"Staff Engineer\", \"RevOps\"],\n  \"postedWithinDays\": 7,\n  \"onlyNewOrChanged\": true,\n  \"stateKey\": \"n8n_funded_hiring_pipeline\",\n  \"maxItemsPerCompany\": 3,\n  \"maxResults\": 50\n}",
+        "jsonBody": "={{ JSON.stringify({ presetPacks: $json.targetAtsPacks || ['AI_STARTUPS', 'FINTECH', 'DEVTOOLS_SAAS'], keywords: $json.icpKeywords || ['Account Executive', 'Head of Sales', 'Staff Engineer', 'RevOps'], postedWithinDays: $json.atsPostedWithinDays || 7, onlyNewOrChanged: true, stateKey: 'n8n_funded_hiring_gtm_engine', maxItemsPerCompany: 3, outputFormat: 'structured', maxResults: 50 }) }}",
         "options": {
           "timeout": 180000
         }
       },
       "id": "wf01-apify-ats",
-      "name": "Apify: Unified ATS Hiring Leads",
+      "name": "Apify: 12-ATS Hiring Velocity",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        360
+        740,
+        280
       ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
@@ -120,21 +264,36 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
       "position": [
-        760,
-        240
+        1040,
+        170
       ]
     },
     {
       "parameters": {
-        "jsCode": "// Normalize websites from SEC Form D/C filings and ATS job boards into unique clean domains.\nconst domainMap = new Map();\n\nfunction cleanDomain(raw) {\n  if (!raw || typeof raw !== 'string') return '';\n  let v = raw.trim().toLowerCase();\n  v = v.replace(/^https?:\\/\\//, '').replace(/^www\\./, '');\n  v = v.split('/')[0].split('?')[0].split('#')[0];\n  if (!v.includes('.') || v.includes('sec.gov') || v.includes('greenhouse.io') || v.includes('lever.co') || v.includes('ashbyhq.com')) {\n    return '';\n  }\n  return v;\n}\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const domain = cleanDomain(d.companyDomain || d.website || '');\n  if (!domain) continue;\n  const existing = domainMap.get(domain) || {\n    domain,\n    companyName: d.companyName || domain,\n    sources: [],\n    fundingUsd: 0,\n    openRolesSampled: 0,\n    hiringSignals: []\n  };\n  if (d.formType) {\n    if (!existing.sources.includes('SEC_' + d.formType)) existing.sources.push('SEC_' + d.formType);\n    existing.fundingUsd = Math.max(existing.fundingUsd, Number(d.amountSoldUsd || d.totalOfferingUsd || 0));\n  }\n  if (d.atsPlatform) {\n    if (!existing.sources.includes('ATS_' + d.atsPlatform)) existing.sources.push('ATS_' + d.atsPlatform);\n    existing.openRolesSampled += 1;\n    if (Array.isArray(d.b2bHiringSignals)) {\n      for (const sig of d.b2bHiringSignals) {\n        if (!existing.hiringSignals.includes(sig)) existing.hiringSignals.push(sig);\n      }\n    }\n  }\n  domainMap.set(domain, existing);\n}\n\nconst domains = Array.from(domainMap.keys()).slice(0, 50);\nif (domains.length === 0) {\n  return [];\n}\n\nreturn [{\n  json: {\n    domains,\n    domainMetadata: Object.fromEntries(domainMap.entries()),\n    totalUniqueDomains: domains.length\n  }\n}];"
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Merge SEC Form D/C funding leads and 12-ATS hiring signals into unique company domains.\n// Persists seen domains in workflow static data for 30 days to prevent duplicate enrichment charges.\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.seenDomains || typeof staticData.seenDomains !== 'object') {\n  staticData.seenDomains = {};\n}\n\nconst nowMs = Date.now();\nconst thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;\nconst isManualRun = $('Manual Test Trigger').isExecuted;\n\n// Prune expired entries older than 30 days and cap map size at 5000 keys\nfor (const [dom, ts] of Object.entries(staticData.seenDomains)) {\n  if (typeof ts !== 'number' || nowMs - ts > thirtyDaysMs) {\n    delete staticData.seenDomains[dom];\n  }\n}\n\nconst BLOCKED_DOMAINS = new Set([\n  'sec.gov', 'edgar.gov', 'greenhouse.io', 'lever.co', 'ashbyhq.com',\n  'workable.com', 'smartrecruiters.com', 'myworkdayjobs.com', 'teamtailor.com',\n  'recruitee.com', 'breezy.hr', 'pinpointhq.com', 'personio.de', 'rippling.com',\n  'linkedin.com', 'twitter.com', 'x.com', 'facebook.com', 'github.com',\n  'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'protonmail.com'\n]);\n\nfunction cleanDomain(raw) {\n  if (!raw || typeof raw !== 'string') return '';\n  let v = raw.trim().toLowerCase();\n  v = v.replace(/^https?:\\/\\//, '').replace(/^www\\./, '');\n  v = v.split('/')[0].split('?')[0].split('#')[0].split(':')[0];\n  if (!v || !v.includes('.') || v.length < 4) return '';\n  const parts = v.split('.');\n  const root = parts.length >= 2 ? parts.slice(-2).join('.') : v;\n  if (BLOCKED_DOMAINS.has(v) || BLOCKED_DOMAINS.has(root)) return '';\n  return v;\n}\n\nconst domainMap = new Map();\n\nfor (const item of $input.all()) {\n  const d = item.json || {};\n  const domain = cleanDomain(d.companyDomain || d.website || d.domain || '');\n  if (!domain) continue;\n\n  // Skip previously enriched domains on scheduled runs (manual test runs bypass cache)\n  if (!isManualRun && staticData.seenDomains[domain]) {\n    continue;\n  }\n\n  const existing = domainMap.get(domain) || {\n    domain,\n    companyName: d.companyName || domain,\n    hasFundingSignal: false,\n    hasHiringSurge: false,\n    fundingUsd: 0,\n    secFormType: '',\n    secFilingDate: '',\n    founderSignerName: '',\n    founderSignerTitle: '',\n    industry: '',\n    state: '',\n    openRolesSampled: 0,\n    companyOpenRoleCount: 0,\n    hiringSurgeScore: 0,\n    sampleJobTitles: [],\n    hiringSignals: [],\n    atsTechStack: [],\n    sources: []\n  };\n\n  if (d.companyName && (!existing.companyName || existing.companyName === domain)) {\n    existing.companyName = d.companyName;\n  }\n\n  if (d.formType) {\n    existing.hasFundingSignal = true;\n    const tag = 'SEC_' + String(d.formType);\n    if (!existing.sources.includes(tag)) existing.sources.push(tag);\n    existing.fundingUsd = Math.max(\n      existing.fundingUsd,\n      Number(d.amountSoldUsd || d.totalOfferingUsd || d.maxOfferingUsd || 0)\n    );\n    existing.secFormType = existing.secFormType || String(d.formType);\n    existing.secFilingDate = existing.secFilingDate || String(d.filingDate || '');\n    existing.founderSignerName = existing.founderSignerName || String(d.primarySignerName || '');\n    existing.founderSignerTitle = existing.founderSignerTitle || String(d.primarySignerTitle || '');\n    existing.industry = existing.industry || String(d.industry || '');\n    existing.state = existing.state || String(d.state || '');\n  }\n\n  if (d.atsPlatform) {\n    existing.hasHiringSurge = true;\n    const tag = 'ATS_' + String(d.atsPlatform);\n    if (!existing.sources.includes(tag)) existing.sources.push(tag);\n    existing.openRolesSampled += 1;\n    existing.companyOpenRoleCount = Math.max(\n      existing.companyOpenRoleCount,\n      Number(d.companyOpenRoleCount || 0)\n    );\n    existing.hiringSurgeScore = Math.max(\n      existing.hiringSurgeScore,\n      Number(d.hiringSurgeScore || 0)\n    );\n    if (d.jobTitle && existing.sampleJobTitles.length < 5 && !existing.sampleJobTitles.includes(d.jobTitle)) {\n      existing.sampleJobTitles.push(String(d.jobTitle));\n    }\n    if (Array.isArray(d.b2bHiringSignals)) {\n      for (const sig of d.b2bHiringSignals) {\n        if (!existing.hiringSignals.includes(sig)) existing.hiringSignals.push(sig);\n      }\n    }\n    if (Array.isArray(d.detectedTechStack)) {\n      for (const tool of d.detectedTechStack) {\n        if (!existing.atsTechStack.includes(tool)) existing.atsTechStack.push(tool);\n      }\n    }\n  }\n\n  domainMap.set(domain, existing);\n}\n\nconst records = Array.from(domainMap.values()).slice(0, 100);\nfor (const rec of records) {\n  staticData.seenDomains[rec.domain] = nowMs;\n}\n\nconst keys = Object.keys(staticData.seenDomains);\nif (keys.length > 5000) {\n  keys\n    .sort((a, b) => staticData.seenDomains[a] - staticData.seenDomains[b])\n    .slice(0, keys.length - 5000)\n    .forEach((k) => delete staticData.seenDomains[k]);\n}\n\nreturn records.map((rec) => ({ json: rec }));"
       },
       "id": "wf01-code-dedupe",
-      "name": "Deduplicate Target Domains",
+      "name": "Normalize & Deduplicate Domains",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1000,
-        240
+        1320,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 25,
+        "options": {}
+      },
+      "id": "wf01-split-batches",
+      "name": "Split In Batches (25 Domains)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1660,
+        170
       ]
     },
     {
@@ -145,19 +304,23 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ domains: $json.domains, maxPagesPerDomain: 5, includePeople: true, defaultPhoneCountry: 'US', verifyDnsEmail: true, detectTechStack: true, excludeRoleEmails: false, minEnrichmentScore: 40, maxResults: 50 }) }}",
+        "jsonBody": "={{ JSON.stringify({ domains: $('Split In Batches (25 Domains)').all().map(i => i.json.domain).filter(Boolean), maxPagesPerDomain: 5, includePeople: true, defaultPhoneCountry: 'US', verifyDnsEmail: true, detectTechStack: true, excludeRoleEmails: false, minEnrichmentScore: 30, outputFormat: 'structured', maxResults: 25 }) }}",
         "options": {
           "timeout": 240000
         }
       },
       "id": "wf01-apify-verifier",
-      "name": "Apify: Verify Emails & Tech Stack",
+      "name": "Apify: Verify MX & Tech Stack",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1260,
-        240
+        1940,
+        280
       ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
       "credentials": {
         "httpHeaderAuth": {
           "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
@@ -167,117 +330,188 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
-            {
-              "id": "cond-accepts-email",
-              "leftValue": "={{ $json.acceptsEmail }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "cond-best-email-exists",
-              "leftValue": "={{ $json.bestEmail }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "cond-mx-grade-ab",
-              "leftValue": "={{ ['A', 'B'].includes($json.mxGrade) }}",
-              "rightValue": true,
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        }
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Combine SEC funding signals, 12-ATS hiring velocity, DNS MX/SPF/DMARC grades, and CRM tech stack into a 0-100 ICP score.\nconst cfg = $('Set Workflow Config').first().json || {};\nconst allowedMx = Array.isArray(cfg.allowedMxGrades) ? cfg.allowedMxGrades : ['A', 'B'];\nconst tier1Min = Number(cfg.tier1MinScore || 75);\nconst tier2Min = Number(cfg.tier2MinScore || 45);\n\nconst signalLookup = new Map();\nfor (const item of $('Split In Batches (25 Domains)').all()) {\n  const s = item.json || {};\n  if (s.domain) {\n    signalLookup.set(String(s.domain).toLowerCase(), s);\n  }\n}\n\nconst GTM_STACK = new Set([\n  'hubspot', 'salesforce', 'segment', 'intercom', 'gong', 'outreach',\n  'apollo', 'stripe', 'snowflake', 'datadog', 'marketo', 'calendly', 'zendesk'\n]);\n\nconst scored = [];\nfor (const item of $input.all()) {\n  const e = item.json || {};\n  const domain = String(e.domain || '').toLowerCase();\n  if (!domain) continue;\n\n  const sig = signalLookup.get(domain) || {};\n  const mergedStack = Array.from(new Set([\n    ...(Array.isArray(e.techStack) ? e.techStack : []),\n    ...(Array.isArray(sig.atsTechStack) ? sig.atsTechStack : [])\n  ]));\n\n  const hasFunding = Boolean(sig.hasFundingSignal);\n  const hasHiring = Boolean(sig.hasHiringSurge);\n  const fundingUsd = Number(sig.fundingUsd || 0);\n  const hiringSurgeScore = Number(sig.hiringSurgeScore || 0);\n  const openRoles = Math.max(Number(sig.companyOpenRoleCount || 0), Number(sig.openRolesSampled || 0));\n  const mxGrade = String(e.mxGrade || 'F').toUpperCase();\n  const acceptsEmail = Boolean(e.acceptsEmail);\n  const hasDmarc = Boolean(e.hasDmarc);\n  const bestEmail = String(e.bestEmail || '').trim();\n  const peopleCount = Array.isArray(e.peopleFound) ? e.peopleFound.length : 0;\n  const gtmTools = mergedStack.filter((t) => GTM_STACK.has(String(t).toLowerCase()));\n\n  let score = 0;\n  const scoreReasons = [];\n\n  if (hasFunding && hasHiring) {\n    score += 20;\n    scoreReasons.push('dual_funding_and_hiring_signal');\n  }\n  if (hasFunding) {\n    score += 22;\n    scoreReasons.push('sec_funding_signal');\n    if (fundingUsd >= 2000000) {\n      score += 6;\n      scoreReasons.push('raise_above_2m_usd');\n    }\n  }\n  if (hasHiring) {\n    score += 18;\n    scoreReasons.push('ats_hiring_signal');\n    if (hiringSurgeScore >= 70 || openRoles >= 10) {\n      score += 8;\n      scoreReasons.push('high_hiring_velocity');\n    }\n  }\n\n  if (mxGrade === 'A') {\n    score += 14;\n    scoreReasons.push('mx_grade_A');\n  } else if (mxGrade === 'B') {\n    score += 10;\n    scoreReasons.push('mx_grade_B');\n  } else if (mxGrade === 'C') {\n    score += 4;\n  }\n\n  if (hasDmarc) {\n    score += 4;\n    scoreReasons.push('dmarc_configured');\n  }\n  if (bestEmail) {\n    score += 4;\n    scoreReasons.push('verified_contact_email');\n  }\n  if (peopleCount > 0) {\n    score += 4;\n    scoreReasons.push('decision_makers_found');\n  }\n  if (gtmTools.length > 0) {\n    score += 5;\n    scoreReasons.push('b2b_gtm_stack_match');\n  }\n\n  score = Math.min(100, Math.max(0, Math.round(score)));\n\n  let suppressionReason = '';\n  if (!acceptsEmail) {\n    suppressionReason = 'Domain does not accept email (missing or null MX)';\n    score = Math.min(score, 30);\n  } else if (e.isDisposableDomain) {\n    suppressionReason = 'Disposable mail domain detected';\n    score = Math.min(score, 20);\n  } else if (!bestEmail) {\n    suppressionReason = 'No deliverable corporate email extracted';\n    score = Math.min(score, 35);\n  }\n\n  let leadTier = 'TIER_3_SUPPRESSED';\n  if (!suppressionReason && score >= tier1Min && allowedMx.includes(mxGrade)) {\n    leadTier = 'TIER_1_HOT';\n  } else if (!suppressionReason && score >= tier2Min) {\n    leadTier = 'TIER_2_WARM';\n  } else if (!suppressionReason) {\n    suppressionReason = 'Composite ICP score below minimum threshold';\n  }\n\n  scored.push({\n    json: {\n      domain,\n      companyName: e.companyName || sig.companyName || domain,\n      websiteUrl: e.websiteUrl || ('https://' + domain),\n      compositeIcpScore: score,\n      leadTier,\n      suppressionReason,\n      scoreReasons,\n      bestEmail,\n      mxGrade,\n      acceptsEmail,\n      hasSpf: Boolean(e.hasSpf),\n      hasDmarc,\n      dmarcPolicy: e.dmarcPolicy || '',\n      mailProvider: e.mailProvider || 'Custom',\n      enrichmentScore: Number(e.enrichmentScore || 0),\n      peopleFoundCount: peopleCount,\n      topDecisionMaker: peopleCount > 0 ? (e.peopleFound[0].name || '') : (sig.founderSignerName || ''),\n      topDecisionMakerTitle: peopleCount > 0 ? (e.peopleFound[0].title || '') : (sig.founderSignerTitle || ''),\n      linkedinUrl: e.linkedinUrl || '',\n      techStack: mergedStack,\n      gtmToolsDetected: gtmTools,\n      hasFundingSignal: hasFunding,\n      hasHiringSurge: hasHiring,\n      fundingUsd,\n      secFormType: sig.secFormType || '',\n      secFilingDate: sig.secFilingDate || '',\n      founderSignerName: sig.founderSignerName || '',\n      founderSignerTitle: sig.founderSignerTitle || '',\n      industry: sig.industry || '',\n      state: sig.state || '',\n      openRolesSampled: Number(sig.openRolesSampled || 0),\n      companyOpenRoleCount: openRoles,\n      hiringSurgeScore,\n      sampleJobTitles: sig.sampleJobTitles || [],\n      hiringSignals: sig.hiringSignals || [],\n      sources: sig.sources || [],\n      processedAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn scored;"
       },
-      "id": "wf01-if-mx-ab",
-      "name": "Filter MX Grade A/B Only",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
+      "id": "wf01-code-score",
+      "name": "Compute Composite ICP Score",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
-        1520,
-        240
+        2240,
+        280
       ]
     },
     {
       "parameters": {
-        "operation": "append",
-        "documentId": {
-          "__rl": true,
-          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
-          "mode": "id"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": "Verified_Leads",
-          "mode": "name"
-        },
-        "columns": {
-          "mappingMode": "defineBelow",
-          "value": {
-            "domain": "={{ $json.domain }}",
-            "companyName": "={{ $json.companyName }}",
-            "bestEmail": "={{ $json.bestEmail }}",
-            "mxGrade": "={{ $json.mxGrade }}",
-            "mailProvider": "={{ $json.mailProvider }}",
-            "enrichmentScore": "={{ $json.enrichmentScore }}",
-            "techStack": "={{ ($json.techStack || []).join(', ') }}",
-            "linkedinUrl": "={{ $json.linkedinUrl || '' }}",
-            "decisionMakersCount": "={{ ($json.peopleFound || []).length }}"
-          }
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "rule-tier1-hot",
+                    "leftValue": "={{ $json.leadTier }}",
+                    "rightValue": "TIER_1_HOT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 1 Hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "rule-tier2-warm",
+                    "leftValue": "={{ $json.leadTier }}",
+                    "rightValue": "TIER_2_WARM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 2 Warm"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "rule-tier3-suppressed",
+                    "leftValue": "={{ $json.leadTier }}",
+                    "rightValue": "TIER_3_SUPPRESSED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 3 Suppressed"
+            }
+          ]
         },
         "options": {}
       },
-      "id": "wf01-sheets-append",
-      "name": "Google Sheets: Log Verified Lead",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
+      "id": "wf01-switch-tier",
+      "name": "Route by Lead Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
-        1800,
-        80
+        2620,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this Tier 1 Hot B2B startup lead and produce a strict JSON qualification summary and first-line outreach angle.\n\nCompany: {{ $json.companyName }}\nDomain: {{ $json.domain }}\nComposite ICP Score: {{ $json.compositeIcpScore }}/100\nSEC Funding Signal: {{ $json.hasFundingSignal }} (Form: {{ $json.secFormType || 'None' }}, Raised USD: {{ $json.fundingUsd || 0 }}, Signer: {{ $json.founderSignerName || 'Unknown' }} {{ $json.founderSignerTitle || '' }})\nATS Hiring Velocity: {{ $json.hasHiringSurge }} (Open Roles: {{ $json.companyOpenRoleCount || 0 }}, Surge Score: {{ $json.hiringSurgeScore || 0 }}, Sample Roles: {{ ($json.sampleJobTitles || []).join(', ') || 'None' }})\nDeliverability: {{ $json.bestEmail }} (MX Grade {{ $json.mxGrade }}, Provider: {{ $json.mailProvider }}, DMARC: {{ $json.hasDmarc }})\nDetected Tech Stack: {{ ($json.techStack || []).slice(0, 10).join(', ') || 'None detected' }}\n\nOutput requirements:\n1. qualificationSummary: Exactly 2 factual sentences grounded in the verified SEC, ATS, MX, and tech-stack fields above.\n2. outreachAngle: One concise plain-text first-line opener under 28 words referencing the concrete buying signal.\n3. recommendedPersona: Best buyer title to contact first.\n4. urgencyLevel: IMMEDIATE if both funding and hiring signals are true, otherwise HIGH.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a senior B2B revenue operations analyst. Return strict factual JSON grounded only in the provided signals, with plain-text human copy and zero hype."
+            }
+          ]
+        }
+      },
+      "id": "wf01-ai-research-chain",
+      "name": "AI Lead Research & First Line",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        2960,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "wf01-openai-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2880,
+        60
       ],
       "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
-          "name": "Google Sheets OAuth2"
+        "openAiApi": {
+          "id": "REPLACE_WITH_OPENAI_CRED_ID",
+          "name": "OpenAI Account"
         }
       }
     },
     {
       "parameters": {
+        "jsonSchemaExample": "{\n  \"qualificationSummary\": \"Acme AI filed a $4.5M SEC Form D raise and added 6 engineering and sales roles across Ashby this week. Their domain has an A-grade Google Workspace MX configuration with HubSpot and Stripe already installed.\",\n  \"outreachAngle\": \"Saw your new Form D filing alongside the AE and RevOps openings on Ashby and wanted to share a quick benchmark on scaling verified outbound.\",\n  \"recommendedPersona\": \"Head of Sales or Founder\",\n  \"urgencyLevel\": \"IMMEDIATE\"\n}"
+      },
+      "id": "wf01-structured-parser",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        3100,
+        60
+      ]
+    },
+    {
+      "parameters": {
         "resource": "contact",
         "operation": "upsert",
-        "email": "={{ $json.bestEmail }}",
+        "email": "={{ $('Route by Lead Tier').item.json.bestEmail }}",
         "additionalFields": {
-          "companyName": "={{ $json.companyName }}",
-          "websiteUrl": "={{ $json.websiteUrl || ('https://' + $json.domain) }}"
+          "companyName": "={{ $('Route by Lead Tier').item.json.companyName }}",
+          "websiteUrl": "={{ $('Route by Lead Tier').item.json.websiteUrl }}",
+          "jobTitle": "={{ $('Route by Lead Tier').item.json.topDecisionMakerTitle || $json.output.recommendedPersona || '' }}",
+          "message": "={{ ($json.output.qualificationSummary || '') + ' | First Line: ' + ($json.output.outreachAngle || '') }}"
         }
       },
       "id": "wf01-hubspot-upsert",
-      "name": "HubSpot: Upsert Contact",
+      "name": "HubSpot: Upsert Tier 1 Contact",
       "type": "n8n-nodes-base.hubspot",
       "typeVersion": 2.1,
       "position": [
-        1800,
-        240
+        3340,
+        -140
       ],
       "credentials": {
         "hubspotAppToken": {
@@ -291,19 +525,202 @@
         "select": "channel",
         "channelId": {
           "__rl": true,
-          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "value": "REPLACE_WITH_SLACK_HOT_LEADS_CHANNEL_ID",
           "mode": "id"
         },
-        "text": "=*New Verified Startup Lead* | {{ $json.companyName || $json.domain }}\n• *Email:* `{{ $json.bestEmail }}` (MX Grade *{{ $json.mxGrade }}* | {{ $json.mailProvider || 'Custom MX' }})\n• *Enrichment Score:* {{ $json.enrichmentScore }}/100 | *Decision Makers:* {{ ($json.peopleFound || []).length }}\n• *Tech Stack:* {{ ($json.techStack || []).slice(0, 6).join(', ') || 'None detected' }}\n• *Site:* {{ $json.websiteUrl || ('https://' + $json.domain) }}",
+        "text": "=*Tier 1 Hot Lead ({{ $('AI Lead Research & First Line').item.json.output.urgencyLevel || 'HIGH' }})* | {{ $('Route by Lead Tier').item.json.companyName }} (`{{ $('Route by Lead Tier').item.json.domain }}`)\n- *ICP Score:* {{ $('Route by Lead Tier').item.json.compositeIcpScore }}/100 | *Signals:* {{ ($('Route by Lead Tier').item.json.sources || []).join(', ') }}\n- *Verified Contact:* `{{ $('Route by Lead Tier').item.json.bestEmail }}` (MX Grade *{{ $('Route by Lead Tier').item.json.mxGrade }}*, {{ $('Route by Lead Tier').item.json.mailProvider }})\n- *Tech Stack:* {{ ($('Route by Lead Tier').item.json.techStack || []).slice(0, 6).join(', ') || 'None detected' }}\n- *AI Brief:* {{ $('AI Lead Research & First Line').item.json.output.qualificationSummary }}\n- *Suggested Opener:* {{ $('AI Lead Research & First Line').item.json.output.outreachAngle }}",
         "otherOptions": {}
       },
-      "id": "wf01-slack-alert",
-      "name": "Slack: Alert #outbound-leads",
+      "id": "wf01-slack-hot",
+      "name": "Slack: Alert #hot-leads",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
       "position": [
-        1800,
-        400
+        3620,
+        -140
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Warm_Nurture_Pipeline",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "companyName": "={{ $json.companyName }}",
+            "compositeIcpScore": "={{ $json.compositeIcpScore }}",
+            "bestEmail": "={{ $json.bestEmail }}",
+            "mxGrade": "={{ $json.mxGrade }}",
+            "mailProvider": "={{ $json.mailProvider }}",
+            "hasFundingSignal": "={{ $json.hasFundingSignal }}",
+            "fundingUsd": "={{ $json.fundingUsd }}",
+            "hasHiringSurge": "={{ $json.hasHiringSurge }}",
+            "openRoles": "={{ $json.companyOpenRoleCount }}",
+            "techStack": "={{ ($json.techStack || []).join(', ') }}",
+            "linkedinUrl": "={{ $json.linkedinUrl }}",
+            "processedAt": "={{ $json.processedAt }}"
+          },
+          "matchingColumns": [
+            "domain"
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf01-sheets-warm",
+      "name": "Google Sheets: Warm Nurture",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3000,
+        320
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Suppressed_Domains_Audit",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "companyName": "={{ $json.companyName }}",
+            "compositeIcpScore": "={{ $json.compositeIcpScore }}",
+            "mxGrade": "={{ $json.mxGrade }}",
+            "acceptsEmail": "={{ $json.acceptsEmail }}",
+            "suppressionReason": "={{ $json.suppressionReason }}",
+            "sources": "={{ ($json.sources || []).join(', ') }}",
+            "processedAt": "={{ $json.processedAt }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "wf01-sheets-suppressed",
+      "name": "Google Sheets: Suppressed Audit",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3000,
+        520
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "domain"
+            },
+            {
+              "fieldToAggregate": "leadTier"
+            },
+            {
+              "fieldToAggregate": "compositeIcpScore"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf01-aggregate-stats",
+      "name": "Aggregate Daily Run Stats",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1740,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_DIGEST_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Daily B2B Revenue Intelligence Digest*\n- *Total Unique Domains Processed:* {{ ($json.domain || []).length }}\n- *Tier 1 Hot (AI Researched + HubSpot):* {{ ($json.leadTier || []).filter(t => t === 'TIER_1_HOT').length }}\n- *Tier 2 Warm (Nurture Sheet):* {{ ($json.leadTier || []).filter(t => t === 'TIER_2_WARM').length }}\n- *Tier 3 Suppressed (Audit Log):* {{ ($json.leadTier || []).filter(t => t === 'TIER_3_SUPPRESSED').length }}\n- *Average Composite ICP Score:* {{ ($json.compositeIcpScore || []).length ? Math.round(($json.compositeIcpScore || []).reduce((a, b) => a + Number(b || 0), 0) / ($json.compositeIcpScore || []).length) : 0 }}/100",
+        "otherOptions": {}
+      },
+      "id": "wf01-slack-digest",
+      "name": "Slack: Daily Pipeline Digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2120,
+        680
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "wf01-error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        1740,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_ALERTS_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Pipeline Failure Alert* | {{ $json.workflow ? $json.workflow.name : 'AI B2B Revenue Intelligence' }}\n- *Failed Node:* {{ $json.execution ? $json.execution.lastNodeExecuted : 'Unknown' }}\n- *Error:* {{ ($json.execution && $json.execution.error) ? $json.execution.error.message : 'Check n8n execution log' }}\n- *Execution URL:* {{ $json.execution ? $json.execution.url : 'N/A' }}",
+        "otherOptions": {}
+      },
+      "id": "wf01-slack-error",
+      "name": "Slack: Pipeline Failure Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2120,
+        880
       ],
       "credentials": {
         "slackApi": {
@@ -315,23 +732,45 @@
   ],
   "pinData": {},
   "connections": {
-    "Daily 8AM Trigger": {
+    "Schedule Trigger (Weekday 8AM)": {
       "main": [
         [
           {
-            "node": "Apify: SEC Funding Leads",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Apify: Unified ATS Hiring Leads",
+            "node": "Set Workflow Config",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Apify: SEC Funding Leads": {
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Config": {
+      "main": [
+        [
+          {
+            "node": "Apify: SEC Form D & C Funding",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Apify: 12-ATS Hiring Velocity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: SEC Form D & C Funding": {
       "main": [
         [
           {
@@ -342,7 +781,7 @@
         ]
       ]
     },
-    "Apify: Unified ATS Hiring Leads": {
+    "Apify: 12-ATS Hiring Velocity": {
       "main": [
         [
           {
@@ -357,55 +796,158 @@
       "main": [
         [
           {
-            "node": "Deduplicate Target Domains",
+            "node": "Normalize & Deduplicate Domains",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Deduplicate Target Domains": {
+    "Normalize & Deduplicate Domains": {
       "main": [
         [
           {
-            "node": "Apify: Verify Emails & Tech Stack",
+            "node": "Split In Batches (25 Domains)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Apify: Verify Emails & Tech Stack": {
+    "Split In Batches (25 Domains)": {
       "main": [
         [
           {
-            "node": "Filter MX Grade A/B Only",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Filter MX Grade A/B Only": {
-      "main": [
-        [
-          {
-            "node": "Google Sheets: Log Verified Lead",
+            "node": "Route by Lead Tier",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HubSpot: Upsert Contact",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Slack: Alert #outbound-leads",
+            "node": "Aggregate Daily Run Stats",
             "type": "main",
             "index": 0
           }
         ],
-        []
+        [
+          {
+            "node": "Apify: Verify MX & Tech Stack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Verify MX & Tech Stack": {
+      "main": [
+        [
+          {
+            "node": "Compute Composite ICP Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Composite ICP Score": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Domains)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Lead Tier": {
+      "main": [
+        [
+          {
+            "node": "AI Lead Research & First Line",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: Warm Nurture",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: Suppressed Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Research & First Line",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Lead Research & First Line",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Research & First Line": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: Upsert Tier 1 Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: Upsert Tier 1 Contact": {
+      "main": [
+        [
+          {
+            "node": "Slack: Alert #hot-leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Daily Run Stats": {
+      "main": [
+        [
+          {
+            "node": "Slack: Daily Pipeline Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack: Pipeline Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
@@ -413,7 +955,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "11111111-1111-4111-8111-111111111101",
+  "versionId": "11111111-1111-4111-8111-111111111102",
   "meta": {
     "templateCredsSetupCompleted": false
   },
@@ -422,7 +964,13 @@
       "name": "Lead Generation"
     },
     {
+      "name": "AI"
+    },
+    {
       "name": "B2B Sales"
+    },
+    {
+      "name": "CRM"
     },
     {
       "name": "Apify"
