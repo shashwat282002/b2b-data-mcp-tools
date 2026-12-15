@@ -3,98 +3,98 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## AI Shopify & WooCommerce Agency Lead Intelligence Engine\n\n**What this workflow builds:**\nAn automated e-commerce prospecting pipeline that audits curated DTC niches alongside custom Shopify, Shopify Plus, and WooCommerce domains, flags high-intent app-stack gaps (such as Klaviyo installed without Gorgias), deduplicates stores across 30 days, verifies founder contacts and live DNS MX/SPF/DMARC deliverability in batches of 25, scores every merchant (0 to 100), drafts a 2-sentence AI store-stack audit for Tier 1 Hot accounts, and routes Tier 1, Tier 2, and Suppressed stores automatically.\n\n**Apify Actors & Transparent Cost ($0 on non-Shopify domains):**\n- `shashwatbindal/shopify-store-catalog-intelligence` ($1.60/1k verified stores, $0.60/1k SKUs in catalog mode, $0 charged on non-Shopify or unsupported domains)\n- `shashwatbindal/b2b-website-contact-email-verifier` ($1.20/1k domains, $0 charged on dead or empty domains)\n- Start fee: $0.00005 per Actor run.\n\n**Quick Setup (3 minutes):**\n1. Create an Apify account (includes free monthly credits): https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n2. Create an n8n **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer YOUR_APIFY_TOKEN`).\n3. Connect OpenAI, HubSpot, Google Sheets, and Slack credentials.\n4. Edit `seedDomains`, `targetInstalledApps`, `missingGapApps`, and `minSkuCount` in **Set Workflow Config** and click **Manual Test Trigger**.",
-        "height": 600,
-        "width": 540,
-        "color": 5
+        "content": "## How It Works\n- Audits curated DTC niches and custom Shopify, Shopify Plus, and WooCommerce domains in parallel across 62+ apps, themes, and SKU counts.\n- Flags high-intent app-stack gaps (such as Klaviyo installed without Gorgias) and deduplicates seen stores across 30 days.\n- Verifies brand contacts and live DNS MX, SPF, and DMARC grades in batches of 25, then computes a 0 to 100 Agency Fit Score.\n- Drafts a 2-sentence AI store-stack audit for Tier 1 Hot leads, upserts HubSpot, alerts Slack, and logs Warm and Suppressed tiers in Sheets.\n\n## Prerequisites & Credentials\n- **Apify Header Auth** (Header Auth `Apify API Token`: `Authorization` = `Bearer YOUR_APIFY_TOKEN`)\n- **OpenAI API** (structured Tier 1 store-stack audit and outreach opener)\n- **HubSpot OAuth2** (Tier 1 Hot contact and company upsert)\n- **Google Sheets OAuth2** (`Warm E-Com Pipeline` and `Suppressed Stores Audit`)\n- **Slack OAuth2** (Tier 1 lead alerts, daily digest, and error alerts)\n\n## Setup Steps (3 Minutes)\n1. Create an Apify account and add your token to **Apify Header Auth** (`Apify API Token`).\n2. Connect **OpenAI API**, **HubSpot OAuth2**, **Google Sheets OAuth2**, and **Slack OAuth2** credentials.\n3. Open **Set Workflow Config** and customize `seedDomains`, `presetNiches`, `targetInstalledApps`, `missingGapApps`, and `minSkuCount`.\n4. Paste your Google Sheet ID and Slack channel IDs into Steps 4 and 5.\n5. Click **Manual Test Trigger** for an instant test run (bypasses 30-day dedup), then activate **Schedule Trigger (Monday 9AM)**.\n\n## Transparent Cost & Links\n- Store Intelligence: **$1.60/1k** verified stores ($0.60/1k SKUs in catalog mode, **$0** on non-Shopify domains).\n- Contact & MX Verifier: **$1.20/1k** domains ($0.00005 start fee, $0 on dead domains).\n- Links: [Apify Store](https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026) | [Starter Kit](https://github.com/shashwat282002/b2b-data-mcp-tools?utm_source=n8n)",
+        "height": 780,
+        "width": 460,
+        "color": 7
       },
       "id": "wf02-note-overview",
       "name": "Setup & Architecture Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -560,
-        -140
+        -460,
+        -240
       ]
     },
     {
       "parameters": {
-        "content": "### Stage 1: Dual Triggers & Agency Config\nRuns automatically every Monday at 9:00 AM or on demand via Manual Test Trigger. Edit seed domains, curated DTC niches, target installed apps (e.g. Klaviyo), missing gap apps (e.g. Gorgias), minimum SKU depth, MX grades, and tier cutoffs in one central node.",
-        "height": 600,
+        "content": "## Step 1: Dual Triggers & Agency Config\n- **What it outputs:** One centralized config payload (`seedDomains`, `presetNiches`, `targetInstalledApps`, `missingGapApps`, `minSkuCount`, `allowedMxGrades`, `tier1MinScore`, `tier2MinScore`) on Monday 9:00 AM or manual test runs.\n- **How to customize:** Open **Set Workflow Config** to swap Klaviyo/Gorgias for any of 62+ apps (Recharge, Loop, Yotpo, Attentive) or adjust SKU and tier thresholds.",
+        "height": 700,
         "width": 560,
         "color": 4
       },
       "id": "wf02-note-stage1",
-      "name": "Stage 1 Header",
+      "name": "Step 1: Triggers & Central Config",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         40,
-        -140
+        -240
       ]
     },
     {
       "parameters": {
-        "content": "### Stage 2: Parallel Shopify & WooCommerce Store Audit\nAudits curated DTC niche packs and your custom Shopify/WooCommerce seed domains in parallel (inspecting both homepages and sample product pages to catch 62+ apps), merges both streams, flags app-stack gaps and SKU depth, and deduplicates against 30-day workflow static data.",
-        "height": 600,
-        "width": 860,
+        "content": "## Step 2: Parallel Shopify & WooCommerce Store Audit\n- **What it outputs:** Verified Shopify, Shopify Plus, and WooCommerce stores enriched with theme name, SKU depth, median price, 62+ detected apps (homepage + product page), and app-stack gap flags.\n- **How to customize:** Adjust `maxResults` in both Apify HTTP nodes or change the 30-day `seenStoreDomains` deduplication window in **Code: Filter Agency-Fit Stores & Deduplicate**.",
+        "height": 700,
+        "width": 880,
         "color": 6
       },
       "id": "wf02-note-stage2",
-      "name": "Stage 2 Header",
+      "name": "Step 2: Parallel Store & App-Stack Audit",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        660,
-        -140
+        640,
+        -240
       ]
     },
     {
       "parameters": {
-        "content": "### Stage 3: Batched Contact Verification, Live MX & Agency Scoring\nProcesses verified storefronts in safe batches of 25 via Split In Batches (`executeOnce: true` on the bulk verifier call). Enriches founder contacts and live DNS MX/SPF/DMARC posture, then computes a deterministic 0 to 100 E-Com Agency Fit Score before looping back cleanly.",
-        "height": 600,
-        "width": 900,
+        "content": "## Step 3: Batched Contact Verification, Live MX & Fit Scoring\n- **What it outputs:** Paced batches of 25 domains enriched with brand contacts, decision-makers, live DNS MX/SPF/DMARC grades (`A` to `F`), and a deterministic `0` to `100` `agencyFitScore` and `storeTier`.\n- **How to customize:** Edit batch size in **Split In Batches (25 Stores)** (`executeOnce: true` keeps bulk API calls safe) or tune score weights for Shopify Plus, SKUs, and MX grades inside the scoring Code node.",
+        "height": 700,
+        "width": 920,
         "color": 1
       },
       "id": "wf02-note-stage3",
-      "name": "Stage 3 Header",
+      "name": "Step 3: Batched MX Verification & Fit Scoring",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1580,
-        -140
+        1560,
+        -240
       ]
     },
     {
       "parameters": {
-        "content": "### Stage 4: AI Store-Stack Audit & Multi-Tier CRM Routing\nSwitch routes every audited store into 3 action lanes:\n- **Tier 1 Hot (Score >= 75 & MX A/B):** OpenAI Structured LLM Chain -> HubSpot Contact/Company Upsert -> Slack `#ecom-leads`\n- **Tier 2 Warm (Score 45 to 74):** Google Sheets `Warm E-Com Pipeline` (appendOrUpdate by domain)\n- **Tier 3 Suppressed (< 45 or Non-Shopify/Bad MX):** Google Sheets `Suppressed Stores Audit` log",
-        "height": 980,
-        "width": 1280,
+        "content": "## Step 4: AI Store-Stack Audit & Multi-Tier CRM Routing\n- **What it outputs:** Three routed lanes: **Tier 1 Hot** (`agencyFitScore >= 75` and MX `A/B`) gets a strict JSON 2-sentence AI audit and opener pushed to HubSpot and Slack `#ecom-leads`; **Tier 2 Warm** (`45` to `74`) upserts to Google Sheets; **Tier 3 Suppressed** (`< 45` or bad MX) logs suppression reasons.\n- **How to customize:** Adjust the prompt or model in **OpenAI Chat Model**, map extra CRM properties in **HubSpot: Upsert Tier 1 Store Contact**, and set your Google Sheet ID and Slack channel ID.",
+        "height": 1140,
+        "width": 1320,
         "color": 2
       },
       "id": "wf02-note-stage4",
-      "name": "Stage 4 Header",
+      "name": "Step 4: AI Store Audit & Tiered CRM Routing",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        2540,
-        -280
+        2520,
+        -440
       ]
     },
     {
       "parameters": {
-        "content": "### Stage 5: Daily E-Com Run Digest & Error Safety Net\nAggregates per-run pipeline counts (`totalProcessed`, `tier1Hot`, `tier2Warm`, `suppressed`, average fit score) into one Slack digest after all batches finish, paired with a dedicated Error Trigger alerting ops on any runtime failure.",
-        "height": 520,
-        "width": 900,
-        "color": 7
+        "content": "## Step 5: Daily E-Com Run Digest & Error Safety Net\n- **What it outputs:** One consolidated Slack pipeline digest after all batches finish (`totalProcessed`, `tier1Hot`, `tier2Warm`, `suppressed`, average fit score) plus instant Slack failure alerts via **Error Trigger**.\n- **How to customize:** Replace the Slack channel ID placeholders with your ops channels and optionally assign this workflow as its own Error Workflow in n8n Settings.",
+        "height": 620,
+        "width": 920,
+        "color": 3
       },
       "id": "wf02-note-stage5",
-      "name": "Stage 5 Header",
+      "name": "Step 5: Daily Run Digest & Error Safety Net",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1580,
-        520
+        1560,
+        500
       ]
     },
     {
@@ -664,7 +664,7 @@
       "typeVersion": 1,
       "position": [
         1740,
-        680
+        760
       ]
     },
     {
@@ -684,7 +684,7 @@
       "typeVersion": 2.2,
       "position": [
         2120,
-        680
+        760
       ],
       "credentials": {
         "slackApi": {
@@ -701,7 +701,7 @@
       "typeVersion": 1,
       "position": [
         1740,
-        880
+        940
       ]
     },
     {
@@ -721,7 +721,7 @@
       "typeVersion": 2.2,
       "position": [
         2120,
-        880
+        940
       ],
       "credentials": {
         "slackApi": {
@@ -956,7 +956,7 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": "22222222-2222-4222-8222-222222222203",
+  "versionId": "22222222-2222-4222-8222-222222222204",
   "meta": {
     "templateCredsSetupCompleted": false
   },
