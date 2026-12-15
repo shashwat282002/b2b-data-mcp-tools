@@ -1,0 +1,980 @@
+{
+  "name": "AI Shopify & WooCommerce Agency Lead Intelligence: App-Stack Audit to MX-Verified Leads",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## AI Shopify & WooCommerce Agency Lead Intelligence Engine\n\n**What this workflow builds:**\nAn automated e-commerce prospecting pipeline that audits curated DTC niches alongside custom Shopify, Shopify Plus, and WooCommerce domains, flags high-intent app-stack gaps (such as Klaviyo installed without Gorgias), deduplicates stores across 30 days, verifies founder contacts and live DNS MX/SPF/DMARC deliverability in batches of 25, scores every merchant (0 to 100), drafts a 2-sentence AI store-stack audit for Tier 1 Hot accounts, and routes Tier 1, Tier 2, and Suppressed stores automatically.\n\n**Apify Actors & Transparent Cost ($0 on non-Shopify domains):**\n- `shashwatbindal/shopify-store-catalog-intelligence` ($1.60/1k verified stores, $0.60/1k SKUs in catalog mode, $0 charged on non-Shopify or unsupported domains)\n- `shashwatbindal/b2b-website-contact-email-verifier` ($1.20/1k domains, $0 charged on dead or empty domains)\n- Start fee: $0.00005 per Actor run.\n\n**Quick Setup (3 minutes):**\n1. Create an Apify account (includes free monthly credits): https://apify.com/shashwatbindal?utm_source=n8n&utm_medium=organic&utm_campaign=launch_dec2026\n2. Create an n8n **Header Auth** credential named `Apify API Token` (`Name: Authorization`, `Value: Bearer YOUR_APIFY_TOKEN`).\n3. Connect OpenAI, HubSpot, Google Sheets, and Slack credentials.\n4. Edit `seedDomains`, `targetInstalledApps`, `missingGapApps`, and `minSkuCount` in **Set Workflow Config** and click **Manual Test Trigger**.",
+        "height": 600,
+        "width": 540,
+        "color": 5
+      },
+      "id": "wf02-note-overview",
+      "name": "Setup & Architecture Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 1: Dual Triggers & Agency Config\nRuns automatically every Monday at 9:00 AM or on demand via Manual Test Trigger. Edit seed domains, curated DTC niches, target installed apps (e.g. Klaviyo), missing gap apps (e.g. Gorgias), minimum SKU depth, MX grades, and tier cutoffs in one central node.",
+        "height": 600,
+        "width": 560,
+        "color": 4
+      },
+      "id": "wf02-note-stage1",
+      "name": "Stage 1 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        40,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 2: Parallel Shopify & WooCommerce Store Audit\nAudits curated DTC niche packs and your custom Shopify/WooCommerce seed domains in parallel (inspecting both homepages and sample product pages to catch 62+ apps), merges both streams, flags app-stack gaps and SKU depth, and deduplicates against 30-day workflow static data.",
+        "height": 600,
+        "width": 860,
+        "color": 6
+      },
+      "id": "wf02-note-stage2",
+      "name": "Stage 2 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        660,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 3: Batched Contact Verification, Live MX & Agency Scoring\nProcesses verified storefronts in safe batches of 25 via Split In Batches (`executeOnce: true` on the bulk verifier call). Enriches founder contacts and live DNS MX/SPF/DMARC posture, then computes a deterministic 0 to 100 E-Com Agency Fit Score before looping back cleanly.",
+        "height": 600,
+        "width": 900,
+        "color": 1
+      },
+      "id": "wf02-note-stage3",
+      "name": "Stage 3 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 4: AI Store-Stack Audit & Multi-Tier CRM Routing\nSwitch routes every audited store into 3 action lanes:\n- **Tier 1 Hot (Score >= 75 & MX A/B):** OpenAI Structured LLM Chain -> HubSpot Contact/Company Upsert -> Slack `#ecom-leads`\n- **Tier 2 Warm (Score 45 to 74):** Google Sheets `Warm E-Com Pipeline` (appendOrUpdate by domain)\n- **Tier 3 Suppressed (< 45 or Non-Shopify/Bad MX):** Google Sheets `Suppressed Stores Audit` log",
+        "height": 980,
+        "width": 1280,
+        "color": 2
+      },
+      "id": "wf02-note-stage4",
+      "name": "Stage 4 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2540,
+        -280
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### Stage 5: Daily E-Com Run Digest & Error Safety Net\nAggregates per-run pipeline counts (`totalProcessed`, `tier1Hot`, `tier2Warm`, `suppressed`, average fit score) into one Slack digest after all batches finish, paired with a dedicated Error Trigger alerting ops on any runtime failure.",
+        "height": 520,
+        "width": 900,
+        "color": 7
+      },
+      "id": "wf02-note-stage5",
+      "name": "Stage 5 Header",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "wf02-trigger-schedule",
+      "name": "Schedule Trigger (Monday 9AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        60
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "wf02-trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        120,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-seed-domains",
+              "name": "seedDomains",
+              "value": "={{ ['allbirds.com', 'colourpop.com', 'chubbiesshorts.com', 'gymshark.com', 'brooklinen.com'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-preset-niches",
+              "name": "presetNiches",
+              "value": "={{ ['APPAREL_FITNESS', 'BEAUTY_COSMETICS', 'FOOD_BEVERAGE', 'HOME_LIFESTYLE'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-target-apps",
+              "name": "targetInstalledApps",
+              "value": "={{ ['Klaviyo'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-missing-apps",
+              "name": "missingGapApps",
+              "value": "={{ ['Gorgias'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-min-sku",
+              "name": "minSkuCount",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "cfg-mx-grades",
+              "name": "allowedMxGrades",
+              "value": "={{ ['A', 'B'] }}",
+              "type": "array"
+            },
+            {
+              "id": "cfg-tier1-min",
+              "name": "tier1MinScore",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "cfg-tier2-min",
+              "name": "tier2MinScore",
+              "value": 45,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf02-set-config",
+      "name": "Set Workflow Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'STORE_INTELLIGENCE', presetNiches: $json.presetNiches || ['APPAREL_FITNESS', 'BEAUTY_COSMETICS', 'FOOD_BEVERAGE', 'HOME_LIFESTYLE'], skipNonShopify: true, includeWooCommerce: true, inspectSampleProductPage: true, detectShopifyApps: true, extractContacts: true, verifyEmailDns: true, minProducts: $json.minSkuCount || 15, outputFormat: 'structured', maxResults: 40 }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "wf02-apify-niches",
+      "name": "Apify: Shopify & WooCommerce Store Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        40
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'STORE_INTELLIGENCE', domains: $json.seedDomains || ['allbirds.com', 'colourpop.com', 'chubbiesshorts.com'], skipNonShopify: true, includeWooCommerce: true, inspectSampleProductPage: true, detectShopifyApps: true, extractContacts: true, verifyEmailDns: true, outputFormat: 'structured', maxResults: 40 }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "wf02-apify-seeds",
+      "name": "Apify: Seed Domains Store Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        280
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "wf02-merge-stores",
+      "name": "Merge Curated & Seed Stores",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        1040,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Filter verified Shopify, Shopify Plus, and WooCommerce stores, detect app-stack gaps and SKU depth,\n// and deduplicate seen store domains for 30 days using workflow static data (bypassed on Manual Test runs).\nconst cfg = $('Set Workflow Config').first().json || {};\nconst targetApps = (Array.isArray(cfg.targetInstalledApps) ? cfg.targetInstalledApps : ['Klaviyo'])\n  .map((a) => String(a).trim().toLowerCase())\n  .filter(Boolean);\nconst gapApps = (Array.isArray(cfg.missingGapApps) ? cfg.missingGapApps : ['Gorgias'])\n  .map((a) => String(a).trim().toLowerCase())\n  .filter(Boolean);\nconst minSkuCount = Number(cfg.minSkuCount || 15);\n\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.seenStoreDomains || typeof staticData.seenStoreDomains !== 'object') {\n  staticData.seenStoreDomains = {};\n}\n\nconst nowMs = Date.now();\nconst thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;\nconst isManualRun = $('Manual Test Trigger').isExecuted;\n\nfor (const [dom, ts] of Object.entries(staticData.seenStoreDomains)) {\n  if (typeof ts !== 'number' || nowMs - ts > thirtyDaysMs) {\n    delete staticData.seenStoreDomains[dom];\n  }\n}\n\nfunction cleanDomain(raw) {\n  if (!raw || typeof raw !== 'string') return '';\n  let v = raw.trim().toLowerCase();\n  v = v.replace(/^https?:\\/\\//, '').replace(/^www\\./, '');\n  v = v.split('/')[0].split('?')[0].split('#')[0].split(':')[0];\n  if (!v || !v.includes('.') || v.length < 4) return '';\n  return v;\n}\n\nconst storeMap = new Map();\n\nfor (const item of $input.all()) {\n  const s = item.json || {};\n  const domain = cleanDomain(s.domain || s.storeUrl || '');\n  if (!domain) continue;\n\n  const platform = String(s.ecommercePlatform || (s.isShopify ? 'shopify' : 'unknown')).toLowerCase();\n  const isSupportedStore = Boolean(s.isShopify) || platform === 'shopify' || platform === 'woocommerce';\n  if (!isSupportedStore) continue;\n\n  if (!isManualRun && staticData.seenStoreDomains[domain]) {\n    continue;\n  }\n\n  const detectedApps = Array.isArray(s.detectedShopifyApps) ? s.detectedShopifyApps.map(String) : [];\n  const lowerApps = new Set(detectedApps.map((a) => a.toLowerCase()));\n\n  const matchedTargetApps = targetApps.filter((a) => lowerApps.has(a));\n  const missingGapAppsDetected = gapApps.filter((a) => !lowerApps.has(a));\n  const hasTargetApps = targetApps.length === 0 || matchedTargetApps.length === targetApps.length;\n  const hasAppStackGap = gapApps.length === 0 || missingGapAppsDetected.length > 0;\n\n  const catalogSkuCount = Math.max(\n    Number(s.sitemapProductCount || 0),\n    Number(s.productCountSampled || 0)\n  );\n  const meetsMinSkuCount = catalogSkuCount >= minSkuCount;\n\n  const existing = storeMap.get(domain);\n  const candidate = {\n    domain,\n    storeUrl: s.storeUrl || ('https://' + domain),\n    shopName: s.shopName || domain,\n    ecommercePlatform: platform,\n    isShopify: Boolean(s.isShopify || platform === 'shopify'),\n    isShopifyPlus: Boolean(s.isShopifyPlus),\n    isB2bWholesale: Boolean(s.isB2bWholesale),\n    shopifyThemeName: s.shopifyThemeName || '',\n    currency: s.currency || 'USD',\n    catalogSkuCount,\n    meetsMinSkuCount,\n    medianPrice: Number(s.medianPrice || 0),\n    pctOnSale: Number(s.pctOnSale || 0),\n    hasSubscriptionSellingPlan: Boolean(s.hasSubscriptionSellingPlan),\n    topProductTypes: Array.isArray(s.topProductTypes) ? s.topProductTypes.slice(0, 5) : [],\n    detectedShopifyApps: detectedApps,\n    appCount: Number(s.appCount || detectedApps.length),\n    matchedTargetApps,\n    missingGapAppsDetected,\n    hasTargetApps,\n    hasAppStackGap,\n    storeContactEmails: Array.isArray(s.contactEmails) ? s.contactEmails : [],\n    storeEmailMxValid: s.emailMxValid === true,\n    storeSocialLinks: Array.isArray(s.socialLinks) ? s.socialLinks.slice(0, 5) : [],\n    actorLeadScore: Number(s.ecommerceLeadScore || 0)\n  };\n\n  if (!existing || candidate.actorLeadScore > existing.actorLeadScore || candidate.appCount > existing.appCount) {\n    storeMap.set(domain, candidate);\n  }\n}\n\nconst records = Array.from(storeMap.values()).slice(0, 100);\nfor (const rec of records) {\n  staticData.seenStoreDomains[rec.domain] = nowMs;\n}\n\nconst keys = Object.keys(staticData.seenStoreDomains);\nif (keys.length > 5000) {\n  keys\n    .sort((a, b) => staticData.seenStoreDomains[a] - staticData.seenStoreDomains[b])\n    .slice(0, keys.length - 5000)\n    .forEach((k) => delete staticData.seenStoreDomains[k]);\n}\n\nreturn records.map((rec) => ({ json: rec }));"
+      },
+      "id": "wf02-code-filter-dedupe",
+      "name": "Code: Filter Agency-Fit Stores & Deduplicate",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 25,
+        "options": {}
+      },
+      "id": "wf02-split-batches",
+      "name": "Split In Batches (25 Stores)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1660,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $('Split In Batches (25 Stores)').all().map(i => i.json.domain).filter(Boolean), maxPagesPerDomain: 5, includePeople: true, defaultPhoneCountry: 'US', verifyDnsEmail: true, detectTechStack: true, excludeRoleEmails: false, minEnrichmentScore: 20, outputFormat: 'structured', maxResults: 25 }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "wf02-apify-verifier",
+      "name": "Apify: Verify B2B Contacts & Live MX",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1940,
+        280
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Combine Shopify/WooCommerce store audit metrics with live DNS MX/SPF/DMARC and founder contacts into a 0 to 100 Agency Fit Score.\nconst cfg = $('Set Workflow Config').first().json || {};\nconst allowedMx = Array.isArray(cfg.allowedMxGrades) ? cfg.allowedMxGrades : ['A', 'B'];\nconst tier1Min = Number(cfg.tier1MinScore || 75);\nconst tier2Min = Number(cfg.tier2MinScore || 45);\nconst minSkuCount = Number(cfg.minSkuCount || 15);\n\nconst storeLookup = new Map();\nfor (const item of $('Split In Batches (25 Stores)').all()) {\n  const s = item.json || {};\n  if (s.domain) {\n    storeLookup.set(String(s.domain).toLowerCase(), s);\n  }\n}\n\nconst scored = [];\nfor (const item of $input.all()) {\n  const e = item.json || {};\n  const domain = String(e.domain || '').toLowerCase();\n  if (!domain) continue;\n\n  const st = storeLookup.get(domain) || {};\n  const platform = String(st.ecommercePlatform || 'unknown').toLowerCase();\n  const isSupportedStore = Boolean(st.isShopify) || platform === 'shopify' || platform === 'woocommerce';\n  const isShopifyPlus = Boolean(st.isShopifyPlus);\n  const catalogSkuCount = Number(st.catalogSkuCount || 0);\n  const hasTargetApps = Boolean(st.hasTargetApps);\n  const hasAppStackGap = Boolean(st.hasAppStackGap);\n\n  const mergedApps = Array.from(new Set([\n    ...(Array.isArray(st.detectedShopifyApps) ? st.detectedShopifyApps : []),\n    ...(Array.isArray(e.techStack) ? e.techStack : [])\n  ]));\n\n  const mxGrade = String(e.mxGrade || 'F').toUpperCase();\n  const acceptsEmail = Boolean(e.acceptsEmail);\n  const hasDmarc = Boolean(e.hasDmarc);\n  const storeFallbackEmail = Array.isArray(st.storeContactEmails) && st.storeContactEmails.length > 0\n    ? String(st.storeContactEmails[0]).trim()\n    : '';\n  const bestEmail = String(e.bestEmail || storeFallbackEmail || '').trim();\n  const peopleList = Array.isArray(e.peopleFound) ? e.peopleFound : [];\n  const peopleCount = peopleList.length;\n\n  let score = 0;\n  const scoreReasons = [];\n\n  if (isShopifyPlus) {\n    score += 22;\n    scoreReasons.push('shopify_plus_enterprise');\n  } else if (platform === 'shopify') {\n    score += 14;\n    scoreReasons.push('verified_shopify_store');\n  } else if (platform === 'woocommerce') {\n    score += 12;\n    scoreReasons.push('verified_woocommerce_store');\n  }\n\n  if (catalogSkuCount >= 100) {\n    score += 14;\n    scoreReasons.push('deep_catalog_100plus_skus');\n  } else if (catalogSkuCount >= minSkuCount) {\n    score += 8;\n    scoreReasons.push('catalog_above_min_skus');\n  }\n\n  if (hasTargetApps) {\n    score += 16;\n    scoreReasons.push('target_app_installed');\n  }\n  if (hasAppStackGap) {\n    score += 16;\n    scoreReasons.push('missing_gap_app_opportunity');\n  }\n\n  if (mxGrade === 'A') {\n    score += 14;\n    scoreReasons.push('mx_grade_A');\n  } else if (mxGrade === 'B') {\n    score += 10;\n    scoreReasons.push('mx_grade_B');\n  } else if (mxGrade === 'C') {\n    score += 4;\n  }\n\n  if (hasDmarc) {\n    score += 4;\n    scoreReasons.push('dmarc_configured');\n  }\n  if (bestEmail) {\n    score += 6;\n    scoreReasons.push('verified_contact_email');\n  }\n  if (peopleCount > 0) {\n    score += 8;\n    scoreReasons.push('decision_maker_identified');\n  }\n\n  score = Math.min(100, Math.max(0, Math.round(score)));\n\n  let suppressionReason = '';\n  if (!isSupportedStore) {\n    suppressionReason = 'Storefront is not verified Shopify or WooCommerce';\n    score = Math.min(score, 20);\n  } else if (!acceptsEmail) {\n    suppressionReason = 'Domain does not accept email (missing or null MX)';\n    score = Math.min(score, 30);\n  } else if (e.isDisposableDomain) {\n    suppressionReason = 'Disposable email domain detected';\n    score = Math.min(score, 20);\n  } else if (!bestEmail) {\n    suppressionReason = 'No deliverable brand contact email extracted';\n    score = Math.min(score, 35);\n  }\n\n  let storeTier = 'TIER_3_SUPPRESSED';\n  if (!suppressionReason && score >= tier1Min && allowedMx.includes(mxGrade)) {\n    storeTier = 'TIER_1_HOT';\n  } else if (!suppressionReason && score >= tier2Min) {\n    storeTier = 'TIER_2_WARM';\n  } else if (!suppressionReason) {\n    suppressionReason = 'Agency fit score below minimum nurture threshold';\n  }\n\n  scored.push({\n    json: {\n      domain,\n      shopName: st.shopName || e.companyName || domain,\n      storeUrl: st.storeUrl || e.websiteUrl || ('https://' + domain),\n      ecommercePlatform: platform,\n      isShopifyPlus,\n      shopifyThemeName: st.shopifyThemeName || '',\n      catalogSkuCount,\n      medianPrice: Number(st.medianPrice || 0),\n      currency: st.currency || 'USD',\n      hasSubscriptionSellingPlan: Boolean(st.hasSubscriptionSellingPlan),\n      agencyFitScore: score,\n      storeTier,\n      suppressionReason,\n      scoreReasons,\n      matchedTargetApps: st.matchedTargetApps || [],\n      missingGapAppsDetected: st.missingGapAppsDetected || [],\n      detectedShopifyApps: st.detectedShopifyApps || [],\n      fullTechStack: mergedApps,\n      bestEmail,\n      mxGrade,\n      acceptsEmail,\n      hasSpf: Boolean(e.hasSpf),\n      hasDmarc,\n      mailProvider: e.mailProvider || 'Custom',\n      peopleFoundCount: peopleCount,\n      topDecisionMaker: peopleCount > 0 ? (peopleList[0].name || '') : '',\n      topDecisionMakerTitle: peopleCount > 0 ? (peopleList[0].title || '') : '',\n      linkedinUrl: e.linkedinUrl || '',\n      processedAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn scored;"
+      },
+      "id": "wf02-code-score",
+      "name": "Code: Compute E-Com Agency Fit Score (0-100)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "rule-tier1-hot",
+                    "leftValue": "={{ $json.storeTier }}",
+                    "rightValue": "TIER_1_HOT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 1 Hot"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "rule-tier2-warm",
+                    "leftValue": "={{ $json.storeTier }}",
+                    "rightValue": "TIER_2_WARM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 2 Warm"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "rule-tier3-suppressed",
+                    "leftValue": "={{ $json.storeTier }}",
+                    "rightValue": "TIER_3_SUPPRESSED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tier 3 Suppressed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf02-switch-tier",
+      "name": "Route by Store Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2620,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this Tier 1 Hot e-commerce store lead and produce a strict JSON store-stack audit and tailored outreach angle.\n\nStore Name: {{ $json.shopName }}\nDomain: {{ $json.domain }}\nPlatform: {{ $json.isShopifyPlus ? 'Shopify Plus' : $json.ecommercePlatform }}\nTheme: {{ $json.shopifyThemeName || 'Custom' }}\nCatalog Depth: {{ $json.catalogSkuCount }} SKUs (Median Price: {{ $json.currency }} {{ $json.medianPrice }})\nAgency Fit Score: {{ $json.agencyFitScore }}/100\nTarget Apps Installed: {{ ($json.matchedTargetApps || []).join(', ') || 'None' }}\nMissing Gap Apps: {{ ($json.missingGapAppsDetected || []).join(', ') || 'None' }}\nFull Detected Apps: {{ ($json.detectedShopifyApps || []).slice(0, 10).join(', ') || 'None' }}\nVerified Contact: {{ $json.bestEmail }} (MX Grade {{ $json.mxGrade }}, Provider: {{ $json.mailProvider }}, Decision Maker: {{ $json.topDecisionMaker || 'Store Lead' }} {{ $json.topDecisionMakerTitle || '' }})\n\nOutput requirements:\n1. stackAuditSummary: Exactly 2 factual sentences grounded in the verified platform, SKU depth, installed apps, and missing gap app above.\n2. outreachAngle: One concise plain-text first-line opener under 28 words referencing the concrete app-stack gap.\n3. recommendedPersona: Best e-commerce buyer title to contact first (e.g. Head of Ecommerce, VP of CX, Founder).\n4. priorityLevel: IMMEDIATE if Shopify Plus with a confirmed app-stack gap, otherwise HIGH.",
+        "hasOutputParser": true,
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a senior e-commerce agency growth strategist. Return strict factual JSON grounded only in the verified store telemetry, with plain-text human copy and zero hype."
+            }
+          ]
+        }
+      },
+      "id": "wf02-ai-audit-chain",
+      "name": "AI Store-Stack Audit & Opener",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        2960,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "wf02-openai-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        2880,
+        60
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_OPENAI_CRED_ID",
+          "name": "OpenAI Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"stackAuditSummary\": \"Example Apparel runs on Shopify Plus with 185 SKUs and Klaviyo live across product pages, yet no dedicated helpdesk such as Gorgias is detected. Their domain passes MX Grade A checks on Google Workspace with a verified founder contact.\",\n  \"outreachAngle\": \"Noticed you are running Klaviyo on Shopify Plus across 185 SKUs without a dedicated support desk and wanted to share a quick CX conversion audit.\",\n  \"recommendedPersona\": \"Head of Ecommerce or VP of CX\",\n  \"priorityLevel\": \"IMMEDIATE\"\n}"
+      },
+      "id": "wf02-structured-parser",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.2,
+      "position": [
+        3100,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $('Route by Store Tier').item.json.bestEmail }}",
+        "additionalFields": {
+          "companyName": "={{ $('Route by Store Tier').item.json.shopName }}",
+          "websiteUrl": "={{ $('Route by Store Tier').item.json.storeUrl }}",
+          "jobTitle": "={{ $('Route by Store Tier').item.json.topDecisionMakerTitle || $json.output.recommendedPersona || '' }}",
+          "message": "={{ ($json.output.stackAuditSummary || '') + ' | Opener: ' + ($json.output.outreachAngle || '') }}"
+        }
+      },
+      "id": "wf02-hubspot-upsert",
+      "name": "HubSpot: Upsert Tier 1 Store Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.1,
+      "position": [
+        3340,
+        -140
+      ],
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "REPLACE_WITH_HUBSPOT_CRED_ID",
+          "name": "HubSpot App Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_ECOM_LEADS_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Tier 1 Hot E-Com Lead ({{ $('AI Store-Stack Audit & Opener').item.json.output.priorityLevel || 'HIGH' }})* | {{ $('Route by Store Tier').item.json.shopName }} (`{{ $('Route by Store Tier').item.json.domain }}`)\n- *Fit Score:* {{ $('Route by Store Tier').item.json.agencyFitScore }}/100 | *Platform:* {{ $('Route by Store Tier').item.json.isShopifyPlus ? 'Shopify Plus' : $('Route by Store Tier').item.json.ecommercePlatform }} ({{ $('Route by Store Tier').item.json.catalogSkuCount }} SKUs)\n- *App Stack Gap:* Installed: {{ ($('Route by Store Tier').item.json.matchedTargetApps || []).join(', ') || 'None' }} | Missing: {{ ($('Route by Store Tier').item.json.missingGapAppsDetected || []).join(', ') || 'None' }}\n- *Verified Contact:* `{{ $('Route by Store Tier').item.json.bestEmail }}` (MX Grade *{{ $('Route by Store Tier').item.json.mxGrade }}*, {{ $('Route by Store Tier').item.json.mailProvider }})\n- *AI Audit:* {{ $('AI Store-Stack Audit & Opener').item.json.output.stackAuditSummary }}\n- *Tailored Opener:* {{ $('AI Store-Stack Audit & Opener').item.json.output.outreachAngle }}",
+        "otherOptions": {}
+      },
+      "id": "wf02-slack-hot",
+      "name": "Slack: Alert #ecom-leads",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        3620,
+        -140
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Warm E-Com Pipeline",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "shopName": "={{ $json.shopName }}",
+            "ecommercePlatform": "={{ $json.isShopifyPlus ? 'Shopify Plus' : $json.ecommercePlatform }}",
+            "agencyFitScore": "={{ $json.agencyFitScore }}",
+            "catalogSkuCount": "={{ $json.catalogSkuCount }}",
+            "medianPrice": "={{ $json.medianPrice }}",
+            "currency": "={{ $json.currency }}",
+            "bestEmail": "={{ $json.bestEmail }}",
+            "mxGrade": "={{ $json.mxGrade }}",
+            "mailProvider": "={{ $json.mailProvider }}",
+            "matchedTargetApps": "={{ ($json.matchedTargetApps || []).join(', ') }}",
+            "missingGapAppsDetected": "={{ ($json.missingGapAppsDetected || []).join(', ') }}",
+            "detectedShopifyApps": "={{ ($json.detectedShopifyApps || []).join(', ') }}",
+            "processedAt": "={{ $json.processedAt }}"
+          },
+          "matchingColumns": [
+            "domain"
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf02-sheets-warm",
+      "name": "Google Sheets: Warm E-Com Pipeline",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3000,
+        320
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Suppressed Stores Audit",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "shopName": "={{ $json.shopName }}",
+            "ecommercePlatform": "={{ $json.ecommercePlatform }}",
+            "agencyFitScore": "={{ $json.agencyFitScore }}",
+            "mxGrade": "={{ $json.mxGrade }}",
+            "acceptsEmail": "={{ $json.acceptsEmail }}",
+            "suppressionReason": "={{ $json.suppressionReason }}",
+            "processedAt": "={{ $json.processedAt }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "wf02-sheets-suppressed",
+      "name": "Google Sheets: Suppressed Stores Audit",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3000,
+        520
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "domain"
+            },
+            {
+              "fieldToAggregate": "storeTier"
+            },
+            {
+              "fieldToAggregate": "agencyFitScore"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "wf02-aggregate-stats",
+      "name": "Aggregate Daily Run Stats",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1740,
+        680
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_DIGEST_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Daily E-Com Pipeline Digest (Shopify & WooCommerce Audit)*\n- *Total Unique Stores Processed:* {{ ($json.domain || []).length }}\n- *Tier 1 Hot (AI Audited + HubSpot + Slack):* {{ ($json.storeTier || []).filter(t => t === 'TIER_1_HOT').length }}\n- *Tier 2 Warm (Warm E-Com Pipeline Sheet):* {{ ($json.storeTier || []).filter(t => t === 'TIER_2_WARM').length }}\n- *Tier 3 Suppressed (Audit Log):* {{ ($json.storeTier || []).filter(t => t === 'TIER_3_SUPPRESSED').length }}\n- *Average Agency Fit Score:* {{ ($json.agencyFitScore || []).length ? Math.round(($json.agencyFitScore || []).reduce((a, b) => a + Number(b || 0), 0) / ($json.agencyFitScore || []).length) : 0 }}/100",
+        "otherOptions": {}
+      },
+      "id": "wf02-slack-digest",
+      "name": "Slack: Daily E-Com Pipeline Digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2120,
+        680
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "wf02-error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        1740,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_ALERTS_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Pipeline Failure Alert* | {{ $json.workflow ? $json.workflow.name : 'Shopify & WooCommerce Agency Lead Intelligence' }}\n- *Failed Node:* {{ $json.execution ? $json.execution.lastNodeExecuted : 'Unknown' }}\n- *Error:* {{ ($json.execution && $json.execution.error) ? $json.execution.error.message : 'Check n8n execution log' }}\n- *Execution URL:* {{ $json.execution ? $json.execution.url : 'N/A' }}",
+        "otherOptions": {}
+      },
+      "id": "wf02-slack-error",
+      "name": "Slack: Pipeline Failure Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2120,
+        880
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger (Monday 9AM)": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Config": {
+      "main": [
+        [
+          {
+            "node": "Apify: Shopify & WooCommerce Store Audit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Apify: Seed Domains Store Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Shopify & WooCommerce Store Audit": {
+      "main": [
+        [
+          {
+            "node": "Merge Curated & Seed Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Seed Domains Store Audit": {
+      "main": [
+        [
+          {
+            "node": "Merge Curated & Seed Stores",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Curated & Seed Stores": {
+      "main": [
+        [
+          {
+            "node": "Code: Filter Agency-Fit Stores & Deduplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Filter Agency-Fit Stores & Deduplicate": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Stores)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches (25 Stores)": {
+      "main": [
+        [
+          {
+            "node": "Route by Store Tier",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Daily Run Stats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apify: Verify B2B Contacts & Live MX",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Verify B2B Contacts & Live MX": {
+      "main": [
+        [
+          {
+            "node": "Code: Compute E-Com Agency Fit Score (0-100)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Compute E-Com Agency Fit Score (0-100)": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Stores)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Store Tier": {
+      "main": [
+        [
+          {
+            "node": "AI Store-Stack Audit & Opener",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: Warm E-Com Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: Suppressed Stores Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Store-Stack Audit & Opener",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Store-Stack Audit & Opener",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Store-Stack Audit & Opener": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: Upsert Tier 1 Store Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HubSpot: Upsert Tier 1 Store Contact": {
+      "main": [
+        [
+          {
+            "node": "Slack: Alert #ecom-leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Daily Run Stats": {
+      "main": [
+        [
+          {
+            "node": "Slack: Daily E-Com Pipeline Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack: Pipeline Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "22222222-2222-4222-8222-222222222203",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Shopify"
+    },
+    {
+      "name": "Ecommerce"
+    },
+    {
+      "name": "Lead Generation"
+    },
+    {
+      "name": "AI"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}
