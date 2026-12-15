@@ -5,12 +5,13 @@
 # B2B Data, 12-ATS Jobs, Shopify/WooCommerce, News RAG & App Store MCP Tools
 
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-io.github.shashwat282002%2Fb2b--data--mcp--tools%401.0.0-10B981?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools)
-[![B2B Data MCP Tools MCP server](https://glama.ai/mcp/servers/shashwat282002/b2b-data-mcp-tools/badges/score.svg)](https://glama.ai/mcp/servers/shashwat282002/b2b-data-mcp-tools)
+[![B2B Data MCP Tools MCP connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools)
 [![Live Docs & Cost Calculator](https://img.shields.io/badge/Live%20Suite-10%2F10%20Actors%20%C2%B7%2030%20SEO%20Tasks-090B0F?style=flat-square)](https://shashwat282002.github.io/b2b-data-mcp-tools/)
 
 Hosted remote MCP configuration, AI agent rules & skills, Google Sheets Apps Script, OpenAPI 3.1 spec, Make.com blueprints, n8n workflows, Clay HTTP recipes, and zero-dependency client wrappers for five flagship zero-proxy, `256 MB` RAM hosted Apify Actors (part of the **10/10 Live Actors · 30 Published SEO Tasks** suite under [`shashwatbindal`](https://apify.com/shashwatbindal)).
 
-> **Live Suite & Directory Links:** [Interactive Cost Calculator & Docs](https://shashwat282002.github.io/b2b-data-mcp-tools/) · [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) · [Glama.ai MCP Server Listing](https://glama.ai/mcp/servers/shashwat282002/b2b-data-mcp-tools)
+> **Live Suite & Directory Links:** [Interactive Cost Calculator & Docs](https://shashwat282002.github.io/b2b-data-mcp-tools/) · [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) · [Glama.ai MCP Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) · [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools)
 >
 > **Apify API Token:** Create a free Apify account with monthly test credits here: `https://apify.com/shashwatbindal?utm_source=github&utm_medium=organic&utm_campaign=launch_dec2026`
 
