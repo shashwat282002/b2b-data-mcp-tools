@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TierLock B2B | Wholesale Pricing, Volume Tiers &amp; MOQ Guard for Wix Stores</title>
+  <meta name="description" content="Native Wix Stores B2B app for wholesale price lists, customer-tag locks, step-down volume breaks, MOQ/case-pack cart guard, and Net-30 checkout fees across Catalog V1 and V3." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M7 11V8.5a5 5 0 0 1 10 0V11' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='square'/%3E%3Crect x='5.5' y='11' width='13' height='8.5' rx='1.5' fill='%231D4ED8'/%3E%3Cpath d='M9 15.2h6' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #F7F8FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #1D4ED8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #0F172A;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-name {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0F172A;
+    }
+
+    .v-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-links a { color: #475569; }
+    .nav-links a:hover { color: #0F172A; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 56px 0 52px;
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      background: #047857;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #0F172A;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #475569;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 18px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: 1px solid #CBD5E1;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { text-decoration: none; }
+
+    .btn-primary {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .btn-secondary:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #DCE2EA;
+      background: #F8FAFC;
+    }
+
+    .proof-cell {
+      padding: 13px 14px;
+      border-right: 1px solid #DCE2EA;
+    }
+
+    .proof-cell:last-child { border-right: none; }
+
+    .proof-val {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .proof-lbl {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-top: 4px;
+    }
+
+    .ledger-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .ledger-status {
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .ledger-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .ledger-meta-cell {
+      padding: 10px 16px;
+      border-right: 1px solid #E2E8F0;
+    }
+
+    .ledger-meta-cell:last-child { border-right: none; }
+
+    .meta-k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+    }
+
+    .meta-v {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 2px;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    .ledger-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      background: #FFFFFF;
+    }
+
+    .ledger-table td.num,
+    .ledger-table th.num {
+      text-align: right;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-row-active {
+      background: #EFF6FF;
+    }
+
+    .ledger-row-active td {
+      color: #0F172A;
+      font-weight: 600;
+    }
+
+    .ledger-checks {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #F8FAFC;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .check-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-k { color: #475569; }
+    .check-pass { color: #047857; font-weight: 700; }
+    .check-warn { color: #B45309; font-weight: 700; }
+
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid #DCE2EA;
+    }
+
+    .section-white { background: #FFFFFF; }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: #475569;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .arch-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 24px 26px;
+    }
+
+    .arch-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .arch-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+
+    .arch-spi {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #475569;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .arch-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .arch-card p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 12px;
+    }
+
+    .spec-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .spec-bullets li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .spec-bullets li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #DCE2EA;
+      background: #FFFFFF;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    .compare-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .compare-table td { color: #475569; }
+
+    .col-tierlock {
+      background: #F0FDF4;
+      color: #0F172A;
+      border-left: 1px solid #86EFAC;
+      border-right: 1px solid #86EFAC;
+      font-weight: 500;
+    }
+
+    th.col-tierlock {
+      background: #DCFCE7;
+      color: #065F46;
+    }
+
+    .tag-yes {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.plan-featured {
+      border-color: #1D4ED8;
+      box-shadow: 0 0 0 1px #1D4ED8;
+    }
+
+    .plan-header {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .plan-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .plan-name {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0F172A;
+    }
+
+    .plan-pill {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    .plan-pill-blue {
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .plan-pill-green {
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+    }
+
+    .plan-price {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+
+    .plan-price span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #64748B;
+    }
+
+    .plan-annual {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #047857;
+      margin-top: 6px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .plan-list li {
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .plan-list li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+
+    .plan-list strong { color: #0F172A; font-weight: 600; }
+
+    .plan-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: #F8FAFC;
+      border: 1px solid #DCE2EA;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 20px 22px;
+    }
+
+    .faq-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 1px 4px;
+      color: #0F172A;
+      border-radius: 2px;
+    }
+
+    .footer {
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: #475569; }
+    .footer-links a:hover { color: #0F172A; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .arch-grid, .faq-grid { grid-template-columns: 1fr; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
+      h1 { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./tierlock-b2b.html" aria-label="TierLock B2B Home">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
+          <path d="M7 11V8.5a5 5 0 0 1 10 0V11" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" />
+          <rect x="5.5" y="11" width="13" height="8.5" rx="1.5" fill="#1D4ED8" />
+          <path d="M9 15.2h6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
+        </svg>
+        <span class="brand-name">TIERLOCK B2B</span>
+        <span class="v-badge">CATALOG V1 + V3</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#architecture">Capabilities</a>
+        <a href="#compare">Comparison</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="./tierlock-b2b-privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>WIX STORES NATIVE SPI | DUAL CATALOG V1 + V3 READY</span>
+          </div>
+          <h1>Wholesale Pricing, Volume Tiers, and MOQ Guard in One Wix App.</h1>
+          <p class="hero-sub">
+            Sell to retail and B2B buyers from one Wix catalog with zero duplicate SKUs. Enforce customer-tag price locks, step-down volume tables, case-pack minimums, and Net-30 checkout fees on native Wix Cloud Serverless SPIs.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#pricing">View Pricing Plans</a>
+            <a class="btn btn-secondary" href="#compare">Compare Legacy Apps</a>
+            <a class="btn btn-secondary" href="./tierlock-b2b-privacy.html">Privacy Policy</a>
+          </div>
+          <div class="proof-strip" aria-label="Core engineering specifications">
+            <div class="proof-cell">
+              <div class="proof-val">V1 + V3</div>
+              <div class="proof-lbl">Dual Catalog Native</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">&lt; 50 ms</div>
+              <div class="proof-lbl">200-Item SPI Target</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">0 SKUs</div>
+              <div class="proof-lbl">Duplicates Needed</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">100% Free</div>
+              <div class="proof-lbl">All Styling Controls</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ledger-card" aria-label="Sample wholesale price sheet and cart guard evaluation">
+          <div class="ledger-head">
+            <span>PRICE SHEET &amp; CART GUARD SPECIMEN</span>
+            <span class="ledger-status">SPI ACTIVE | V3</span>
+          </div>
+          <div class="ledger-meta">
+            <div class="ledger-meta-cell">
+              <div class="meta-k">BUYER CRM TAG</div>
+              <div class="meta-v">wholesale-tier-1</div>
+            </div>
+            <div class="ledger-meta-cell">
+              <div class="meta-k">CONFLICT MODE</div>
+              <div class="meta-v">BEST_PRICE (PENNY-EXACT)</div>
+            </div>
+          </div>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Quantity Tier</th>
+                <th>Rule Type</th>
+                <th class="num">Unit Price</th>
+                <th class="num">Savings</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1 to 5 units</td>
+                <td>Retail Base</td>
+                <td class="num">$48.00</td>
+                <td class="num">0%</td>
+              </tr>
+              <tr>
+                <td>6 to 23 units</td>
+                <td>Wholesale Lock</td>
+                <td class="num">$38.40</td>
+                <td class="num">20%</td>
+              </tr>
+              <tr class="ledger-row-active">
+                <td>24 to 59 units</td>
+                <td>Active Cart (24)</td>
+                <td class="num">$33.60</td>
+                <td class="num">30%</td>
+              </tr>
+              <tr>
+                <td>60+ units</td>
+                <td>Pallet Break</td>
+                <td class="num">$28.80</td>
+                <td class="num">40%</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ledger-checks">
+            <div class="check-row">
+              <span class="check-k">CASE-PACK MULTIPLE (6x)</span>
+              <span class="check-pass">PASS (QTY 24 = 4 CASES)</span>
+            </div>
+            <div class="check-row">
+              <span class="check-k">POST-DISCOUNT MOV ($300.00)</span>
+              <span class="check-pass">PASS ($806.40 NET)</span>
+            </div>
+            <div class="check-row">
+              <span class="check-k">NET-30 INVOICE FEE (PRO SPI)</span>
+              <span class="check-warn">OPTIONAL AT CHECKOUT</span>
+            </div>
+          </div>
+          <div style="padding: 8px 16px; border-top: 1px solid #E2E8F0; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748B;">
+            ILLUSTRATIVE RULE EVALUATION SPECIMEN (SINGLE CATALOG, ZERO DUPLICATE SKUS)
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-kicker">NATIVE WIX CLOUD ARCHITECTURE</div>
+        <h2>Four B2B Commerce Engines Unified Without Portal Overlays</h2>
+        <p class="section-desc">
+          TierLock B2B connects directly to official Wix eCommerce SPIs so pricing, cart validation, and checkout fees execute inside native Wix Checkout across both Catalog V1 and Catalog V3 stores.
+        </p>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-head">
+              <span class="arch-num">MODULE 01</span>
+              <span class="arch-spi">DiscountTriggers SPI</span>
+            </div>
+            <h3>Customer-Tag Wholesale Price Lock &amp; Volume Tiers</h3>
+            <p>
+              Assign percentage off, fixed amount off, or fixed unit price tiers by Variant, Product, Collection, or entire store without duplicating products.
+            </p>
+            <ul class="spec-bullets">
+              <li>Deterministic specificity precedence: Variant, Product, Collection, All Store</li>
+              <li><code>BEST_PRICE</code> or <code>PRIORITY</code> conflict mode when buyers hold multiple tags</li>
+              <li>Collection mix-and-match quantity pooling and automatic 5-trigger Wix rule chunking</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-head">
+              <span class="arch-num">MODULE 02</span>
+              <span class="arch-spi">EcomValidations SPI</span>
+            </div>
+            <h3>Single-Pass MOQ, MOV &amp; Case-Pack Guard</h3>
+            <p>
+              Block invalid retail or wholesale carts directly inside Cart and Checkout (<code>validateInCart: true</code>) and report every violated rule in one pass.
+            </p>
+            <ul class="spec-bullets">
+              <li>Segmented Min Qty, Max Qty, Case-Pack multiples (for example 6x or 12x), and Collection caps</li>
+              <li>Post-discount or pre-discount Minimum Order Value (MOV) and fraud Max Order Value caps</li>
+              <li>Wholesale-only SKU locks for guests with exempt VIP customer groups</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-head">
+              <span class="arch-num">MODULE 03</span>
+              <span class="arch-spi">EcomAdditionalFees SPI</span>
+            </div>
+            <h3>Net-30 Fees, Below-MOQ Handling &amp; Buyer Onboarding</h3>
+            <p>
+              Convert small wholesale orders instead of losing them by applying flat or percentage-of-shortfall handling fees, Net-30 invoice fees, or pallet surcharges on B2B Pro.
+            </p>
+            <ul class="spec-bullets">
+              <li>Live B2B registration form with Tax-ID / VAT and resale certificate intake</li>
+              <li>1-click approval applies normalized Wix CRM labels automatically</li>
+              <li>Native Net-30 Wix Quote and Invoice generation (+30 UTC days due date)</li>
+            </ul>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-head">
+              <span class="arch-num">MODULE 04</span>
+              <span class="arch-spi">Catalog V1 + V3 Adapter</span>
+            </div>
+            <h3>Penny-Exact Multi-Currency &amp; Formula-Safe CSV</h3>
+            <p>
+              Built on integer minor-unit <code>BigInt</code> arithmetic with zero floating-point drift across 0-decimal, 2-decimal, and 3-decimal ISO-4217 currencies.
+            </p>
+            <ul class="spec-bullets">
+              <li>Exact rounding for <code>JPY/KRW</code> (0d), <code>USD/EUR/GBP/INR</code> (2d), and <code>KWD/BHD/OMR</code> (3d)</li>
+              <li>Dual Catalog V1 and V3 storefront slots on Product Page and Cart Page</li>
+              <li>Bulk CSV import/export up to 10,000 rows with UTF-8 BOM and formula-injection guards</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">WIX APP MARKET COMPARISON</div>
+        <h2>How TierLock B2B Compares to Legacy Wholesale &amp; MOQ Apps</h2>
+        <p class="section-desc">
+          Legacy Wix setups force merchants to stitch together separate wholesale pricing apps, MOQ apps, and external registration forms, often at $59+/mo before MOQ protection is even included.
+        </p>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-tierlock">TierLock B2B</th>
+                <th>Kayabyte Wholesale</th>
+                <th>SparkLayer B2B</th>
+                <th>WD Strategies</th>
+                <th>Orichi Limitify</th>
+                <th>PurpleBear Forms</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pricing Structure</strong></td>
+                <td class="col-tierlock"><strong>Free ($0)</strong>, $29 Growth, $59 Pro</td>
+                <td>Free to <strong>$59/mo</strong> cliff</td>
+                <td><strong>$49+/mo</strong> (14d trial)</td>
+                <td>$15.99/mo (no Free tier)</td>
+                <td>Freemium</td>
+                <td>Free (forms only)</td>
+              </tr>
+              <tr>
+                <td><strong>Dual Catalog V1 + V3</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">NATIVE</span> Dual adapter + V1/V3 slots</td>
+                <td>Partial / new</td>
+                <td>External portal overlay</td>
+                <td>V1-focused</td>
+                <td>V1-focused</td>
+                <td>Not applicable</td>
+              </tr>
+              <tr>
+                <td><strong>Tiered Volume Breaks</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> Step-down table + savings %</td>
+                <td>Paid plan only</td>
+                <td>Overlay widget</td>
+                <td>Separate from retail</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Customer-Tag Price Lock</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> Single catalog, 0 duplicates</td>
+                <td>Yes ($59/mo)</td>
+                <td>Yes (CSV-heavy)</td>
+                <td>Yes</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Segmented MOQ / Case-Pack</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> Unified Cart SPI</td>
+                <td>Split into 2nd paid app</td>
+                <td>Partial</td>
+                <td>Basic MOQ/MOV</td>
+                <td>Basic limits only</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Below-MOQ &amp; Net-30 Fees</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> Pro EcomAdditionalFees SPI</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Buyer Approval + Net-30 Quote</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> 1-click CRM tag + Wix Quote</td>
+                <td>Partial ($59+)</td>
+                <td>External portal</td>
+                <td>No</td>
+                <td>No</td>
+                <td>Form only, no checkout</td>
+              </tr>
+              <tr>
+                <td><strong>100% Free Storefront Styling</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> All colors, fonts &amp; copy free</td>
+                <td>Limited</td>
+                <td>Branded overlay</td>
+                <td>Limited</td>
+                <td>Basic</td>
+                <td>Basic</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-kicker">TRANSPARENT WIX BILLING PLANS</div>
+        <h2>Start Free With Full Storefront Styling. Scale as Wholesale Grows.</h2>
+        <p class="section-desc">
+          In compliance with 2026 Wix App Market standards, 100% of storefront styling and theme customization controls are free on every tier. Paid plans scale strictly by rule capacity and B2B checkout automation.
+        </p>
+
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div>
+              <div class="plan-header">
+                <div class="plan-top-row">
+                  <span class="plan-name">Free</span>
+                  <span class="plan-pill plan-pill-green">100% Styling Free</span>
+                </div>
+                <div class="plan-price">$0 <span>/ month</span></div>
+                <div class="plan-annual">Free forever via Wix Billing</div>
+              </div>
+              <ul class="plan-list">
+                <li><strong>100% of storefront styling &amp; theme controls FREE</strong> (colors, fonts, border radius, table headings, lock copy)</li>
+                <li><strong>1 Wholesale or Volume Rule</strong> (up to 5 products)</li>
+                <li><strong>1 MOQ / Cart Guard Rule</strong> (min qty, case-pack, or MOV)</li>
+                <li><strong>1 Wholesale Customer Group</strong></li>
+                <li><strong>Dual Catalog V1 + V3</strong> native support</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20B2B%20Free%20Plan%20Inquiry">Get Started Free</a>
+          </div>
+
+          <div class="plan-card plan-featured">
+            <div>
+              <div class="plan-header">
+                <div class="plan-top-row">
+                  <span class="plan-name">Growth</span>
+                  <span class="plan-pill plan-pill-blue">Most Popular</span>
+                </div>
+                <div class="plan-price">$29 <span>/ month</span></div>
+                <div class="plan-annual">Or $24/mo billed annually (save 17%)</div>
+              </div>
+              <ul class="plan-list">
+                <li><strong>Unlimited Wholesale &amp; Volume Pricing Rules</strong> across products and collections</li>
+                <li><strong>Unlimited Customer Tags &amp; Price Locks</strong> on a single Wix catalog</li>
+                <li><strong>Catalog-Wide MOQ &amp; Case-Pack Enforcement</strong> (Min/Max Qty, MOV, Collection caps)</li>
+                <li><strong>Live B2B Wholesale Registration Form</strong> &amp; Cart Volume Upsell Progress Bar</li>
+                <li><strong>Bulk CSV Import &amp; Export</strong> (up to 10,000 rows, formula-safe)</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20B2B%20Growth%20Plan%20Inquiry">Choose Growth</a>
+          </div>
+
+          <div class="plan-card">
+            <div>
+              <div class="plan-header">
+                <div class="plan-top-row">
+                  <span class="plan-name">B2B Pro</span>
+                  <span class="plan-pill plan-pill-blue">Full Automation</span>
+                </div>
+                <div class="plan-price">$59 <span>/ month</span></div>
+                <div class="plan-annual">Or $49/mo billed annually (save 17%)</div>
+              </div>
+              <ul class="plan-list">
+                <li><strong>Everything in Growth</strong></li>
+                <li><strong>Checkout Additional Fees</strong> (Net-30 Invoice Fee, Small-Order Handling, Pallet Surcharge)</li>
+                <li><strong>Tax-ID / VAT Capture &amp; Approval Queue</strong> with 1-click CRM tag &amp; Net-30 Wix Quote</li>
+                <li><strong>Multi-Currency Penny-Exact Overrides</strong> (0, 2, and 3-decimal ISO-4217 currencies)</li>
+                <li><strong>Priority Support</strong> (direct engineering assistance)</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20B2B%20Pro%20Plan%20Inquiry">Choose B2B Pro</a>
+          </div>
+        </div>
+
+        <div class="plan-note">
+          <strong>Graceful Plan Downgrade Guarantee:</strong> If you downgrade from B2B Pro or Growth to Free, excess rules are paused cleanly in <code>FROZEN_BY_PLAN</code> status without deleting your configurations. Re-upgrading restores every paused rule to <code>ACTIVE</code> immediately.
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">FREQUENTLY ASKED QUESTIONS</div>
+        <h2>Technical &amp; Billing Answers for Wix Merchants</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>Does TierLock B2B work on both Wix Catalog V1 and Catalog V3?</h3>
+            <p>
+              Yes. TierLock B2B ships with a dual catalog adapter that detects Catalog V1 and Catalog V3 payloads automatically and provides native Product Page and Cart Page plugin slots for both catalog versions.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Do I need to duplicate my products to offer wholesale pricing?</h3>
+            <p>
+              No. Retail and wholesale buyers shop the exact same Wix product catalog and shared inventory pool. Customer-tag rules evaluate Wix CRM contact labels at pricing and checkout time.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>How does Minimum Order Value (MOV) work with wholesale discounts?</h3>
+            <p>
+              By default, TierLock B2B evaluates MOV on the post-discount net subtotal so a $320 retail cart discounted 20% to $256 properly triggers a $300 MOV guard. Merchants can also toggle pre-discount MOV per rule.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>Are storefront colors, fonts, and custom text locked behind paid tiers?</h3>
+            <p>
+              No. 100% of storefront styling controls, including colors, typography, border radius, lock banner copy, and volume table headings, are available on the Free ($0/mo) plan.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens if a buyer holds two different wholesale tags?</h3>
+            <p>
+              Under the default <code>BEST_PRICE</code> strategy, TierLock B2B deterministically awards the lowest unit price. Merchants can switch to <code>PRIORITY</code> mode in settings to enforce explicit rule ranking instead.
+            </p>
+          </div>
+          <div class="faq-item">
+            <h3>What happens to my store discounts if I uninstall TierLock B2B?</h3>
+            <p>
+              When you remove TierLock B2B, our idempotent <code>App Instance Removed</code> handler automatically deletes all TierLock-managed Wix Discount Rules so no orphaned wholesale discounts remain active.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <footer class="footer">
+        <span class="mono">TIERLOCK B2B | NATIVE WIX STORES WHOLESALE &amp; MOQ ENGINE</span>
+        <div class="footer-links">
+          <a href="./tierlock-b2b-privacy.html">Privacy Policy</a>
+          <a href="mailto:shashwat.bindal2002@gmail.com">Support (shashwat.bindal2002@gmail.com)</a>
+          <a href="./">Product Suite</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

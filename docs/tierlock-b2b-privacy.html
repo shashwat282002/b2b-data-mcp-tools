@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | TierLock B2B for Wix Stores</title>
+  <meta name="description" content="GDPR, CCPA/CPRA, and Wix App Market Privacy Policy for TierLock B2B. Covers Wix App Instance IDs, CRM member tags, wholesale buyer applications, zero payment card storage, and automatic cleanup on App Instance Removed." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M7 11V8.5a5 5 0 0 1 10 0V11' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='square'/%3E%3Crect x='5.5' y='11' width='13' height='8.5' rx='1.5' fill='%231D4ED8'/%3E%3Cpath d='M9 15.2h6' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #F7F8FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #1D4ED8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #0F172A;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-name {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0F172A;
+    }
+
+    .brand-tag {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 2px 7px;
+      border-radius: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-links a { color: #475569; }
+    .nav-links a:hover, .nav-links a.active { color: #0F172A; text-decoration: none; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .kicker {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #475569;
+      font-size: 15.5px;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 18px;
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip strong { color: #0F172A; font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #047857;
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 5px;
+    }
+
+    .policy-section {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 26px 28px;
+      margin-bottom: 16px;
+    }
+
+    .policy-section h2 {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #0F172A;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .policy-section p {
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .policy-list li {
+      padding-left: 16px;
+      position: relative;
+      color: #334155;
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 2px;
+      background: #1D4ED8;
+    }
+
+    .policy-list strong { color: #0F172A; font-weight: 600; }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 1px 5px;
+      color: #0F172A;
+      border-radius: 2px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid #DCE2EA;
+    }
+
+    .disclosure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .disclosure-table th,
+    .disclosure-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    .disclosure-table tr:last-child td { border-bottom: none; }
+
+    .disclosure-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #475569;
+      background: #F8FAFC;
+    }
+
+    .disclosure-table td { color: #334155; }
+
+    .status-pass {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      font-size: 12px;
+      color: #047857;
+      white-space: nowrap;
+    }
+
+    .notice-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #F8FAFC;
+      border-left: 3px solid #1D4ED8;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #DCE2EA;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: #475569; }
+    .footer-links a:hover { color: #0F172A; }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .policy-section { padding: 20px; }
+      h1 { font-size: 26px; }
+      .nav-links { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./tierlock-b2b.html" aria-label="TierLock B2B Product Overview">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
+          <path d="M7 11V8.5a5 5 0 0 1 10 0V11" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" />
+          <rect x="5.5" y="11" width="13" height="8.5" rx="1.5" fill="#1D4ED8" />
+          <path d="M9 15.2h6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
+        </svg>
+        <span class="brand-name">TIERLOCK B2B</span>
+        <span class="brand-tag">WIX STORES APP</span>
+      </a>
+      <nav class="nav-links" aria-label="TierLock B2B Navigation">
+        <a href="./tierlock-b2b.html">Product Overview</a>
+        <a href="./tierlock-b2b-privacy.html" class="active">Privacy Policy</a>
+        <a href="mailto:shashwat.bindal2002@gmail.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">WIX APP MARKET GDPR &amp; CCPA/CPRA PRIVACY POLICY</div>
+    <h1>Privacy Policy for TierLock B2B</h1>
+    <p class="subtitle">
+      TierLock B2B is a native Wix Cloud Serverless application built with Wix CLI for Wix Stores (Catalog V1 and Catalog V3). All merchant rules, customer group mappings, and wholesale registration records remain inside site-scoped Wix Data collections. We store zero buyer payment card data and run automated, idempotent cleanup when a merchant removes the app.
+    </p>
+
+    <div class="meta-strip">
+      <span><strong>App Name:</strong> TierLock B2B</span>
+      <span><strong>Platform:</strong> Wix App Market (Catalog V1 + V3)</span>
+      <span><strong>Effective Date:</strong> December 16, 2026</span>
+      <span><strong>Support &amp; Privacy:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a></span>
+    </div>
+
+    <div class="kpi-grid" aria-label="Privacy architecture guarantees">
+      <div class="kpi-card">
+        <div class="kpi-label">Payment Card Data</div>
+        <div class="kpi-value">0 BYTES</div>
+        <div class="kpi-sub">Handled solely by Wix Checkout</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Data Storage Location</div>
+        <div class="kpi-value">WIX CLOUD</div>
+        <div class="kpi-sub">6 site-scoped CMS collections</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Uninstall Cleanup</div>
+        <div class="kpi-value">AUTOMATIC</div>
+        <div class="kpi-sub">Idempotent removal webhook</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Privacy SLA</div>
+        <div class="kpi-value">24 HOURS</div>
+        <div class="kpi-sub">Direct support email response</div>
+      </div>
+    </div>
+
+    <section class="policy-section">
+      <h2>1. Scope &amp; Wix Cloud Serverless Architecture</h2>
+      <p>
+        This Privacy Policy explains how TierLock B2B processes merchant store metadata, customer CRM tags, and wholesale buyer registration submissions when installed on a Wix Stores website. TierLock B2B operates on Wix Cloud Serverless infrastructure with zero external third-party database hosting.
+      </p>
+      <ul class="policy-list">
+        <li>
+          <strong>Data Controller vs Data Processor:</strong> For wholesale buyer applications and CRM contact labels managed on a Wix storefront, the installing Wix merchant acts as the Data Controller and TierLock B2B acts strictly as a Data Processor acting on the merchant's configured rules.
+        </li>
+        <li>
+          <strong>Zero Data Sale or Ad Brokerage:</strong> We never sell, rent, lease, or transfer merchant configuration data, member tags, or buyer application records to data brokers, ad networks, or unrelated third parties.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>2. Data Processed Across Site-Scoped Wix Collections</h2>
+      <p>
+        When a merchant installs and configures TierLock B2B, data is stored exclusively in six site-scoped Wix Data collections provisioned inside the merchant's Wix Cloud environment:
+      </p>
+      <div class="table-wrap">
+        <table class="disclosure-table">
+          <thead>
+            <tr>
+              <th>Wix Collection</th>
+              <th>Fields Stored</th>
+              <th>Strict Operational Purpose</th>
+              <th>Access Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">TierLockPriceRules</td>
+              <td>Rule name, scope (Variant, Product, Collection, All Store), target IDs, customer group labels, quantity tiers, currency, schedule dates, synced <code>wixDiscountRuleIds</code>.</td>
+              <td>Evaluate wholesale price lists and volume breaks via the Wix <code>DiscountTriggers</code> SPI.</td>
+              <td class="status-pass">APP BACKEND</td>
+            </tr>
+            <tr>
+              <td class="mono">TierLockMoqRules</td>
+              <td>Rule scope, customer group tags, exempt tags, wholesale-only lock flag, min/max quantity, case-pack multiple, min/max order value, custom validation templates.</td>
+              <td>Enforce cart and checkout minimums and member locks via the Wix <code>EcomValidations</code> SPI.</td>
+              <td class="status-pass">APP BACKEND</td>
+            </tr>
+            <tr>
+              <td class="mono">TierLockWholesaleGroups</td>
+              <td>Normalized Wix CRM contact label key, display name, default discount percentage, Net-0/15/30/60 payment terms, tax-exempt eligibility flag.</td>
+              <td>Map Wix CRM member tags to wholesale pricing tiers and quote payment terms.</td>
+              <td class="status-pass">APP BACKEND</td>
+            </tr>
+            <tr>
+              <td class="mono">TierLockBuyerApplications</td>
+              <td>Company name, contact name, normalized email, optional Tax/VAT ID, resale certificate reference, estimated monthly volume, notes, review status, assigned CRM label, <code>wixContactId</code>.</td>
+              <td>Store merchant-initiated B2B wholesale registration requests for merchant review and 1-click CRM approval.</td>
+              <td class="status-pass">APP BACKEND</td>
+            </tr>
+            <tr>
+              <td class="mono">TierLockSettings</td>
+              <td>Conflict strategy (<code>BEST_PRICE</code> or <code>PRIORITY</code>), store currency, below-MOQ / Net-30 fee configuration, storefront widget styling tokens, Wix Billing <code>planSnapshot</code>.</td>
+              <td>Persist app settings and serve only a sanitized styling projection to the storefront widget.</td>
+              <td class="status-pass">BACKEND + STYLING READ</td>
+            </tr>
+            <tr>
+              <td class="mono">TierLockUninstallLog</td>
+              <td>Wix App <code>instanceId</code>, uninstall timestamp, removed <code>wixDiscountRuleIds</code>, replay count, cleanup completion status.</td>
+              <td>Guarantee idempotent cleanup when Wix delivers or replays an <code>App Instance Removed</code> lifecycle event.</td>
+              <td class="status-pass">APP BACKEND</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 14px;">
+        <strong>Wix App Instance IDs &amp; Member Tags:</strong> During storefront cart and checkout evaluation, TierLock B2B reads the active Wix App <code>instanceId</code> and the signed-in member's Wix CRM contact labels in memory to determine eligible wholesale tiers, price locks, and MOQ exemptions. Unauthenticated retail guests are evaluated without creating or storing any personal profile record.
+      </p>
+    </section>
+
+    <section class="policy-section">
+      <h2>3. Zero Storage of Buyer Payment Card Data</h2>
+      <ul class="policy-list">
+        <li>
+          <strong>Zero Payment Credentials Accessed:</strong> TierLock B2B never collects, transmits, logs, or stores credit card numbers, debit card numbers, CVV security codes, bank account numbers, or payment processor tokens.
+        </li>
+        <li>
+          <strong>Native Wix Checkout &amp; Billing:</strong> All retail and wholesale checkout payments are processed directly by Wix Checkout and the merchant's selected payment provider. App subscriptions (Free, Growth, and B2B Pro) are billed exclusively through native Wix Billing APIs.
+        </li>
+        <li>
+          <strong>Net-30 Quotes &amp; Invoices:</strong> On the B2B Pro plan, optional Net-30 quotes and invoices are generated natively through <code>wix-billing-backend</code> inside the merchant's Wix Dashboard.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>4. Automatic Deletion on App Instance Removed &amp; Data Retention</h2>
+      <p>
+        We retain merchant rules and site-scoped records only for as long as TierLock B2B remains actively installed on the merchant's Wix site or until the merchant deletes individual records from the dashboard.
+      </p>
+      <ul class="policy-list">
+        <li>
+          <strong>Automated Uninstall Cleanup (<code>App Instance Removed</code>):</strong> When a merchant uninstalls TierLock B2B, Wix sends the verified <code>App Instance Removed</code> lifecycle event to our <code>onAppInstanceRemoved</code> handler. The handler automatically deletes all TierLock-managed Wix Discount Rules so no orphaned discounts remain active on the storefront, records deterministic cleanup completion in <code>TierLockUninstallLog</code>, and responds idempotently with <code>200 OK</code> even on duplicate webhook replays.
+        </li>
+        <li>
+          <strong>Site Data Erasure:</strong> Removing the application revokes app API tokens immediately. Upon uninstall, site-scoped collection data is purged in accordance with Wix Cloud app lifecycle rules, and merchants or buyers may request immediate manual verification of full erasure by emailing <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a>.
+        </li>
+        <li>
+          <strong>Buyer Application Retention:</strong> Wholesale registration submissions stored in <code>TierLockBuyerApplications</code> are controlled directly by the merchant and can be deleted at any time from the TierLock B2B approval queue or upon a verified buyer erasure request within 30 days (target response within 24 hours).
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>5. Security Controls &amp; Input Hardening</h2>
+      <ul class="policy-list">
+        <li>
+          <strong>Cryptographic Webhook Verification:</strong> All lifecycle webhooks validate HMAC-SHA256 or RSA-SHA256 signatures using timing-safe comparison and reject expired replay timestamps.
+        </li>
+        <li>
+          <strong>Injection &amp; Prototype Pollution Defense:</strong> All custom validation templates, rule names, and wholesale buyer applications undergo strict HTML/XSS escaping, deep key stripping for <code>__proto__</code>, <code>constructor</code>, and <code>prototype</code>, and CSV formula-injection neutralization on export.
+        </li>
+        <li>
+          <strong>Storefront Styling Allowlists:</strong> Storefront styling projections validate CSS color formats and approved font families server-side and restrict external URLs to <code>https://</code> public origins only.
+        </li>
+        <li>
+          <strong>Abuse &amp; Rate Limiting:</strong> The public B2B wholesale registration endpoint enforces per-email and per-IP rate limiting to block automated submission floods.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>6. GDPR, CCPA/CPRA Rights &amp; Contact Information</h2>
+      <p>
+        Under the EU General Data Protection Regulation (GDPR), UK GDPR, and the California Consumer Privacy Act / California Privacy Rights Act (CCPA/CPRA), merchants and B2B buyers have the right to request access, correction, portability, or deletion of personal data stored in <code>TierLockBuyerApplications</code> or associated CRM labels, as well as confirmation that we do not sell or share personal data for cross-context behavioral advertising.
+      </p>
+      <ul class="policy-list">
+        <li>
+          <strong>Privacy &amp; Support Email:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a> (24-hour response SLA for privacy, GDPR, and CCPA requests).
+        </li>
+        <li>
+          <strong>Product Documentation:</strong> <a href="./tierlock-b2b.html">TierLock B2B Overview &amp; Pricing</a>
+        </li>
+      </ul>
+      <div class="notice-box">
+        <strong>Policy Updates:</strong> If we change our data processing practices or Wix API permissions, we will update the Effective Date at the top of this page and publish the updated notice prior to activating new scopes.
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">TIERLOCK B2B | WHOLESALE PRICING, VOLUME TIERS &amp; MOQ GUARD FOR WIX STORES</span>
+      <div class="footer-links">
+        <a href="./tierlock-b2b.html">Product Overview</a>
+        <a href="./tierlock-b2b-privacy.html">Privacy Policy</a>
+        <a href="mailto:shashwat.bindal2002@gmail.com">Support</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
