@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - ShopXRay Chrome Extension</title>
+  <meta name="description" content="Privacy policy for ShopXRay: Shopify Pixel, CIPA & ADA Audit Chrome Extension. 100% local DOM analysis, zero browsing history collected, zero background telemetry." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='4' fill='%2314181F' stroke='%23262C36' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%2310B981' stroke-width='1.6'/%3E%3Cline x1='12' y1='3.5' x2='12' y2='7.5' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='12' y1='16.5' x2='12' y2='20.5' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='3.5' y1='12' x2='7.5' y2='12' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='16.5' y1='12' x2='20.5' y2='12' stroke='%2310B981' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23E6EDF3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0B0E11;
+      --bg-panel: #14181F;
+      --bg-recess: #0F1318;
+      --border-hairline: #262C36;
+      --border-strong: #394250;
+      --text-primary: #E6EDF3;
+      --text-secondary: #9BA7B4;
+      --text-muted: #6E7A88;
+      --pass: #10B981;
+      --pass-bg: rgba(16, 185, 129, 0.11);
+      --warn: #F59E0B;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--text-primary); text-decoration: none; }
+    a:hover { color: var(--pass); }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-panel);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+    }
+
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--pass);
+      background: var(--pass-bg);
+      border: 1px solid var(--pass);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pass);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .meta-strip strong { color: var(--text-primary); font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pass);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .policy-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .policy-section h2 {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .policy-section p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .policy-list li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1px;
+      background: var(--pass);
+    }
+
+    .policy-list strong { color: var(--text-primary); font-weight: 600; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 5px;
+      color: var(--text-primary);
+    }
+
+    .disclosure-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .disclosure-table th,
+    .disclosure-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    .disclosure-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-recess);
+    }
+
+    .disclosure-table td { color: var(--text-secondary); }
+    .disclosure-table td.status-pass {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--pass);
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .policy-section { padding: 20px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./shopxray.html" aria-label="ShopXRay Product Page">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#14181F" stroke="#262C36" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="#10B981" stroke-width="1.6"/>
+          <line x1="12" y1="3.5" x2="12" y2="7.5" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="12" y1="16.5" x2="12" y2="20.5" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="3.5" y1="12" x2="7.5" y2="12" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="16.5" y1="12" x2="20.5" y2="12" stroke="#10B981" stroke-width="1.5"/>
+          <polyline points="5.5,8.5 5.5,5.5 8.5,5.5" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+          <polyline points="18.5,15.5 18.5,18.5 15.5,18.5" fill="none" stroke="#F59E0B" stroke-width="1.5"/>
+          <circle cx="12" cy="12" r="1.8" fill="#E6EDF3"/>
+        </svg>
+        <span class="brand-name">SHOPXRAY</span>
+        <span class="brand-ver">v1.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="ShopXRay Navigation">
+        <a href="./shopxray.html">Product Overview</a>
+        <a href="./shopxray-privacy.html" class="active">Privacy Policy</a>
+        <a href="./">MCP Suite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">CHROME WEB STORE PRIVACY DISCLOSURE</div>
+    <h1>Privacy Policy for ShopXRay</h1>
+    <p class="subtitle">
+      ShopXRay executes storefront DOM inspection strictly inside your local browser memory. Zero browsing history is collected, zero page contents leave your device, and zero background telemetry scripts run in your browser.
+    </p>
+
+    <div class="meta-strip">
+      <span><strong>Product:</strong> ShopXRay: Shopify Pixel, CIPA &amp; ADA Audit</span>
+      <span><strong>Version:</strong> 1.1.0 (Manifest V3)</span>
+      <span><strong>Effective Date:</strong> December 16, 2026</span>
+    </div>
+
+    <div class="kpi-grid" aria-label="Privacy guarantees">
+      <div class="kpi-card">
+        <div class="kpi-label">Browsing History</div>
+        <div class="kpi-value">0 BYTES</div>
+        <div class="kpi-sub">Never recorded or sent</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">DOM Telemetry</div>
+        <div class="kpi-value">100% LOCAL</div>
+        <div class="kpi-sub">Active tab only on click</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Extension Trackers</div>
+        <div class="kpi-value">ZERO</div>
+        <div class="kpi-sub">No GA, Meta, or analytics</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Host Permissions</div>
+        <div class="kpi-value">NONE</div>
+        <div class="kpi-sub">No &lt;all_urls&gt; requested</div>
+      </div>
+    </div>
+
+    <section class="policy-section">
+      <h2>1. Overview &amp; Single Purpose</h2>
+      <p>
+        ShopXRay has one single purpose: on-demand, local inspection of the active browser tab's DOM to audit storefront technology, live pixel IDs, consent gates, ADA/WCAG 2.1 AA structural accessibility issues, and script performance telemetry.
+      </p>
+      <p>
+        All inspection logic is bundled locally inside the extension package. No remote code is downloaded or executed.
+      </p>
+    </section>
+
+    <section class="policy-section">
+      <h2>2. Information We Do NOT Collect</h2>
+      <ul class="policy-list">
+        <li>
+          <strong>Zero browsing history collection:</strong> ShopXRay never logs, stores remotely, or transmits the URLs, domains, or tabs you visit.
+        </li>
+        <li>
+          <strong>Zero webpage DOM exfiltration:</strong> All inspection logic (Shopify, Shopify Plus, and Headless detection, OS 2.0 app-block discovery, live pixel ID extraction, 19 CMP checks, ADA/WCAG element counts, optional in-page element highlighting, and optional same-origin <code>/products.json</code> catalog lookup) executes 100% locally in your active tab only after you click the ShopXRay toolbar icon.
+        </li>
+        <li>
+          <strong>Zero third-party analytics inside the extension:</strong> The extension popup and local print report page contain no Google Analytics, Meta Pixel, Sentry, or behavioral tracking libraries.
+        </li>
+        <li>
+          <strong>Zero sale or transfer of user data:</strong> We do not sell, rent, or transfer user data to any third party, ad network, or data broker.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>3. Minimal Manifest V3 Permissions</h2>
+      <p>
+        ShopXRay requests only three tightly scoped Manifest V3 permissions and zero persistent host permissions (<code>&lt;all_urls&gt;</code> is never requested):
+      </p>
+      <table class="disclosure-table">
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Strict Scope</th>
+            <th>Remote Data Sent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">activeTab</td>
+            <td>Temporary, user-initiated access to the currently focused tab only when you explicitly click the ShopXRay toolbar icon.</td>
+            <td class="status-pass">NONE</td>
+          </tr>
+          <tr>
+            <td class="mono">scripting</td>
+            <td>Injects the bundled local <code>scanner.js</code> inspector (and optional user-triggered ADA element highlighter or same-origin catalog peek) into the active tab.</td>
+            <td class="status-pass">NONE</td>
+          </tr>
+          <tr>
+            <td class="mono">storage</td>
+            <td>Uses <code>chrome.storage.local</code> strictly on your device to store optional Pro license state, optional white-label agency PDF header text, local 50-scan score diff history, and render the local printable <code>report.html</code> tab.</td>
+            <td class="status-pass">NONE</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-section">
+      <h2>4. Optional ShopXRay Pro Subscription &amp; License Verification</h2>
+      <p>
+        ShopXRay's core forensic inspector is free forever with unlimited scans and zero account login. If you choose to purchase an optional ShopXRay Pro license ($9/month or $79/year), checkout and tax compliance are processed by our Merchant of Record, <strong>Dodo Payments</strong>. Payment details are handled directly by Dodo Payments and never touch the ShopXRay extension.
+      </p>
+      <p>
+        Signed offline Pro license tokens (<code>SXPRO1.&lt;payload&gt;.&lt;signature&gt;</code>) verify 100% locally inside your browser using asymmetric WebCrypto <strong>ECDSA P-256</strong> public-key verification with zero network calls.
+      </p>
+      <p>
+        If a user configures a live Dodo Payments remote validation endpoint and manually clicks <strong>Verify</strong> inside the Patches tab, only the license key string and extension version are transmitted to confirm subscription status. No tab URLs, store names, DOM contents, or audit scores are ever transmitted in that request.
+      </p>
+    </section>
+
+    <section class="policy-section">
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        All state saved via <code>chrome.storage.local</code> resides exclusively on your local computer. You can remove your license token at any time by clicking <strong>Deactivate</strong> in the Patches tab, clear local agency branding directly in the popup, or remove all extension storage immediately by uninstalling ShopXRay from Chrome.
+      </p>
+    </section>
+
+    <section class="policy-section">
+      <h2>6. Policy Updates &amp; Contact</h2>
+      <p>
+        If this privacy policy changes, we will update the effective date at the top of this page and keep this hosted HTTPS URL synchronized with the Chrome Web Store listing.
+      </p>
+      <p>
+        For privacy inquiries or security disclosures, open an issue on the public repository at <a href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues" target="_blank" rel="noopener noreferrer">github.com/shashwat282002/b2b-data-mcp-tools/issues</a>.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">SHOPXRAY v1.1.0 | 100% LOCAL DOM INSPECTOR</span>
+      <div class="footer-links">
+        <a href="./shopxray.html">Product Page</a>
+        <a href="./shopxray-privacy.html">Privacy Policy</a>
+        <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
