@@ -3,932 +3,1423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>B2B Data &amp; Public-Registry MCP Tools - Zero-Proxy Apify Engines</title>
-  <meta name="description" content="Zero-proxy B2B, 12-ATS jobs, Shopify/WooCommerce, Google News RAG, App Store, and US public-registry data pipelines. 46-98 MB RAM, $0 proxy fees, ~65% fewer LLM tokens via llm_markdown, native Streamable-HTTP MCP." />
-  <meta property="og:title" content="Zero-Proxy B2B &amp; Public-Registry Data Engines - MCP, Clay, n8n, Sheets" />
-  <meta property="og:description" content="10 deterministic Python HTTP data Actors running at 46-98 MB RAM with $0 proxy fees, $0 dead-record charges, and native Streamable-HTTP MCP." />
+  <title>Shashwat Bindal | Commerce Apps, 10 Apify MCP Actors &amp; Fixed-Price Services</title>
+  <meta name="description" content="Live developer and product portfolio hub indexing TierLock B2B (Wix Stores), ShopXRay (Chrome/Edge), PixelPulse (Shopify), SprintCap (Jira Forge), 10 live zero-proxy Apify MCP Actors, and fixed-price Contra services." />
+  <meta property="og:title" content="Shashwat Bindal | Commerce Apps, Apify MCP Actors &amp; Fixed-Price Services" />
+  <meta property="og:description" content="4 flagship apps and extensions, 10 live zero-proxy Apify Actors with Standby REST and MCP support, and fixed-price productized Contra services." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://shashwat282002.github.io/b2b-data-mcp-tools/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/logo_400.png" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090B0F'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%2310B981' stroke-width='1.5'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='%23F3F5F8' stroke-width='2' stroke-linecap='square'/%3E%3Ccircle cx='22.5' cy='16' r='2' fill='%2310B981'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3Crect x='15.5' y='10.5' width='3' height='3' fill='%231D4ED8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #F7F8FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #1D4ED8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #0F172A;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-name {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0F172A;
+    }
+
+    .v-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-links a { color: #475569; }
+    .nav-links a:hover { color: #0F172A; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 56px 0 52px;
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      background: #047857;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #0F172A;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: #475569;
+      max-width: 560px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: 1px solid #CBD5E1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover { text-decoration: none; }
+
+    .btn-primary {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .btn-secondary:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 11px;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #DCE2EA;
+      background: #F8FAFC;
+    }
+
+    .proof-cell {
+      padding: 13px 14px;
+      border-right: 1px solid #DCE2EA;
+    }
+
+    .proof-cell:last-child { border-right: none; }
+
+    .proof-val {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .proof-lbl {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-top: 4px;
+    }
+
+    .ledger-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .ledger-status {
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .ledger-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .ledger-meta-cell {
+      padding: 10px 16px;
+      border-right: 1px solid #E2E8F0;
+    }
+
+    .ledger-meta-cell:last-child { border-right: none; }
+
+    .meta-k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+    }
+
+    .meta-v {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 2px;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    .ledger-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      background: #FFFFFF;
+    }
+
+    .ledger-table td.num,
+    .ledger-table th.num {
+      text-align: right;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-checks {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #F8FAFC;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #E2E8F0;
+      gap: 10px;
+    }
+
+    .check-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-k { color: #475569; }
+    .check-pass { color: #047857; font-weight: 700; }
+
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid #DCE2EA;
+    }
+
+    .section-white { background: #FFFFFF; }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: #475569;
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .arch-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .arch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .arch-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+
+    .pill {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-neutral {
+      color: #475569;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+    }
+
+    .pill-blue {
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .pill-green {
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+    }
+
+    .arch-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .arch-card p {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .spec-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 20px;
+    }
+
+    .spec-bullets li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .spec-bullets li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .sub-heading-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sub-heading-bar h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .sub-heading-meta {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #DCE2EA;
+      background: #FFFFFF;
+      margin-bottom: 28px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .data-table td { color: #334155; }
+
+    .data-table td.num,
+    .data-table th.num {
+      text-align: right;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .actor-title {
+      font-weight: 600;
+      color: #0F172A;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .actor-slug {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    .mcp-bar {
+      background: #F8FAFC;
+      border: 1px solid #DCE2EA;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .mcp-bar-copy {
+      max-width: 720px;
+    }
+
+    .mcp-bar-title {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0F172A;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .mcp-bar-text {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .service-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .service-card.service-featured {
+      border-color: #1D4ED8;
+      box-shadow: 0 0 0 1px #1D4ED8;
+    }
+
+    .service-top {
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .service-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .service-price {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+
+    .service-price span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #64748B;
+    }
+
+    .service-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 8px;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .custom-sprints-wrap {
+      margin-top: 24px;
+    }
+
+    .custom-sprints-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 12px;
+    }
+
+    .sprint-mini {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sprint-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .sprint-mini h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .sprint-mini-price {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #047857;
+      white-space: nowrap;
+    }
+
+    .sprint-mini p {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .dir-card {
+      background: #F8FAFC;
+      border: 1px solid #DCE2EA;
+      padding: 20px 22px;
+    }
+
+    .dir-card h3 {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0F172A;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .dir-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .dir-list a {
+      font-weight: 500;
+    }
+
+    .dir-meta {
+      display: block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #64748B;
+    }
+
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      padding: 1px 4px;
+      color: #0F172A;
+      border-radius: 2px;
+    }
+
+    .footer {
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a { color: #475569; }
+    .footer-links a:hover { color: #0F172A; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
+      .nav-links { display: none; }
+      h1 { font-size: 30px; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" role="banner">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="B2B Data MCP Tools Home">
-        <img
-          src="https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/logo_400.png"
-          alt="B2B Data MCP Tools mark"
-          width="28"
-          height="28"
-          class="brand-logo"
-        />
-        <span class="brand-text">
-          <span class="brand-name">b2b-data-mcp-tools</span>
-          <span class="brand-meta mono">shashwatbindal · apify</span>
-        </span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Shashwat Bindal Product Hub">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
+          <path d="M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
+          <rect x="15.5" y="10.5" width="3" height="3" fill="#1D4ED8" />
+        </svg>
+        <span class="brand-name">SHASHWAT BINDAL</span>
+        <span class="v-badge">PORTFOLIO HUB</span>
       </a>
-
-      <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#calculator">Cost Calculator</a>
-        <a href="#portfolio">10-Actor Suite</a>
-        <a href="#benchmarks">Benchmarks</a>
-        <a href="#integrations">Integrate</a>
-        <a href="#sprints">Custom Sprints</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#apps">Apps &amp; Extensions</a>
+        <a href="#actors">10 Apify Actors</a>
+        <a href="#services">Contra Services</a>
+        <a href="#directory">Privacy &amp; Datasets</a>
+        <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-
-      <div class="header-actions">
-        <a
-          class="btn btn-ghost btn-sm"
-          href="https://github.com/shashwat282002/b2b-data-mcp-tools"
-          target="_blank"
-          rel="noopener noreferrer"
-        >GitHub</a>
-        <a
-          class="btn btn-primary btn-sm"
-          href="https://apify.com/shashwatbindal?utm_source=github_pages"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Apify Store</a>
-      </div>
     </div>
   </header>
 
-  <main id="main">
-    <!-- HERO -->
-    <section id="top" class="hero">
+  <main>
+    <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="kicker mono">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>10/10 LIVE · STANDBY &lt;1s REST (#9 &amp; #11) · OFFICIAL N8N TEMPLATE #25191</span>
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>4 APPS &amp; EXTENSIONS | 10 LIVE APIFY ACTORS | 4 CONTRA PACKS</span>
           </div>
-          <h1>Zero-Proxy B2B &amp; Public-Registry Data Engines.</h1>
-          <p class="hero-lead">
-            Ten deterministic async Python Actors replacing 4 GB headless browsers and stacked residential-proxy scrapers. Direct public JSON, XML, RSS, and live DNS resolution - billed only on verified records with <code>$0</code> charges on dead domains, empty boards, or filtered targets.
+          <h1>Commerce Apps, Zero-Proxy MCP Actors, and Fixed-Price Sprints.</h1>
+          <p class="hero-sub">
+            Central index for live Wix Stores, Shopify, Jira Cloud, and Chrome/Edge software, ten deterministic zero-proxy Apify data engines exposed over Streamable-HTTP MCP, and fixed-scope Contra productized services.
           </p>
-
-          <div class="hero-cta-row">
-            <a
-              class="btn btn-primary"
-              href="https://apify.com/shashwatbindal?utm_source=github_pages"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Run on Apify Store <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="#sprints">Book Custom Sprint ($750)</a>
-            <button
-              type="button"
-              class="btn btn-ghost mono"
-              data-copy-target="hero-mcp-url"
-              aria-label="Copy hosted MCP endpoint URL"
-            >Copy MCP URL</button>
-            <span id="hero-mcp-url" class="sr-only">https://mcp.apify.com/?tools=fetch-actor-details,shashwatbindal/b2b-website-contact-email-verifier,shashwatbindal/unified-ats-jobs-hiring-leads,shashwatbindal/shopify-store-catalog-intelligence,shashwatbindal/google-news-rss-markdown-feed,shashwatbindal/app-store-play-store-reviews</span>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#apps">Browse Flagship Apps</a>
+            <a class="btn btn-secondary" href="#actors">10 Apify MCP Actors</a>
+            <a class="btn btn-secondary" href="#services">Contra Services</a>
           </div>
-
-          <div class="runtime-strip mono">
-            <span>Works with:</span>
-            <span>Claude / Cursor MCP</span>
-            <span>·</span>
-            <span>Standby &lt;1s REST</span>
-            <span>·</span>
-            <span>Clay HTTP</span>
-            <span>·</span>
-            <span>n8n</span>
-            <span>·</span>
-            <span>Make.com</span>
-            <span>·</span>
-            <span>Google Sheets</span>
+          <div class="proof-strip" aria-label="Portfolio index counts">
+            <div class="proof-cell">
+              <div class="proof-val">4 Live</div>
+              <div class="proof-lbl">Apps &amp; Extensions</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">10 / 10</div>
+              <div class="proof-lbl">Apify Actors Live</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">4 Packs</div>
+              <div class="proof-lbl">Fixed Contra Scope</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">$0.00</div>
+              <div class="proof-lbl">Proxy Overhead</div>
+            </div>
           </div>
-
-          <div class="eco-bar mono" aria-label="Verified Live Ecosystem Links">
-            <span class="eco-label">VERIFIED LIVE:</span>
-            <a
-              class="eco-link eco-link-featured"
-              href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Official Approved n8n Template #25191 ↗</a>
-            <a
-              class="eco-link"
-              href="https://www.agensi.io/creators/shashwat-bindal"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Agensi v2.0.0 ↗</a>
-            <a
-              class="eco-link"
-              href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Glama Healthy Connector ↗</a>
-            <a
-              class="eco-link"
-              href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools"
-              target="_blank"
-              rel="noopener noreferrer"
-            >mcpservers.org ↗</a>
-            <a
-              class="eco-link"
-              href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Official MCP Registry ↗</a>
-          </div>
-
-          <dl class="metric-rail" aria-label="Verified architecture metrics">
-            <div class="metric-cell">
-              <dt>Peak Cloud RAM</dt>
-              <dd class="mono num">46-98 MB</dd>
-              <span class="metric-sub">256 MB container</span>
-            </div>
-            <div class="metric-cell">
-              <dt>Proxy Overhead</dt>
-              <dd class="mono num accent-emerald">$0.00</dd>
-              <span class="metric-sub">$0 on dead/empty rows</span>
-            </div>
-            <div class="metric-cell">
-              <dt>LLM Token Savings</dt>
-              <dd class="mono num">~65%</dd>
-              <span class="metric-sub">llm_markdown mode</span>
-            </div>
-            <div class="metric-cell">
-              <dt>Hosted Suite</dt>
-              <dd class="mono num accent-emerald">10/10 Live</dd>
-              <span class="metric-sub">30 SEO tasks · MCP v1.0.0</span>
-            </div>
-          </dl>
         </div>
 
-        <!-- LIVE OUTPUT INSPECTOR -->
-        <aside class="inspector-panel" aria-label="Verified Actor Output Preview">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <span class="panel-label mono">LIVE OUTPUT INSPECTOR</span>
-              <span class="panel-caption mono" id="inspector-meta">b2b-website-contact-email-verifier · $1.20/1k</span>
+        <aside class="ledger-card" aria-label="Live storefront index ledger">
+          <div class="ledger-head">
+            <span>LIVE STOREFRONT &amp; REGISTRY LEDGER</span>
+            <span class="ledger-status">HTTP 200 | LIVE</span>
+          </div>
+          <div class="ledger-meta">
+            <div class="ledger-meta-cell">
+              <div class="meta-k">GITHUB REPOSITORY</div>
+              <div class="meta-v">shashwat282002/b2b-data-mcp-tools</div>
             </div>
-            <div class="format-toggle" role="group" aria-label="Output format">
-              <button type="button" class="fmt-btn is-active" data-format="json" aria-pressed="true">JSON</button>
-              <button type="button" class="fmt-btn" data-format="markdown" aria-pressed="false">llm_markdown</button>
+            <div class="ledger-meta-cell">
+              <div class="meta-k">APIFY CREATOR SLUG</div>
+              <div class="meta-v">apify.com/shashwatbindal</div>
             </div>
           </div>
-
-          <div class="inspector-tabs" role="tablist" aria-label="Sample dataset outputs">
-            <button type="button" class="itab is-active" role="tab" aria-selected="true" data-sample="b2b">stripe.com</button>
-            <button type="button" class="itab" role="tab" aria-selected="false" data-sample="ats">Workday / Ashby</button>
-            <button type="button" class="itab" role="tab" aria-selected="false" data-sample="shopify">allbirds.com</button>
-            <button type="button" class="itab" role="tab" aria-selected="false" data-sample="news">Crunchbase MD</button>
-          </div>
-
-          <div class="code-frame">
-            <div class="code-toolbar">
-              <span class="mono code-stat" id="inspector-stat">~268 tokens · structured JSON</span>
-              <button type="button" class="copy-chip mono" data-copy-target="inspector-code">Copy</button>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Verified Platforms</th>
+                <th class="num">Indexed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#apps">Flagship Apps</a></td>
+                <td>Wix, Chrome/Edge, Shopify, Jira</td>
+                <td class="num">4</td>
+              </tr>
+              <tr>
+                <td><a href="#actors">Flagship Actors (#9 to #13)</a></td>
+                <td>Apify Standby REST + MCP</td>
+                <td class="num">5</td>
+              </tr>
+              <tr>
+                <td><a href="#actors">Registry Actors (#1 to #5)</a></td>
+                <td>SEC, CT.gov, NIH/NSF, 990, LDA</td>
+                <td class="num">5</td>
+              </tr>
+              <tr>
+                <td><a href="#services">Fixed-Price Services</a></td>
+                <td>Contra Direct Checkout</td>
+                <td class="num">4 + 3</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="ledger-checks">
+            <div class="check-row">
+              <span class="check-k">OFFICIAL N8N TEMPLATE #25191</span>
+              <a class="check-pass" href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">APPROVED</a>
             </div>
-            <pre class="code-body"><code id="inspector-code"></code></pre>
+            <div class="check-row">
+              <span class="check-k">OFFICIAL MCP REGISTRY (V1.0.0)</span>
+              <a class="check-pass" href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">LISTED</a>
+            </div>
+            <div class="check-row">
+              <span class="check-k">GLAMA &amp; AGENSI V2.0.0</span>
+              <a class="check-pass" href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">VERIFIED</a>
+            </div>
           </div>
         </aside>
       </div>
+    </section>
 
-      <!-- DOWNLOAD REAL 25-ROW SAMPLE CSVS -->
+    <section id="apps" class="section">
       <div class="container">
-        <div class="sample-strip" aria-label="Download real 25-row sample CSVs">
-          <div class="sample-strip-head">
-            <span class="mono sample-kicker">VERIFIED PROOF DATA · ZERO SIGNUP</span>
-            <h2 class="sample-title">Download Real 25-Row Sample CSVs (Zero Signup)</h2>
-            <p class="sample-sub mono">Direct public-registry &amp; open ATS extracts · Dec 2026 live runs · 0 PII</p>
+        <div class="section-kicker">01 / FLAGSHIP APPS &amp; EXTENSIONS</div>
+        <h2>Commerce, Compliance, and Engineering Software</h2>
+        <p class="section-desc">
+          Production apps and browser extensions built directly on native platform APIs with dedicated live documentation and GDPR/CCPA privacy disclosures.
+        </p>
+
+        <div class="card-grid-2">
+          <article class="arch-card">
+            <div>
+              <div class="arch-head">
+                <span class="arch-num">APP 01 | WIX STORES</span>
+                <span class="pill pill-green">$0 / $19 / $49</span>
+              </div>
+              <h3>TierLock B2B</h3>
+              <p>
+                Native Wix Stores wholesale pricing, step-down volume tiers, and MOQ/case-pack cart guard running on official Wix Cloud Serverless SPIs across Catalog V1 and V3 with zero duplicate SKUs.
+              </p>
+              <ul class="spec-bullets">
+                <li>Customer-tag price locks, cross-variant volume breaks, and post-discount MOV guard</li>
+                <li>Net-30 invoice fees, below-MOQ handling fees, and 100% free storefront styling</li>
+                <li>84/84 edge cases verified across 0d, 2d, and 3d ISO-4217 currencies</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="./tierlock-b2b.html">Product Page</a>
+              <a class="btn btn-secondary btn-sm" href="./tierlock-b2b-privacy.html">Privacy Policy</a>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="arch-head">
+                <span class="arch-num">EXT 02 | CHROME &amp; EDGE</span>
+                <span class="pill pill-blue">FREE CORE / $9 PRO</span>
+              </div>
+              <h3>ShopXRay</h3>
+              <p>
+                Local Chrome and Edge forensic extension detecting 142+ Shopify OS 2.0 apps, live Pixel IDs, 19 consent management platforms, California CIPA Section 631 consent gates, and ADA overlay traps.
+              </p>
+              <ul class="spec-bullets">
+                <li>Audits Shopify Plus, OS 2.0 apps, live Meta/Google/TikTok Pixel IDs in browser</li>
+                <li>Flags pre-consent pixel firing and CIPA Section 631 / ADA overlay exposure</li>
+                <li>Zero shopper PII sent to external servers; local browser execution</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="./shopxray.html">Product Page</a>
+              <a class="btn btn-secondary btn-sm" href="./shopxray-privacy.html">Privacy Policy</a>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="arch-head">
+                <span class="arch-num">APP 03 | SHOPIFY</span>
+                <span class="pill pill-neutral">WEB PIXELS</span>
+              </div>
+              <h3>PixelPulse</h3>
+              <p>
+                Shopify tracking and Web Pixels compliance monitor for pixel health, strict Web Pixel consent gating, CIPA/ADA checks, and mandatory Shopify GDPR webhooks.
+              </p>
+              <ul class="spec-bullets">
+                <li>Monitors Shopify Web Pixels and storefront consent-mode telemetry</li>
+                <li>Strict zero shopper PII storage architecture</li>
+                <li>Implements mandatory Shopify GDPR customer and shop webhooks</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="./pixelpulse-privacy.html">Privacy Policy</a>
+              <a class="btn btn-secondary btn-sm" href="https://contra.com/s/AUqUrO7X-shopify-pixel-tracking-consent-mode-and-adacipa-forensic-fix" target="_blank" rel="noopener noreferrer">Book Forensic Fix ($499)</a>
+            </div>
+          </article>
+
+          <article class="arch-card">
+            <div>
+              <div class="arch-head">
+                <span class="arch-num">APP 04 | JIRA CLOUD</span>
+                <span class="pill pill-green">ATLASSIAN FORGE</span>
+              </div>
+              <h3>SprintCap</h3>
+              <p>
+                Native sprint capacity planner and overload radar for Jira Cloud. Hosted 100% on Atlassian Forge under Runs on Atlassian zero-egress architecture with strictly read-only Jira scopes.
+              </p>
+              <ul class="spec-bullets">
+                <li>100% hosted on Atlassian Forge with zero external egress servers</li>
+                <li>Strictly read-only Jira Cloud scopes for sprint capacity visibility</li>
+                <li>Built for engineering leads spotting overloaded assignees pre-sprint</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-secondary btn-sm" href="./sprintcap-privacy.html">Privacy &amp; Security Policy</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="actors" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">02 / 10 LIVE APIFY ACTORS &amp; HOSTED MCP SUITE</div>
+        <h2>Zero-Proxy Python Data Engines (256 MB RAM)</h2>
+        <p class="section-desc">
+          All ten Apify Actors run under <code>Limited permissions</code> using direct HTTP, JSON, XML, RSS, and DNS resolution with <code>$0</code> proxy fees, <code>$0</code> billing on dead or empty targets, and <code>outputFormat: "llm_markdown"</code> support (~65% token reduction).
+        </p>
+
+        <div class="sub-heading-bar">
+          <h3>Flagship High-Volume &amp; Standby Suite (#9 to #13)</h3>
+          <span class="sub-heading-meta">STANDBY &lt;1s REST LIVE ON 4 ACTORS | $0.00005 START FEE</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Live Apify Store Title &amp; Slug</th>
+                <th>Mode</th>
+                <th class="num">Base PPE</th>
+                <th>Verified Capabilities &amp; Zero-Charge Rule</th>
+                <th class="num">Store</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages" target="_blank" rel="noopener noreferrer">B2B Email Verifier, Website Contact &amp; Tech Stack Scraper</a>
+                  <span class="actor-slug">shashwatbindal/b2b-website-contact-email-verifier</span>
+                </td>
+                <td><span class="pill pill-green">Standby &lt;1s</span></td>
+                <td class="num">$1.20 / 1k</td>
+                <td>Ranked <code>bestEmail</code>, <code>/team</code> and JSON-LD founders, 6 socials, 65+ tech signatures, <code>llms.txt</code>, live DNS MX/SPF/DMARC (A-F). <strong>$0 on dead domains.</strong></td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">ATS Jobs Scraper &amp; API: Workday, Greenhouse, Lever &amp; Ashby</a>
+                  <span class="actor-slug">shashwatbindal/unified-ats-jobs-hiring-leads</span>
+                </td>
+                <td><span class="pill pill-green">Standby &lt;1s</span></td>
+                <td class="num">$1.50 / 1k</td>
+                <td>12 public ATS JSON/XML APIs (Workday CXS, Greenhouse, Ashby, Lever, Teamtailor, SmartRecruiters + 6 more), USD salaries, 40+ tech tags, <code>onlyNewOrChanged</code>. <strong>$0 empty boards.</strong></td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Shopify Store Leads Scraper: WooCommerce, Emails &amp; 62+ Apps</a>
+                  <span class="actor-slug">shashwatbindal/shopify-store-catalog-intelligence</span>
+                </td>
+                <td><span class="pill pill-green">Standby &lt;1s</span></td>
+                <td class="num">$1.60 / 1k<br />$0.60 SKU</td>
+                <td>Verifies Shopify, Shopify Plus, and WooCommerce Store API; dual-surface homepage and product-page 62-app fingerprinting, full SKU variants/images, MX emails. <strong>$0 non-matches.</strong></td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/google-news-rss-markdown-feed?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Google News Scraper: Decoded URLs, Full Article Markdown &amp; RAG</a>
+                  <span class="actor-slug">shashwatbindal/google-news-rss-markdown-feed</span>
+                </td>
+                <td><span class="pill pill-green">Standby &lt;1s</span></td>
+                <td class="num">$1.00 / 1k<br />+$0.50 MD</td>
+                <td>Date-window slicing past 100-item cap, <strong>$0 canonical URL decoding</strong>, HTTP/2 full-text Markdown + RAG <code>markdownChunks</code>, tickers, hourly <code>onlyNewArticles</code> dedup.</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/google-news-rss-markdown-feed?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/app-store-play-store-reviews?utm_source=github_pages" target="_blank" rel="noopener noreferrer">App Store &amp; Google Play Intel: ASO, Dev Leads &amp; Churn Reviews</a>
+                  <span class="actor-slug">shashwatbindal/app-store-play-store-reviews</span>
+                </td>
+                <td><span class="pill pill-neutral">API Sync</span></td>
+                <td class="num">$1.50 apps<br />$0.30 rev</td>
+                <td>Unified 5-mode iOS and Android engine: churn-scored <code>reviews</code>, <code>app_details</code> (dev emails), <code>search_aso</code>, <code>top_charts</code>, and <code>developer_portfolio</code>.</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/app-store-play-store-reviews?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-heading-bar">
+          <h3>US Public-Registry Intelligence Suite (#1 to #5)</h3>
+          <span class="sub-heading-meta">PEAK RAM: 45.97 TO 55.83 MB | CLOUD RUNS: 3.3 TO 7.9s | 0 PROXIES</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Live Apify Store Title &amp; Slug</th>
+                <th class="num">Peak RAM</th>
+                <th class="num">Speed</th>
+                <th class="num">PPE Rate</th>
+                <th>Official Source &amp; Schema</th>
+                <th class="num">Store</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/sec-startup-funding-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">SEC Startup Funding &amp; Private Raise Leads (Form D + Form C)</a>
+                  <span class="actor-slug">shashwatbindal/sec-startup-funding-leads</span>
+                </td>
+                <td class="num">53.30 MB</td>
+                <td class="num">4.1-7.9s</td>
+                <td class="num">$5.00 / 1k</td>
+                <td>60 fields from SEC EDGAR <code>primary_doc.xml</code>; drops pooled funds, SPVs, and amendments pre-billing.</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/sec-startup-funding-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/clinicaltrials-biotech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">ClinicalTrials.gov Biotech &amp; MedTech Leads (Sponsors &amp; PIs)</a>
+                  <span class="actor-slug">shashwatbindal/clinicaltrials-biotech-leads</span>
+                </td>
+                <td class="num">45.97 MB</td>
+                <td class="num">3.3-5.4s</td>
+                <td class="num">$4.00 / 1k</td>
+                <td>32 fields from ClinicalTrials.gov v2 API for sponsors and PIs; preserves <code>"NA"</code> device phases.</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/clinicaltrials-biotech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/nih-nsf-sbir-deeptech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">NIH &amp; NSF SBIR/STTR Deep-Tech Startup &amp; Lab Funding Leads</a>
+                  <span class="actor-slug">shashwatbindal/nih-nsf-sbir-deeptech-leads</span>
+                </td>
+                <td class="num">55.83 MB</td>
+                <td class="num">4.2-7.4s</td>
+                <td class="num">$5.00 / 1k</td>
+                <td>27-field unified SBIR/STTR schema across NIH RePORTER and NSF Awards with contact PI email parity.</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/nih-nsf-sbir-deeptech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/propublica-nonprofit-990-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">ProPublica IRS 990 Nonprofit &amp; Foundation B2B Leads</a>
+                  <span class="actor-slug">shashwatbindal/propublica-nonprofit-990-leads</span>
+                </td>
+                <td class="num">50.26 MB</td>
+                <td class="num">3.8-6.2s</td>
+                <td class="num">$3.00 / 1k</td>
+                <td>34 fields: multi-year revenue, assets, NTEE codes, and strict EIN normalization (<code>XX-XXXXXXX</code>).</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/propublica-nonprofit-990-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/us-senate-lobbying-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">US Senate Lobbying Disclosure (LDA) Spend &amp; Policy Risk</a>
+                  <span class="actor-slug">shashwatbindal/us-senate-lobbying-intelligence</span>
+                </td>
+                <td class="num">53.73 MB</td>
+                <td class="num">3.9-6.8s</td>
+                <td class="num">$4.00 / 1k</td>
+                <td>30 fields on live <code>lda.gov</code> API; lobbying spend, issue codes, and migration-safe KV checkpoints.</td>
+                <td class="num"><a class="mono" href="https://apify.com/shashwatbindal/us-senate-lobbying-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mcp-bar">
+          <div class="mcp-bar-copy">
+            <div class="mcp-bar-title">Hosted Streamable-HTTP MCP Server &amp; No-Code Connectors</div>
+            <p class="mcp-bar-text">
+              Connect Claude Desktop, Cursor, Windsurf, or Cline directly to <code>https://mcp.apify.com</code>, or import ready-made n8n, Make.com, Google Sheets, Clay, and OpenAPI 3.1 templates from GitHub.
+            </p>
           </div>
-          <div class="sample-actions">
-            <a
-              class="sample-btn"
-              href="samples/sec_form_d_dec2026_sample.csv"
-              download="sec_form_d_dec2026_sample.csv"
-            >
-              <span class="sample-btn-main">SEC Form D (Dec 2026)</span>
-              <span class="sample-btn-meta mono">25 rows · CSV ↓</span>
-            </a>
-            <a
-              class="sample-btn"
-              href="samples/ats_hiring_surge_dec2026_sample.csv"
-              download="ats_hiring_surge_dec2026_sample.csv"
-            >
-              <span class="sample-btn-main">12-ATS Hiring Surges</span>
-              <span class="sample-btn-meta mono">25 rows · CSV ↓</span>
-            </a>
-            <a
-              class="sample-btn"
-              href="samples/biotech_phase2_3_trials_sample.csv"
-              download="biotech_phase2_3_trials_sample.csv"
-            >
-              <span class="sample-btn-main">ClinicalTrials Phase 2/3</span>
-              <span class="sample-btn-meta mono">25 rows · CSV ↓</span>
-            </a>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-primary btn-sm" id="copy-mcp-btn">Copy MCP URL</button>
+            <a class="btn btn-secondary btn-sm" href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">All 10 on Apify</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Connectors Repo</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE COST CALCULATOR -->
-    <section id="calculator" class="section section-border">
+    <section id="services" class="section">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono">01 / UNIT ECONOMICS</p>
-            <h2>Zero-Proxy PPE Cost Calculator</h2>
-          </div>
-          <p class="section-desc">
-            Compare exact Apify Pay-Per-Event billing (including the flat <code class="nowrap">$0.00005</code> start fee and zero charges on dead/empty targets) against residential-proxy scrapers priced at <code class="nowrap">$8-$25/1k</code>.
-          </p>
+        <div class="section-kicker">03 / FIXED-PRICE PRODUCTIZED SERVICES</div>
+        <h2>Direct Checkout Services via Contra Escrow</h2>
+        <p class="section-desc">
+          Fixed-scope execution with transparent pricing and direct Contra checkout across motion production, verified SEC Form D startup datasets, and forensic Shopify pixel/compliance remediation.
+        </p>
+
+        <div class="card-grid-2">
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-head-row">
+                  <span class="arch-num">PACK 01 | E-COM MOTION</span>
+                  <span class="pill pill-green">DIRECT CHECKOUT</span>
+                </div>
+                <div class="service-price">$49 <span>fixed</span></div>
+                <h3>60fps 3-Vibe E-Com Product Ad Pack</h3>
+              </div>
+              <p class="service-desc">
+                Three distinct 60fps product ad variations formatted for Shopify storefronts, Meta Ads, and TikTok creatives.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://contra.com/s/M3ZLZOXX-60fps-3-vibe-product-ad-pack-for-shopify-and-metatik-tok" target="_blank" rel="noopener noreferrer">Order on Contra ($49)</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-head-row">
+                  <span class="arch-num">PACK 02 | B2B DATA FEED</span>
+                  <span class="pill pill-green">DIRECT CHECKOUT</span>
+                </div>
+                <div class="service-price">$299 <span>fixed</span></div>
+                <h3>Weekly SEC Form D Funded US Startups List</h3>
+              </div>
+              <p class="service-desc">
+                Curated weekly feed of newly funded US operating startups extracted from official SEC EDGAR Form D XML filings with SMTP-verified executive emails.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://contra.com/s/ABlUombL-weekly-sec-form-d-funded-us-startups-list-smtp-verified-emails" target="_blank" rel="noopener noreferrer">Order on Contra ($299)</a>
+              <a class="btn btn-secondary btn-sm" href="./samples/sec_form_d_dec2026_sample.csv" download="sec_form_d_dec2026_sample.csv">25-Row Sample CSV</a>
+            </div>
+          </article>
+
+          <article class="service-card service-featured">
+            <div>
+              <div class="service-top">
+                <div class="service-head-row">
+                  <span class="arch-num">PACK 03 | SHOPIFY FORENSIC FIX</span>
+                  <span class="pill pill-blue">COMPLIANCE &amp; PIXELS</span>
+                </div>
+                <div class="service-price">$499 <span>fixed</span></div>
+                <h3>Shopify Pixel Tracking, Consent Mode &amp; ADA/CIPA Fix</h3>
+              </div>
+              <p class="service-desc">
+                End-to-end remediation of broken Shopify Web Pixels, Google/Meta Consent Mode v2 gating, California CIPA Section 631 pre-consent firing leaks, and ADA overlay issues.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://contra.com/s/AUqUrO7X-shopify-pixel-tracking-consent-mode-and-adacipa-forensic-fix" target="_blank" rel="noopener noreferrer">Order on Contra ($499)</a>
+              <a class="btn btn-secondary btn-sm" href="./shopxray.html">Inspect With ShopXRay</a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-head-row">
+                  <span class="arch-num">PACK 04 | SAAS LAUNCH VIDEO</span>
+                  <span class="pill pill-green">1080P60 MOTION</span>
+                </div>
+                <div class="service-price">$599 <span>fixed</span></div>
+                <h3>60fps SaaS Product Launch &amp; Demo Video</h3>
+              </div>
+              <p class="service-desc">
+                Deterministic 1080p60 motion-graphics product launch and feature walkthrough video engineered for landing pages, Product Hunt launches, and social feeds.
+              </p>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://contra.com/s/O6WgEPge-60fps-saa-s-product-launch-and-demo-video-1080p60-motion-graphics" target="_blank" rel="noopener noreferrer">Order on Contra ($599)</a>
+            </div>
+          </article>
         </div>
 
-        <div class="calc-grid">
-          <div class="calc-controls">
-            <div class="control-block">
-              <label class="control-label mono" for="calc-actor">1. Select Flagship Actor</label>
-              <div class="actor-radio-list" id="calc-actor" role="radiogroup" aria-label="Select Actor">
-                <button type="button" class="actor-opt is-active" role="radio" aria-checked="true" data-actor="b2b">
-                  <span class="opt-name">B2B Contacts &amp; MX Verifier</span>
-                  <span class="opt-rate mono num">$1.20 / 1k</span>
-                </button>
-                <button type="button" class="actor-opt" role="radio" aria-checked="false" data-actor="ats">
-                  <span class="opt-name">12-ATS Jobs &amp; Hiring Leads</span>
-                  <span class="opt-rate mono num">$1.50 / 1k</span>
-                </button>
-                <button type="button" class="actor-opt" role="radio" aria-checked="false" data-actor="shopify">
-                  <span class="opt-name">Shopify &amp; WooCommerce Intel</span>
-                  <span class="opt-rate mono num">$1.60 / 1k</span>
-                </button>
-                <button type="button" class="actor-opt" role="radio" aria-checked="false" data-actor="news">
-                  <span class="opt-name">Google News RSS + Markdown</span>
-                  <span class="opt-rate mono num">$1.00 / 1k</span>
-                </button>
-                <button type="button" class="actor-opt" role="radio" aria-checked="false" data-actor="apps">
-                  <span class="opt-name">App Store &amp; Play Reviews</span>
-                  <span class="opt-rate mono num">$0.30 / 1k</span>
-                </button>
-              </div>
-              <label class="addon-check" id="news-md-wrap" hidden>
-                <input type="checkbox" id="news-md-toggle" />
-                <span>Include optional full-text HTTP/2 Markdown extraction (<code class="mono">+$0.50 / 1k</code>; <code class="mono">$0</code> on blocked publishers)</span>
-              </label>
-            </div>
-
-            <div class="control-row-split">
-              <div class="control-block">
-                <span class="control-label mono">2. Monthly Volume</span>
-                <div class="seg-group" role="radiogroup" aria-label="Monthly records volume">
-                  <button type="button" class="seg-btn" data-volume="1000" aria-checked="false">1k</button>
-                  <button type="button" class="seg-btn is-active" data-volume="10000" aria-checked="true">10k</button>
-                  <button type="button" class="seg-btn" data-volume="50000" aria-checked="false">50k</button>
-                  <button type="button" class="seg-btn" data-volume="100000" aria-checked="false">100k</button>
+        <div class="custom-sprints-wrap">
+          <div class="custom-sprints-label">Custom Private Data Engineering Sprints &amp; Retainers (Contra Escrow)</div>
+          <div class="card-grid-3">
+            <div class="sprint-mini">
+              <div>
+                <div class="sprint-mini-head">
+                  <h4>Custom Private Actor Sprint</h4>
+                  <span class="sprint-mini-price">$750</span>
                 </div>
+                <p>5 business days. Zero-proxy Python Actor (&lt;128 MB RAM), typed schemas, pytest suite, and private deployment.</p>
               </div>
-
-              <div class="control-block">
-                <span class="control-label mono">3. Apify Plan Tier</span>
-                <div class="seg-group" role="radiogroup" aria-label="Apify subscription tier discount">
-                  <button type="button" class="seg-btn is-active" data-discount="0" aria-checked="true">Base</button>
-                  <button type="button" class="seg-btn" data-discount="0.10" aria-checked="false">Bronze -10%</button>
-                  <button type="button" class="seg-btn" data-discount="0.20" aria-checked="false">Silver -20%</button>
-                  <button type="button" class="seg-btn" data-discount="0.30" aria-checked="false">Gold -30%</button>
+              <a class="mono" style="font-size: 11.5px; font-weight: 700;" href="https://contra.com/s/NskEeq2W-zero-proxy-b2-b-data-scraper-and-api-pipeline-python-apify" target="_blank" rel="noopener noreferrer">Hire via Contra</a>
+            </div>
+            <div class="sprint-mini">
+              <div>
+                <div class="sprint-mini-head">
+                  <h4>Multi-Source GTM Pipeline</h4>
+                  <span class="sprint-mini-price">$1,500</span>
                 </div>
+                <p>10 business days. Chained 2-4 source discovery, stateful delta feeds, Clay/n8n/HubSpot sync, and MX gating.</p>
               </div>
+              <a class="mono" style="font-size: 11.5px; font-weight: 700;" href="https://contra.com/s/XZ2AN2XP-multi-source-gtm-enrichment-pipeline-clay-n8n-hub-spot" target="_blank" rel="noopener noreferrer">Hire via Contra</a>
             </div>
-
-            <div class="control-block">
-              <div class="slider-head">
-                <label class="control-label mono" for="rival-rate">4. Proxy-Based Scraper Baseline ($8-$25 / 1k)</label>
-                <span class="mono num slider-val" id="rival-rate-label">$12.00 / 1k</span>
-              </div>
-              <input type="range" id="rival-rate" min="8" max="25" step="1" value="12" class="range-input" />
-              <div class="range-ticks mono num">
-                <span>$8/1k</span>
-                <span>$12/1k</span>
-                <span>$18/1k</span>
-                <span>$25/1k</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-readout" aria-live="polite">
-            <div class="readout-top">
-              <div class="readout-metric">
-                <span class="readout-label mono">OUR ZERO-PROXY PPE</span>
-                <div class="readout-figure mono num accent-emerald" id="out-our-cost">$12.00</div>
-                <span class="readout-sub mono num" id="out-our-unit">$1.20 / 1k · +$0.00005 start</span>
-              </div>
-              <div class="readout-metric">
-                <span class="readout-label mono">PROXY SCRAPER COST</span>
-                <div class="readout-figure mono num muted-strike" id="out-rival-cost">$120.00</div>
-                <span class="readout-sub mono num" id="out-rival-unit">$12.00 / 1k + proxy &amp; dead rows</span>
-              </div>
-            </div>
-
-            <div class="bar-compare" aria-label="Proportional cost comparison">
-              <div class="bar-row">
-                <div class="bar-meta mono">
-                  <span>Zero-Proxy Engine</span>
-                  <span class="num accent-emerald" id="bar-our-pct">10.0%</span>
+            <div class="sprint-mini">
+              <div>
+                <div class="sprint-mini-head">
+                  <h4>Managed Data Engineering SLA</h4>
+                  <span class="sprint-mini-price">$2,500/mo</span>
                 </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill-ours" id="bar-our-fill" style="width: 10%"></div>
-                </div>
+                <p>Dedicated recurring maintenance with &lt;12h upstream breakage remediation and daily canary health checks.</p>
               </div>
-              <div class="bar-row">
-                <div class="bar-meta mono">
-                  <span>Proxy-Based Baseline</span>
-                  <span class="num">100.0%</span>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill bar-fill-rival" style="width: 100%"></div>
-                </div>
-              </div>
-            </div>
-
-            <dl class="savings-grid">
-              <div class="savings-item">
-                <dt class="mono">MONTHLY SAVINGS</dt>
-                <dd class="mono num accent-emerald" id="out-monthly-save">$108.00</dd>
-              </div>
-              <div class="savings-item">
-                <dt class="mono">ANNUALIZED SAVINGS</dt>
-                <dd class="mono num" id="out-annual-save">$1,296.00</dd>
-              </div>
-              <div class="savings-item">
-                <dt class="mono">COST REDUCTION</dt>
-                <dd class="mono num accent-emerald" id="out-pct-save">90.0%</dd>
-              </div>
-            </dl>
-
-            <div class="calc-footer">
-              <span class="mono calc-note" id="calc-actor-note">Zero billing on unreachable, parked, or empty targets.</span>
-              <a
-                id="calc-cta-link"
-                class="btn btn-primary btn-sm"
-                href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Open Actor on Apify ↗</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10-ACTOR PORTFOLIO -->
-    <section id="portfolio" class="section section-border">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono">02 / 10-ACTOR PORTFOLIO LEDGER</p>
-            <h2>10/10 Live Now: 5 Public-Registry + 5 Flagship Engines</h2>
-          </div>
-          <p class="section-desc">
-            Every Actor runs under <code>Limited permissions</code> on 256 MB containers with strict SSRF protection, deterministic schemas, and Pay-Per-Event billing.
-          </p>
-        </div>
-
-        <!-- LEDGER A: LIVE TODAY -->
-        <div class="ledger-block">
-          <div class="ledger-header">
-            <div class="ledger-title-row">
-              <span class="badge badge-live mono">LIVE TODAY · HTTP 200</span>
-              <h3>US Public-Registry Intelligence (#1-#5)</h3>
-            </div>
-            <span class="mono ledger-meta">Peak RAM: 45.97-55.83 MB · 3.3-7.9s Cloud Runs · 0 Proxies</span>
-          </div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Actor Slug</th>
-                  <th class="num-col">Peak RAM</th>
-                  <th class="num-col">Cloud Speed</th>
-                  <th class="num-col">PPE Rate</th>
-                  <th>Source &amp; Engineering Guardrail</th>
-                  <th class="act-col">Store</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/sec-startup-funding-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">sec-startup-funding-leads</a>
-                    <div class="row-sub">SEC EDGAR Form D &amp; Form C XML</div>
-                  </td>
-                  <td class="mono num num-col">53.30 MB</td>
-                  <td class="mono num num-col">4.1-7.9s</td>
-                  <td class="mono num num-col">$5.00 / 1k</td>
-                  <td>60 fields from <code>primary_doc.xml</code>; drops pooled funds, SPVs &amp; amendments pre-billing.</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/sec-startup-funding-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/clinicaltrials-biotech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">clinicaltrials-biotech-leads</a>
-                    <div class="row-sub">ClinicalTrials.gov v2 API</div>
-                  </td>
-                  <td class="mono num num-col">45.97 MB</td>
-                  <td class="mono num num-col">3.3-5.4s</td>
-                  <td class="mono num num-col">$4.00 / 1k</td>
-                  <td>32 fields for Biotech/MedTech sponsors &amp; PIs; Essie quoting + <code>"NA"</code> device phases preserved.</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/clinicaltrials-biotech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/nih-nsf-sbir-deeptech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">nih-nsf-sbir-deeptech-leads</a>
-                    <div class="row-sub">NIH RePORTER + NSF Awards</div>
-                  </td>
-                  <td class="mono num num-col">55.83 MB</td>
-                  <td class="mono num num-col">4.2-7.4s</td>
-                  <td class="mono num num-col">$5.00 / 1k</td>
-                  <td>27-field unified SBIR/STTR schema with contact PI email parity &amp; NIH offset-wall protection.</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/nih-nsf-sbir-deeptech-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/propublica-nonprofit-990-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">propublica-nonprofit-990-leads</a>
-                    <div class="row-sub">ProPublica IRS Form 990</div>
-                  </td>
-                  <td class="mono num num-col">50.26 MB</td>
-                  <td class="mono num num-col">3.8-6.2s</td>
-                  <td class="mono num num-col">$3.00 / 1k</td>
-                  <td>34 fields: multi-year revenue, assets, NTEE codes &amp; strict EIN normalization (<code>XX-XXXXXXX</code>).</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/propublica-nonprofit-990-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/us-senate-lobbying-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">us-senate-lobbying-intelligence</a>
-                    <div class="row-sub">US Senate LDA (lda.gov)</div>
-                  </td>
-                  <td class="mono num num-col">53.73 MB</td>
-                  <td class="mono num num-col">3.9-6.8s</td>
-                  <td class="mono num num-col">$4.00 / 1k</td>
-                  <td>30 fields on live <code>lda.gov</code> API; lobbying spend, issue codes &amp; migration-safe KV checkpoints.</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/us-senate-lobbying-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open ↗</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- LEDGER B: FLAGSHIP BLOCKBUSTERS -->
-        <div class="ledger-block ledger-block-spaced">
-          <div class="ledger-header">
-            <div class="ledger-title-row">
-              <span class="badge badge-live mono">10/10 LIVE NOW · HTTP 200</span>
-              <h3>Flagship High-Volume Suite (#9-#13)</h3>
-            </div>
-            <span class="mono ledger-meta">$0.00005 Start Fee · -10% to -30% Paid Tiers · outputFormat: llm_markdown</span>
-          </div>
-
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Flagship Actor Slug</th>
-                  <th class="num-col">Base PPE</th>
-                  <th class="num-col">Incumbent</th>
-                  <th>Capabilities &amp; Zero-Charge Guarantee</th>
-                  <th class="act-col">Store</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages" target="_blank" rel="noopener noreferrer">b2b-website-contact-email-verifier</a>
-                    <div class="row-sub">Contacts, Founders, Tech Stack &amp; DNS MX · <span class="accent-emerald mono">Live Standby &lt;1s REST</span></div>
-                  </td>
-                  <td class="mono num num-col accent-emerald">$1.20 / 1k</td>
-                  <td class="mono num num-col muted">$2-$12 / 1k</td>
-                  <td>Ranked <code>bestEmail</code>, <code>/team</code> + JSON-LD founders, 6 socials, 65+ tech stack, <code>llms.txt</code>, live MX/SPF/DMARC (A-F). <strong>$0 on unreachable domains.</strong></td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Store ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/app-store-play-store-reviews?utm_source=github_pages" target="_blank" rel="noopener noreferrer">app-store-play-store-reviews</a>
-                    <div class="row-sub">Unified iOS + Android 5-Mode Suite</div>
-                  </td>
-                  <td class="mono num num-col accent-emerald">$1.50 / 1k apps<br /><span class="sub-rate">$0.30 / 1k rev</span></td>
-                  <td class="mono num num-col muted">$3.00 / 1k</td>
-                  <td>5 modes: <code>reviews</code> (<code>churnRiskScore</code>, unanswered bug filter), <code>app_details</code> (dev emails), <code>search_aso</code>, <code>top_charts</code>, <code>developer_portfolio</code>.</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/app-store-play-store-reviews?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Store ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">unified-ats-jobs-hiring-leads</a>
-                    <div class="row-sub">12 Public ATS JSON/XML APIs · <span class="accent-emerald mono">Live Standby &lt;1s REST</span></div>
-                  </td>
-                  <td class="mono num num-col accent-emerald">$1.50 / 1k</td>
-                  <td class="mono num num-col muted">$6.30-$12 / 1k</td>
-                  <td>Greenhouse, Ashby, Lever, Workday CXS, Teamtailor, SmartRecruiters + 6 more. USD salaries, 40+ tech tags, <code>onlyNewOrChanged</code>. <strong>$0 empty boards.</strong></td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Store ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/google-news-rss-markdown-feed?utm_source=github_pages" target="_blank" rel="noopener noreferrer">google-news-rss-markdown-feed</a>
-                    <div class="row-sub">Google News RSS + RAG Markdown</div>
-                  </td>
-                  <td class="mono num num-col accent-emerald">$1.00 / 1k<br /><span class="sub-rate">+$0.50 / 1k MD</span></td>
-                  <td class="mono num num-col muted">$3.75-$4+ / 1k</td>
-                  <td>Date-window slicing past 100-item cap, <strong>$0 canonical URL decoding</strong>, HTTP/2 Markdown + RAG <code>markdownChunks</code>, tickers, hourly dedup.</td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/google-news-rss-markdown-feed?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Store ↗</a></td>
-                </tr>
-                <tr>
-                  <td>
-                    <a class="slug-link mono" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">shopify-store-catalog-intelligence</a>
-                    <div class="row-sub">Shopify, Plus &amp; WooCommerce Store API</div>
-                  </td>
-                  <td class="mono num num-col accent-emerald">$1.60 / 1k<br /><span class="sub-rate">$0.60 / 1k SKU</span></td>
-                  <td class="mono num num-col muted">$5.00-$5.79 / 1k</td>
-                  <td>Homepage + <code>/products/{handle}</code> 62-app fingerprinting (<code>requireApps</code>/<code>excludeApps</code>), full SKU variants/images, MX emails. <strong>$0 non-matches.</strong></td>
-                  <td class="act-col"><a class="table-link mono" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Store ↗</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- SILENT CONSOLE DEMO VIEWPORT -->
-          <div class="demo-stage">
-            <div class="demo-stage-sidebar">
-              <div class="demo-sidebar-head mono">VERIFIED CLOUD CONSOLE DEMOS (&lt;83 KB GIF)</div>
-              <div class="demo-selector" role="tablist" aria-label="Console demo selector">
-                <button type="button" class="demo-tab is-active" role="tab" aria-selected="true" data-demo="09">
-                  <span class="demo-tab-num mono">09</span>
-                  <span class="demo-tab-info">
-                    <strong>B2B Contact &amp; MX Verifier</strong>
-                    <span class="mono">$1.20/1k · 59-98 MB RAM</span>
-                  </span>
-                </button>
-                <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="10">
-                  <span class="demo-tab-num mono">10</span>
-                  <span class="demo-tab-info">
-                    <strong>App Store &amp; Play Reviews</strong>
-                    <span class="mono">$1.50/1k apps · $0.30/1k rev</span>
-                  </span>
-                </button>
-                <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="11">
-                  <span class="demo-tab-num mono">11</span>
-                  <span class="demo-tab-info">
-                    <strong>12-ATS Jobs (incl. Workday)</strong>
-                    <span class="mono">$1.50/1k · $0 empty boards</span>
-                  </span>
-                </button>
-                <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="12">
-                  <span class="demo-tab-num mono">12</span>
-                  <span class="demo-tab-info">
-                    <strong>Google News RSS + RAG MD</strong>
-                    <span class="mono">$1.00/1k · $0 URL decode</span>
-                  </span>
-                </button>
-                <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="13">
-                  <span class="demo-tab-num mono">13</span>
-                  <span class="demo-tab-info">
-                    <strong>Shopify &amp; WooCommerce Intel</strong>
-                    <span class="mono">$1.60/1k · $0.60/1k SKUs</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <div class="demo-stage-viewport">
-              <div class="demo-viewport-bar mono">
-                <span id="demo-caption">actor_09_b2b_contact_demo.gif - Input JSON → Live Status Telemetry → Flat Dataset &amp; PPE Billing</span>
-                <a id="demo-store-link" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Open Actor ↗</a>
-              </div>
-              <div class="demo-img-wrap">
-                <img
-                  id="demo-img"
-                  src="https://raw.githubusercontent.com/shashwat282002/b2b-data-mcp-tools/main/assets/demos/actor_09_b2b_contact_demo.gif"
-                  alt="B2B Website Contact and Email Verifier live console demo"
-                  decoding="async"
-                />
-              </div>
+              <a class="mono" style="font-size: 11.5px; font-weight: 700;" href="https://contra.com/s/LORMRR23-managed-b2-b-data-engineering-and-less12h-scraper-maintenance-sla" target="_blank" rel="noopener noreferrer">Hire via Contra</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- HEAD-TO-HEAD VERIFIED CLOUD BENCHMARKS -->
-    <section id="benchmarks" class="section section-border">
+    <section id="directory" class="section section-white">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono">03 / HEAD-TO-HEAD CLOUD VERIFICATION</p>
-            <h2>Verified Live Cloud Benchmarks</h2>
-          </div>
-          <p class="section-desc">
-            Every figure below comes directly from live Apify Cloud verification runs on 256 MB containers with zero proxies against real production websites.
-          </p>
-        </div>
+        <div class="section-kicker">04 / VERIFIED PAGES, PRIVACY &amp; PUBLIC DATASETS</div>
+        <h2>Direct Legal, Ecosystem, and Sample Index</h2>
+        <p class="section-desc">
+          Direct HTTP 200 links to every hosted product policy, verified third-party directory listing, and zero-signup sample CSV extract.
+        </p>
 
-        <div class="bench-grid">
-          <article class="bench-row">
-            <div class="bench-target">
-              <span class="bench-domain mono">stripe.com</span>
-              <span class="bench-actor mono">b2b-website-contact-email-verifier</span>
-            </div>
-            <div class="bench-stats">
-              <div class="bstat"><span class="bstat-val mono num accent-emerald">6</span><span class="bstat-lbl">Socials (sameAs)</span></div>
-              <div class="bstat"><span class="bstat-val mono num">28</span><span class="bstat-lbl">Tech Stack Tools</span></div>
-              <div class="bstat"><span class="bstat-val mono num accent-emerald">2.5×</span><span class="bstat-lbl">Faster &amp; Less RAM</span></div>
-            </div>
-            <p class="bench-note">Extracted via pure async HTML + HTTP headers + SPF SaaS includes without launching Chromium.</p>
-          </article>
-
-          <article class="bench-row">
-            <div class="bench-target">
-              <span class="bench-domain mono">linear.app</span>
-              <span class="bench-actor mono">b2b-website-contact-email-verifier</span>
-            </div>
-            <div class="bench-stats">
-              <div class="bstat"><span class="bstat-val mono num accent-emerald">8</span><span class="bstat-lbl">Execs Extracted</span></div>
-              <div class="bstat"><span class="bstat-val mono num">33</span><span class="bstat-lbl">Tech Stack Tools</span></div>
-              <div class="bstat"><span class="bstat-val mono num">A-F</span><span class="bstat-lbl">Live DNS MX/DMARC</span></div>
-            </div>
-            <p class="bench-note">Parsed structured <code>peopleFound[]</code> decision-makers from <code>/team</code> and JSON-LD alongside live DNS verification.</p>
-          </article>
-
-          <article class="bench-row">
-            <div class="bench-target">
-              <span class="bench-domain mono">allbirds.com</span>
-              <span class="bench-actor mono">shopify-store-catalog-intelligence</span>
-            </div>
-            <div class="bench-stats">
-              <div class="bstat"><span class="bstat-val mono num accent-emerald">Plus</span><span class="bstat-lbl">Shopify Plus Verified</span></div>
-              <div class="bstat"><span class="bstat-val mono num">309</span><span class="bstat-lbl">Sitemap SKUs</span></div>
-              <div class="bstat"><span class="bstat-val mono num">62</span><span class="bstat-lbl">App Signatures</span></div>
-            </div>
-            <p class="bench-note">Dual-surface homepage + sample <code>/products/{handle}</code> scan with full <code>productVariants[]</code>, images &amp; stock flags.</p>
-          </article>
-
-          <article class="bench-row">
-            <div class="bench-target">
-              <span class="bench-domain mono">news.crunchbase.com</span>
-              <span class="bench-actor mono">google-news-rss-markdown-feed</span>
-            </div>
-            <div class="bench-stats">
-              <div class="bstat"><span class="bstat-val mono num accent-emerald">4,367c</span><span class="bstat-lbl">Clean Markdown</span></div>
-              <div class="bstat"><span class="bstat-val mono num">$0</span><span class="bstat-lbl">URL Decode Fee</span></div>
-              <div class="bstat"><span class="bstat-val mono num">RAG</span><span class="bstat-lbl">Pre-Split Chunks</span></div>
-            </div>
-            <p class="bench-note">Resolved Google News redirect link at $0 fee and extracted clean HTTP/2 body Markdown ready for vector stores.</p>
-          </article>
-
-          <article class="bench-row">
-            <div class="bench-target">
-              <span class="bench-domain mono">salesforce.com</span>
-              <span class="bench-actor mono">unified-ats-jobs-hiring-leads</span>
-            </div>
-            <div class="bench-stats">
-              <div class="bstat"><span class="bstat-val mono num accent-emerald">CXS</span><span class="bstat-lbl">Workday Live API</span></div>
-              <div class="bstat"><span class="bstat-val mono num">$0</span><span class="bstat-lbl">Proxy Cost</span></div>
-              <div class="bstat"><span class="bstat-val mono num">12</span><span class="bstat-lbl">ATS Platforms</span></div>
-            </div>
-            <p class="bench-note">Pulled live Salesforce Workday CXS roles with <code>hiringSurgeScore</code> and <code>executive_hire</code> tags directly over JSON.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1-CLICK INTEGRATION SWITCHER -->
-    <section id="integrations" class="section section-border">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono">04 / ZERO-INFRASTRUCTURE CONNECTORS</p>
-            <h2>1-Click Integration Switcher</h2>
-          </div>
-          <p class="section-desc">
-            No local runtime, no custom proxy pool, no Docker daemon required. Copy the exact recipe for your stack or pull the full templates directly from the repo.
-          </p>
-        </div>
-
-        <!-- LIVE APIFY STANDBY MODE (<1s INSTANT REST API) -->
-        <div id="standby" class="standby-panel" aria-label="Live Apify Standby Mode Instant REST API">
-          <div class="standby-head">
-            <div class="standby-title-group">
-              <span class="badge badge-live mono">STANDBY MODE LIVE · &lt;1s REST API</span>
-              <h3>Instant HTTP Endpoints for #9 (Contacts &amp; MX) &amp; #11 (12-ATS Jobs)</h3>
-            </div>
-            <span class="mono ledger-meta">59 to 74 MB avg RAM · Zero Cold-Start Queue · Direct GET JSON</span>
-          </div>
-          <div class="standby-grid">
-            <div class="standby-cell">
-              <div class="standby-cell-top">
-                <div>
-                  <div class="standby-cell-label mono">#9 B2B Contacts &amp; DNS MX (/verify)</div>
-                  <div class="standby-cell-meta mono">59 to 74 MB avg RAM · $1.20/1k · $0 dead domains</div>
-                </div>
-                <button type="button" class="copy-chip mono" data-copy-target="standby-curl-9">Copy cURL</button>
-              </div>
-              <pre class="standby-code"><code id="standby-curl-9">curl -H "Authorization: Bearer $APIFY_TOKEN" "https://shashwatbindal--b2b-website-contact-email-verifier.apify.actor/verify?url=stripe.com"</code></pre>
-            </div>
-            <div class="standby-cell">
-              <div class="standby-cell-top">
-                <div>
-                  <div class="standby-cell-label mono">#11 12-ATS Jobs &amp; Hiring Leads (/jobs)</div>
-                  <div class="standby-cell-meta mono">59 to 74 MB avg RAM · $1.50/1k · $0 empty boards</div>
-                </div>
-                <button type="button" class="copy-chip mono" data-copy-target="standby-curl-11">Copy cURL</button>
-              </div>
-              <pre class="standby-code"><code id="standby-curl-11">curl -H "Authorization: Bearer $APIFY_TOKEN" "https://shashwatbindal--unified-ats-jobs-hiring-leads.apify.actor/jobs?target=greenhouse:stripe&amp;maxJobs=5"</code></pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="integ-shell">
-          <div class="integ-tabs" role="tablist" aria-label="Integration target">
-            <button type="button" class="integ-tab is-active" role="tab" aria-selected="true" data-integ="mcp">Claude / Cursor MCP</button>
-            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="standby">Standby &lt;1s REST</button>
-            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="n8n">n8n (#25191)</button>
-            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="clay">Clay / HTTP API</button>
-            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="sheets">Google Sheets</button>
-            <button type="button" class="integ-tab" role="tab" aria-selected="false" data-integ="python">Python / cURL</button>
-          </div>
-
-          <div class="n8n-callout" id="n8n-trust-callout" hidden>
-            <span><strong class="accent-emerald mono">OFFICIAL APPROVED N8N TEMPLATE #25191:</strong> Generate MX-Verified B2B Startup Leads with Apify, Google Sheets, HubSpot &amp; Slack.</span>
-            <a
-              class="btn btn-contra btn-sm mono"
-              href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Open Official n8n Template #25191 ↗</a>
-          </div>
-
-          <div class="integ-meta-bar">
-            <span class="mono" id="integ-desc">Drop into .cursor/mcp.json, claude_desktop_config.json, or cline_mcp_settings.json</span>
-            <div class="integ-meta-actions">
-              <a id="integ-repo-link" class="mono table-link" href="https://github.com/shashwat282002/b2b-data-mcp-tools/blob/main/examples/mcp_cursor_config.json" target="_blank" rel="noopener noreferrer">View file on GitHub ↗</a>
-              <button type="button" class="copy-chip mono" data-copy-target="integ-code">Copy snippet</button>
-            </div>
-          </div>
-
-          <pre class="code-body integ-code-body"><code id="integ-code"></code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- CUSTOM PRIVATE DATA PIPELINES & RETAINERS -->
-    <section id="sprints" class="section section-border">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker mono">05 / PRIVATE ENGINEERING &amp; RETAINERS</p>
-            <h2>Custom Private Data Pipelines</h2>
-          </div>
-          <p class="section-desc">
-            Need a proprietary zero-proxy extractor, multi-source Clay/n8n pipeline, or strict upstream breakage SLA? Direct engineering engagement - fixed scope, clean code handoff.
-          </p>
-        </div>
-
-        <div class="tier-grid">
-          <article class="tier-col">
-            <div class="tier-top">
-              <span class="mono tier-tag">FIXED SCOPE · 5 BUSINESS DAYS</span>
-              <div class="tier-price mono num">$750</div>
-              <h3>Custom Private Actor Sprint</h3>
-            </div>
-            <ul class="tier-list">
-              <li>Zero-proxy async Python extractor (<code class="nowrap">&lt; 128 MB</code> RAM)</li>
-              <li>Strict typed input/output schemas + full pytest suite</li>
-              <li>Deployed privately to your Apify account or standalone Docker</li>
-              <li><code class="nowrap">$0</code> dead-record filtering + optional <code class="nowrap">llm_markdown</code> mode</li>
-            </ul>
-            <div class="tier-cta">
-              <a
-                class="btn btn-secondary btn-full contact-mailto"
-                href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues"
-                data-subject="Custom Private Actor Sprint ($750 Fixed)"
-                data-body-key="sprint750"
-              >Book $750 Sprint →</a>
-              <a
-                class="btn btn-contra btn-full"
-                href="https://contra.com/s/NskEeq2W-zero-proxy-b2-b-data-scraper-and-api-pipeline-python-apify"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Hire via Contra (0% Escrow) <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="tier-col tier-col-featured">
-            <div class="tier-top">
-              <span class="mono tier-tag accent-emerald">FIXED SCOPE · 10 BUSINESS DAYS</span>
-              <div class="tier-price mono num">$1,500</div>
-              <h3>Multi-Source Pipeline + Clay / n8n</h3>
-            </div>
-            <ul class="tier-list">
-              <li>Chained discovery + enrichment across 2-4 sources</li>
-              <li>Stateful incremental delta feeds (<code class="nowrap">onlyNewOrChanged</code>)</li>
-              <li>Production Clay HTTP waterfalls, n8n JSONs, or webhook/CRM sync</li>
-              <li>DNS MX/SPF/DMARC gating &amp; deduplicated dataset handoff</li>
-            </ul>
-            <div class="tier-cta">
-              <a
-                class="btn btn-primary btn-full contact-mailto"
-                href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues"
-                data-subject="Multi-Source Pipeline + Clay/n8n Integration ($1,500 Fixed)"
-                data-body-key="pipeline1500"
-              >Scope $1,500 Pipeline →</a>
-              <a
-                class="btn btn-contra btn-full"
-                href="https://contra.com/s/XZ2AN2XP-multi-source-gtm-enrichment-pipeline-clay-n8n-hub-spot"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Hire via Contra (0% Escrow) <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="tier-col">
-            <div class="tier-top">
-              <span class="mono tier-tag">RECURRING SLA · DEDICATED</span>
-              <div class="tier-price mono num">$2,500<span class="price-unit">/mo</span></div>
-              <h3>Managed Data Engineering SLA</h3>
-            </div>
-            <ul class="tier-list">
-              <li><code class="nowrap">&lt; 12h</code> upstream breakage remediation guarantee</li>
-              <li>Unlimited minor schema, filter, and routing tweaks</li>
-              <li>Dedicated private daily canary health monitors</li>
-              <li>Direct async engineering channel &amp; priority builds</li>
-            </ul>
-            <div class="tier-cta">
-              <a
-                class="btn btn-secondary btn-full contact-mailto"
-                href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues"
-                data-subject="Managed Data Engineering SLA ($2,500/mo)"
-                data-body-key="sla2500"
-              >Request $2,500/mo SLA →</a>
-              <a
-                class="btn btn-contra btn-full"
-                href="https://contra.com/s/LORMRR23-managed-b2-b-data-engineering-and-less12h-scraper-maintenance-sla"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Hire via Contra (0% Escrow) <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-
-        <!-- OPEN DATASETS & PROOF LINKS -->
-        <div class="proof-strip">
-          <div class="proof-col">
-            <span class="mono proof-kicker">VERIFIED ECOSYSTEM &amp; REGISTRY LISTINGS</span>
-            <p>10/10 live Actors, 30 published SEO Tasks, <a class="table-link mono" href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">Official Approved n8n Template #25191</a>, <a class="table-link mono" href="https://www.agensi.io/creators/shashwat-bindal" target="_blank" rel="noopener noreferrer">Agensi v2.0.0</a>, <a class="table-link mono" href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Healthy Connector</a>, <a class="table-link mono" href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">mcpservers.org</a>, and <a class="table-link mono" href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Official MCP Registry</a>.</p>
-            <a class="table-link mono" href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">apify.com/shashwatbindal ↗</a>
-          </div>
-          <div class="proof-col">
-            <span class="mono proof-kicker">FREE HUGGINGFACE CC0 DATASETS</span>
-            <ul class="dataset-links mono">
-              <li><a href="https://huggingface.co/datasets/Shashwat2528/us-biotech-phase2-3-clinical-trials-dec2026" target="_blank" rel="noopener noreferrer">US Biotech Phase 2/3 Trials (250 rows) ↗</a></li>
-              <li><a href="https://huggingface.co/datasets/Shashwat2528/us-sec-form-d-startup-raises-dec2026" target="_blank" rel="noopener noreferrer">US SEC Form D Startup Raises (220 rows) ↗</a></li>
-              <li><a href="https://huggingface.co/datasets/Shashwat2528/us-nih-nsf-sbir-deeptech-grants-dec2026" target="_blank" rel="noopener noreferrer">NIH &amp; NSF SBIR Deep-Tech Grants (240 rows) ↗</a></li>
+        <div class="card-grid-3">
+          <div class="dir-card">
+            <h3>Product &amp; Privacy Pages</h3>
+            <ul class="dir-list">
+              <li>
+                <a href="./tierlock-b2b.html">TierLock B2B Product Page</a>
+                <span class="dir-meta">Wix Stores Catalog V1 + V3</span>
+              </li>
+              <li>
+                <a href="./tierlock-b2b-privacy.html">TierLock B2B Privacy Policy</a>
+                <span class="dir-meta">GDPR / CCPA / Wix App Market</span>
+              </li>
+              <li>
+                <a href="./shopxray.html">ShopXRay Extension Page</a>
+                <span class="dir-meta">Chrome &amp; Edge Forensic Inspector</span>
+              </li>
+              <li>
+                <a href="./shopxray-privacy.html">ShopXRay Privacy Policy</a>
+                <span class="dir-meta">Local-Only Execution Disclosure</span>
+              </li>
+              <li>
+                <a href="./pixelpulse-privacy.html">PixelPulse Privacy Policy</a>
+                <span class="dir-meta">Shopify Web Pixels &amp; GDPR Webhooks</span>
+              </li>
+              <li>
+                <a href="./sprintcap-privacy.html">SprintCap Privacy &amp; Security Policy</a>
+                <span class="dir-meta">Atlassian Forge Zero-Egress</span>
+              </li>
             </ul>
           </div>
-          <div class="proof-col">
-            <span class="mono proof-kicker">FREE KAGGLE CC0 DATASETS</span>
-            <ul class="dataset-links mono">
-              <li><a href="https://www.kaggle.com/datasets/shashwatbindal/us-biotech-phase-23-clinical-trials-dec-2026" target="_blank" rel="noopener noreferrer">US Biotech Phase 2/3 Clinical Trials ↗</a></li>
-              <li><a href="https://www.kaggle.com/datasets/shashwatbindal/us-sec-form-d-startup-funding-raises-dec-2026" target="_blank" rel="noopener noreferrer">US SEC Form D Startup Funding Raises ↗</a></li>
-              <li><a href="https://huggingface.co/Shashwat2528" target="_blank" rel="noopener noreferrer">All HuggingFace Releases (@Shashwat2528) ↗</a></li>
+
+          <div class="dir-card">
+            <h3>Verified Registries &amp; Templates</h3>
+            <ul class="dir-list">
+              <li>
+                <a href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">Official Approved n8n Template #25191</a>
+                <span class="dir-meta">MX-Verified B2B Startup Leads</span>
+              </li>
+              <li>
+                <a href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Official MCP Registry (v1.0.0)</a>
+                <span class="dir-meta">io.github.shashwat282002/b2b-data-mcp-tools</span>
+              </li>
+              <li>
+                <a href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Healthy MCP Connector</a>
+                <span class="dir-meta">Remote Streamable-HTTP Listing</span>
+              </li>
+              <li>
+                <a href="https://www.agensi.io/creators/shashwat-bindal" target="_blank" rel="noopener noreferrer">Agensi Creator Profile (v2.0.0)</a>
+                <span class="dir-meta">Portable Claude Code SKILL.md</span>
+              </li>
+              <li>
+                <a href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">mcpservers.org Directory</a>
+                <span class="dir-meta">Public MCP Server Entry</span>
+              </li>
+              <li>
+                <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub Source Repository</a>
+                <span class="dir-meta">MIT Connectors, Blueprints &amp; OpenAPI</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dir-card">
+            <h3>Zero-Signup CSVs &amp; CC0 Datasets</h3>
+            <ul class="dir-list">
+              <li>
+                <a href="./samples/sec_form_d_dec2026_sample.csv" download="sec_form_d_dec2026_sample.csv">SEC Form D Sample (25 Rows CSV)</a>
+                <span class="dir-meta">Direct download, 0 signup</span>
+              </li>
+              <li>
+                <a href="./samples/ats_hiring_surge_dec2026_sample.csv" download="ats_hiring_surge_dec2026_sample.csv">12-ATS Hiring Surges (25 Rows CSV)</a>
+                <span class="dir-meta">Direct download, 0 signup</span>
+              </li>
+              <li>
+                <a href="./samples/biotech_phase2_3_trials_sample.csv" download="biotech_phase2_3_trials_sample.csv">ClinicalTrials Phase 2/3 (25 Rows CSV)</a>
+                <span class="dir-meta">Direct download, 0 signup</span>
+              </li>
+              <li>
+                <a href="https://huggingface.co/datasets/Shashwat2528/us-sec-form-d-startup-raises-dec2026" target="_blank" rel="noopener noreferrer">HuggingFace: SEC Form D Raises</a>
+                <span class="dir-meta">CC0 Public Release (220 rows)</span>
+              </li>
+              <li>
+                <a href="https://huggingface.co/datasets/Shashwat2528/us-biotech-phase2-3-clinical-trials-dec2026" target="_blank" rel="noopener noreferrer">HuggingFace: Biotech Phase 2/3 Trials</a>
+                <span class="dir-meta">CC0 Public Release (250 rows)</span>
+              </li>
+              <li>
+                <a href="https://www.kaggle.com/shashwatbindal" target="_blank" rel="noopener noreferrer">Kaggle Public Datasets</a>
+                <span class="dir-meta">kaggle.com/shashwatbindal</span>
+              </li>
             </ul>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <footer class="footer">
+        <span class="mono">SHASHWAT BINDAL | PRODUCT, MCP TOOLS &amp; FIXED-SCOPE SERVICES HUB</span>
+        <div class="footer-links">
+          <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Apify Store</a>
+          <a href="mailto:shashwat.bindal2002@gmail.com">Support (shashwat.bindal2002@gmail.com)</a>
+        </div>
+      </footer>
+    </div>
   </main>
 
-  <footer class="site-footer" role="contentinfo">
-    <div class="container footer-inner">
-      <div class="footer-left mono">
-        <span>shashwat282002/b2b-data-mcp-tools</span>
-        <span class="sep">·</span>
-        <span>MIT License (Connectors &amp; Wrappers)</span>
-      </div>
-      <div class="footer-links mono">
-        <a href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">Apify Store</a>
-        <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">n8n Template #25191</a>
-        <a href="https://www.agensi.io/creators/shashwat-bindal" target="_blank" rel="noopener noreferrer">Agensi</a>
-        <a href="https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">MCP Registry</a>
-        <a href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Connector</a>
-        <a href="https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">mcpservers.org</a>
-        <a href="https://huggingface.co/Shashwat2528" target="_blank" rel="noopener noreferrer">HuggingFace</a>
-        <a href="https://www.kaggle.com/shashwatbindal" target="_blank" rel="noopener noreferrer">Kaggle</a>
-        <a
-          class="contact-mailto"
-          id="footer-email-link"
-          href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues"
-          data-subject="Inquiry - Zero-Proxy B2B Data Pipelines"
-          data-body-key="general"
-        >Direct Email</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="app.js" defer></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-mcp-btn");
+      if (!btn) return;
+      var mcpUrl = "https://mcp.apify.com/?tools=fetch-actor-details,shashwatbindal/b2b-website-contact-email-verifier,shashwatbindal/unified-ats-jobs-hiring-leads,shashwatbindal/shopify-store-catalog-intelligence,shashwatbindal/google-news-rss-markdown-feed,shashwatbindal/app-store-play-store-reviews";
+      btn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mcpUrl).then(function () {
+            btn.textContent = "Copied MCP URL";
+            setTimeout(function () { btn.textContent = "Copy MCP URL"; }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
