@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - PixelPulse Shopify App</title>
+  <meta name="description" content="Privacy policy and GDPR/CCPA/CIPA compliance disclosure for PixelPulse: Pixel, CIPA & ADA Shopify App. Zero shopper PII stored, strict Web Pixel consent gating, mandatory Shopify GDPR webhooks." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='4' fill='%23008060'/%3E%3Cpath d='M5 13h3.2l2-5 3.2 8.5 2.1-3.5H19' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0B0E11;
+      --bg-panel: #14181F;
+      --bg-recess: #0F1318;
+      --border-hairline: #262C36;
+      --border-strong: #394250;
+      --text-primary: #E6EDF3;
+      --text-secondary: #9BA7B4;
+      --text-muted: #6E7A88;
+      --pass: #10B981;
+      --pass-bg: rgba(16, 185, 129, 0.11);
+      --brand: #008060;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--text-primary); text-decoration: none; }
+    a:hover { color: var(--pass); }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-panel);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+    }
+
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--pass);
+      background: var(--pass-bg);
+      border: 1px solid var(--pass);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--pass);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 740px;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .meta-strip strong { color: var(--text-primary); font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pass);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .policy-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .policy-section h2 {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .policy-section p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .policy-list li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1px;
+      background: var(--pass);
+    }
+
+    .policy-list strong { color: var(--text-primary); font-weight: 600; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 5px;
+      color: var(--text-primary);
+    }
+
+    .disclosure-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .disclosure-table th,
+    .disclosure-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    .disclosure-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-recess);
+    }
+
+    .disclosure-table td { color: var(--text-secondary); }
+    .disclosure-table td.status-pass {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--pass);
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .policy-section { padding: 20px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./pixelpulse-privacy.html" aria-label="PixelPulse Privacy Policy">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#008060" />
+          <path d="M5 13h3.2l2-5 3.2 8.5 2.1-3.5H19" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">PIXELPULSE</span>
+        <span class="brand-ver">SHOPIFY APP</span>
+      </a>
+      <nav class="nav-links" aria-label="PixelPulse Navigation">
+        <a href="./pixelpulse-privacy.html" class="active">Privacy Policy</a>
+        <a href="mailto:shashwat.bindal2002@gmail.com">Support</a>
+        <a href="./">Product Suite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">SHOPIFY APP STORE GDPR, CCPA &amp; CA CIPA 631 PRIVACY POLICY</div>
+    <h1>Privacy Policy for PixelPulse: Pixel, CIPA &amp; ADA</h1>
+    <p class="subtitle">
+      PixelPulse is an embedded Shopify application built on Shopify App Bridge v4, Shopify Web Pixels (strict sandbox), and the Shopify Customer Privacy API. We store zero shopper personally identifiable information (PII) and enforce strict pre-consent event gating across GDPR, CCPA/CPRA, and California CIPA 631 regions.
+    </p>
+
+    <div class="meta-strip">
+      <span><strong>App Name:</strong> PixelPulse: Pixel, CIPA &amp; ADA</span>
+      <span><strong>API Version:</strong> Shopify Admin API 2026-01</span>
+      <span><strong>Effective Date:</strong> December 16, 2026</span>
+      <span><strong>Support:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a></span>
+    </div>
+
+    <div class="kpi-grid" aria-label="Privacy guarantees">
+      <div class="kpi-card">
+        <div class="kpi-label">Shopper PII Stored</div>
+        <div class="kpi-value">0 BYTES</div>
+        <div class="kpi-sub">No names, emails, or IPs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Web Pixel Sandbox</div>
+        <div class="kpi-value">STRICT</div>
+        <div class="kpi-sub">Customer Privacy API gated</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">GDPR Webhooks</div>
+        <div class="kpi-value">3 / 3 LIVE</div>
+        <div class="kpi-sub">Timing-safe HMAC-SHA256</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Order / PII Scopes</div>
+        <div class="kpi-value">NONE</div>
+        <div class="kpi-sub">Least-privilege OAuth only</div>
+      </div>
+    </div>
+
+    <section class="policy-section">
+      <h2>1. Data We Process (Strictly Minimal Merchant Configuration)</h2>
+      <p>
+        When a merchant installs PixelPulse from the Shopify App Store, we process only the minimum technical metadata required to operate the embedded storefront auditor, Strict Web Pixel configuration, and Shopify Billing subscription state:
+      </p>
+      <ul class="policy-list">
+        <li>
+          <strong>Shop Identifier:</strong> The merchant's <code>*.myshopify.com</code> domain and active Shopify App Bridge v4 session token validation state.
+        </li>
+        <li>
+          <strong>Merchant Pixel Configuration:</strong> Optional merchant-entered measurement IDs (GA4 Measurement ID, Meta Pixel ID, TikTok Pixel ID) and CA CIPA 631 strict consent firewall toggles.
+        </li>
+        <li>
+          <strong>Storefront Technical Diagnostics:</strong> On-demand public storefront HTML structural audit results (Web Pixel readiness score, legacy <code>asyncLoad</code> script checks, and WCAG 2.1 AA Liquid template diff suggestions).
+        </li>
+        <li>
+          <strong>Shopify Billing Status:</strong> Subscription plan tier and confirmation state managed natively through the Shopify Billing API (<code>appSubscriptionCreate</code>). We never collect or store credit card numbers or merchant payment credentials.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>2. Zero Shopper PII Storage &amp; Strict Web Pixel Consent Gating</h2>
+      <ul class="policy-list">
+        <li>
+          <strong>Zero Shopper PII Stored:</strong> PixelPulse does not request <code>read_customers</code> or <code>read_orders</code> scopes and never stores shopper names, email addresses, phone numbers, billing or shipping addresses, payment data, or raw IP addresses.
+        </li>
+        <li>
+          <strong>Strict Web Pixel Sandbox:</strong> Our Web Pixel extension runs in Shopify's <code>runtime_context = "strict"</code> sandbox and declares explicit Shopify Customer Privacy metadata (<code>analytics = true</code>, <code>marketing = true</code>, <code>preferences = false</code>, <code>sale_of_data = "enabled"</code>).
+        </li>
+        <li>
+          <strong>Pre-Consent Firewall (GDPR, CCPA/CPRA &amp; CA CIPA 631):</strong> Analytics and marketing customer events (<code>page_viewed</code>, <code>product_viewed</code>, <code>product_added_to_cart</code>, <code>checkout_started</code>, <code>checkout_completed</code>) are strictly blocked whenever the Shopify Customer Privacy API signals denied consent or an active Global Privacy Control / Do-Not-Sell opt-out.
+        </li>
+        <li>
+          <strong>Zero Sale or Brokerage of Data:</strong> We never sell, rent, lease, or share merchant or shopper data with third-party data brokers or advertising networks.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>3. Least-Privilege Shopify OAuth Scopes</h2>
+      <p>
+        PixelPulse requests strictly minimal Shopify Admin API scopes and zero protected customer PII scopes:
+      </p>
+      <table class="disclosure-table">
+        <thead>
+          <tr>
+            <th>OAuth Scope</th>
+            <th>Strict Purpose</th>
+            <th>Shopper PII Accessed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">read_pixels, write_pixels</td>
+            <td>Deploy and update the merchant's Strict Web Pixel configuration inside Shopify Customer Events.</td>
+            <td class="status-pass">NONE</td>
+          </tr>
+          <tr>
+            <td class="mono">read_customer_events</td>
+            <td>Inspect active Customer Events status and verify post-August 2026 Additional Scripts migration readiness.</td>
+            <td class="status-pass">NONE</td>
+          </tr>
+          <tr>
+            <td class="mono">read_themes</td>
+            <td>Inspect Liquid theme structure to generate copy-ready WCAG 2.1 AA accessibility diffs with zero storefront JS overlay bloat.</td>
+            <td class="status-pass">NONE</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-section">
+      <h2>4. Mandatory Shopify GDPR Compliance Webhooks</h2>
+      <p>
+        PixelPulse implements all three mandatory Shopify privacy compliance webhooks plus the app uninstall lifecycle webhook at <code>/webhooks</code>. Every webhook payload is verified against raw unmodified HTTP request bytes using timing-safe HMAC-SHA256 (<code>crypto.timingSafeEqual</code>):
+      </p>
+      <table class="disclosure-table">
+        <thead>
+          <tr>
+            <th>Shopify Webhook Topic</th>
+            <th>Automated Action Executed</th>
+            <th>Verification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">customers/data_request</td>
+            <td>Acknowledges receipt and confirms zero shopper PII is stored by PixelPulse for the referenced customer record.</td>
+            <td class="status-pass">HMAC-SHA256</td>
+          </tr>
+          <tr>
+            <td class="mono">customers/redact</td>
+            <td>Acknowledges receipt and confirms no customer PII exists to erase; logs deterministic redaction receipt.</td>
+            <td class="status-pass">HMAC-SHA256</td>
+          </tr>
+          <tr>
+            <td class="mono">shop/redact</td>
+            <td>Permanently purges all stored shop configuration, pixel settings, cached diagnostics, and session metadata within 48 hours of app uninstall.</td>
+            <td class="status-pass">HMAC-SHA256</td>
+          </tr>
+          <tr>
+            <td class="mono">app/uninstalled</td>
+            <td>Immediately revokes active session state and removes merchant configuration upon uninstall from Shopify Admin.</td>
+            <td class="status-pass">HMAC-SHA256</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-section">
+      <h2>5. Security Controls &amp; Embedded Frame Protection</h2>
+      <ul class="policy-list">
+        <li>
+          <strong>App Bridge v4 Session JWTs:</strong> All authenticated <code>/api/*</code> endpoints validate short-lived Shopify HS256 JWT session tokens (signature, issuer, audience, expiration, and <code>*.myshopify.com</code> destination match).
+        </li>
+        <li>
+          <strong>Clickjacking &amp; Frame Isolation:</strong> Every HTML response sets strict <code>Content-Security-Policy: frame-ancestors https://{shop} https://admin.shopify.com;</code> headers.
+        </li>
+        <li>
+          <strong>SSRF Hardening:</strong> Live storefront audits enforce strict HTTPS public-host validation and block loopback, link-local, and RFC 1918 private network ranges.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>6. Data Retention, Merchant Rights &amp; Support Contact</h2>
+      <p>
+        Merchant configuration is retained only while PixelPulse remains actively installed on the Shopify store. Uninstalling the app immediately triggers cleanup via <code>app/uninstalled</code> and final erasure via <code>shop/redact</code>.
+      </p>
+      <p>
+        Merchants and shoppers may exercise GDPR, CCPA/CPRA, or data deletion rights or request technical support at any time by contacting:
+      </p>
+      <ul class="policy-list">
+        <li><strong>Support &amp; Privacy Email:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a> (24-hour response SLA for privacy requests)</li>
+        <li><strong>Technical Documentation &amp; Issue Tracker:</strong> <a href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues" target="_blank" rel="noopener noreferrer">github.com/shashwat282002/b2b-data-mcp-tools/issues</a></li>
+      </ul>
+      <p style="margin-top: 12px;">
+        <em>Compliance Scope Notice:</em> PixelPulse provides technical auditing, Shopify Customer Privacy API consent gating, and native Liquid WCAG 2.1 AA remediation diffs. PixelPulse does not provide legal advice or guarantee immunity from regulatory or civil claims.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">PIXELPULSE | SHOPIFY WEB PIXEL, CIPA &amp; LIQUID ADA</span>
+      <div class="footer-links">
+        <a href="./pixelpulse-privacy.html">Privacy Policy</a>
+        <a href="mailto:shashwat.bindal2002@gmail.com">Support</a>
+        <a href="./sprintcap-privacy.html">SprintCap Privacy</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

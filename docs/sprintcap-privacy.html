@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Security Policy - SprintCap for Jira Cloud</title>
+  <meta name="description" content="Runs on Atlassian zero-egress privacy and security policy for SprintCap: Native Sprint Capacity & Overload Radar for Jira Cloud. 100% hosted on Atlassian Forge, strictly read-only Jira scopes, zero external servers." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='4' fill='%230052CC'/%3E%3Cpath d='M6.5 16.5A6.5 6.5 0 0 1 17.5 16.5' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M12 16L15.8 11.2' stroke='%2336B37E' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16' r='1.75' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0B0E11;
+      --bg-panel: #14181F;
+      --bg-recess: #0F1318;
+      --border-hairline: #262C36;
+      --border-strong: #394250;
+      --text-primary: #E6EDF3;
+      --text-secondary: #9BA7B4;
+      --text-muted: #6E7A88;
+      --pass: #36B37E;
+      --pass-bg: rgba(54, 179, 126, 0.12);
+      --brand: #0052CC;
+      --brand-light: #4C9AFF;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--text-primary); text-decoration: none; }
+    a:hover { color: var(--brand-light); }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-panel);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+    }
+
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--pass);
+      background: var(--pass-bg);
+      border: 1px solid var(--pass);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a { color: var(--text-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 740px;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 14px 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+    }
+
+    .meta-strip strong { color: var(--text-primary); font-weight: 600; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .kpi-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pass);
+      line-height: 1.2;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .policy-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .policy-section h2 {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .policy-section p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .policy-section p:last-child { margin-bottom: 0; }
+
+    .policy-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .policy-list li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--text-secondary);
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1px;
+      background: var(--pass);
+    }
+
+    .policy-list strong { color: var(--text-primary); font-weight: 600; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: var(--bg-recess);
+      border: 1px solid var(--border-hairline);
+      padding: 1px 5px;
+      color: var(--text-primary);
+    }
+
+    .disclosure-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .disclosure-table th,
+    .disclosure-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+
+    .disclosure-table th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-recess);
+    }
+
+    .disclosure-table td { color: var(--text-secondary); }
+    .disclosure-table td.status-pass {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--pass);
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--text-secondary); }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .policy-section { padding: 20px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./sprintcap-privacy.html" aria-label="SprintCap Privacy and Security Policy">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="#0052CC" />
+          <path d="M6.5 16.5A6.5 6.5 0 0 1 17.5 16.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+          <path d="M12 16L15.8 11.2" stroke="#36B37E" stroke-width="2" stroke-linecap="round" />
+          <circle cx="12" cy="16" r="1.75" fill="#FFFFFF" />
+          <rect x="6.5" y="18.2" width="11" height="1.6" rx="0.8" fill="#DEEBFF" />
+        </svg>
+        <span class="brand-name">SPRINTCAP</span>
+        <span class="brand-ver">RUNS ON ATLASSIAN</span>
+      </a>
+      <nav class="nav-links" aria-label="SprintCap Navigation">
+        <a href="./sprintcap-privacy.html" class="active">Privacy &amp; Security</a>
+        <a href="mailto:shashwat.bindal2002@gmail.com">Support</a>
+        <a href="./">Product Suite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="kicker">ATLASSIAN MARKETPLACE RUNS ON ATLASSIAN ZERO-EGRESS POLICY</div>
+    <h1>Privacy &amp; Security Policy for SprintCap</h1>
+    <p class="subtitle">
+      SprintCap (Native Sprint Capacity &amp; Overload Radar for Jira Cloud) is built 100% on Atlassian Forge. Zero external servers are hosted, zero Jira issue data ever leaves Atlassian Cloud, and strictly read-only Jira OAuth 2.0 scopes are requested.
+    </p>
+
+    <div class="meta-strip">
+      <span><strong>App Name:</strong> SprintCap - Native Sprint Capacity &amp; Overload Radar</span>
+      <span><strong>Platform:</strong> Atlassian Forge (nodejs22.x + Native UI Kit 2)</span>
+      <span><strong>Effective Date:</strong> December 16, 2026</span>
+      <span><strong>Support:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a></span>
+    </div>
+
+    <div class="kpi-grid" aria-label="Security guarantees">
+      <div class="kpi-card">
+        <div class="kpi-label">Data Egress</div>
+        <div class="kpi-value">0 BYTES</div>
+        <div class="kpi-sub">Zero external endpoints</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hosting Boundary</div>
+        <div class="kpi-value">100% FORGE</div>
+        <div class="kpi-sub">Runs on Atlassian Cloud</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Jira Write Scopes</div>
+        <div class="kpi-value">ZERO</div>
+        <div class="kpi-sub">Strictly read-only access</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Storage Layer</div>
+        <div class="kpi-value">FORGE KVS</div>
+        <div class="kpi-sub">Pinned to site residency</div>
+      </div>
+    </div>
+
+    <section class="policy-section">
+      <h2>1. Zero-Egress Runs on Atlassian Architecture</h2>
+      <p>
+        SprintCap executes entirely inside Atlassian's managed Forge runtime (<code>nodejs22.x</code>) and renders natively via Atlassian UI Kit 2 (<code>render: native</code>). We do not operate any external backend servers, third-party databases, or external analytics collectors.
+      </p>
+      <ul class="policy-list">
+        <li>
+          <strong>Zero External Network Permissions:</strong> SprintCap's Forge <code>manifest.yml</code> declares zero <code>permissions.external</code>, zero <code>fetch.backend</code>, zero <code>fetch.frontend</code>, and zero <code>remotes</code>. Atlassian's platform enforces zero data egress at the runtime boundary.
+        </li>
+        <li>
+          <strong>Zero Third-Party Data Transfers:</strong> No Jira issues, sprint metadata, user display names, story points, or capacity plans are transmitted to any third party, sub-processor, or external analytics provider.
+        </li>
+        <li>
+          <strong>Automatic Atlassian Data Residency:</strong> All application configuration is stored strictly inside Atlassian-managed Forge Key-Value Storage (<code>storage:app</code>), automatically honoring your Jira Cloud site's pinned Atlassian Data Residency realm.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>2. Strictly Minimal Read-Only Jira OAuth 2.0 Scopes</h2>
+      <p>
+        SprintCap never modifies, creates, or deletes Jira issues, sprints, boards, or users. Every Jira scope declared in <code>manifest.yml</code> is strictly read-only:
+      </p>
+      <table class="disclosure-table">
+        <thead>
+          <tr>
+            <th>Forge OAuth Scope</th>
+            <th>Strict Purpose</th>
+            <th>External Egress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">read:jira-work, read:issue-details:jira, read:jql:jira</td>
+            <td>Read sprint issue story points, original time estimates, statuses, and assignee account IDs to compute live sprint utilization.</td>
+            <td class="status-pass">NONE (0 BYTES)</td>
+          </tr>
+          <tr>
+            <td class="mono">read:board-scope:jira-software, read:sprint:jira-software</td>
+            <td>List active and future Scrum sprints and sprint date windows for capacity math.</td>
+            <td class="status-pass">NONE (0 BYTES)</td>
+          </tr>
+          <tr>
+            <td class="mono">read:project:jira, read:jira-user</td>
+            <td>Resolve project context and display teammate names in the Capacity Radar and Issue Panel overload badge.</td>
+            <td class="status-pass">NONE (0 BYTES)</td>
+          </tr>
+          <tr>
+            <td class="mono">storage:app</td>
+            <td>Persist per-project sprint configuration (team holidays, teammate PTO day counts, focus factor, hours/point) exclusively in Atlassian Forge Key-Value Storage.</td>
+            <td class="status-pass">FORGE KVS ONLY</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="policy-section">
+      <h2>3. Data Stored Inside Atlassian Forge KVS</h2>
+      <p>
+        SprintCap does not duplicate Jira issue descriptions, comments, attachments, or user emails into storage. Only lightweight team planning parameters are saved in your site's isolated Forge Key-Value Storage namespace:
+      </p>
+      <ul class="policy-list">
+        <li><strong>Planning Parameters:</strong> Team holiday dates, default sprint focus factor (e.g., 80%), working hours per day, hours per story point, and preferred unit (Story Points or Hours).</li>
+        <li><strong>Teammate PTO Counts:</strong> Numeric PTO day counts keyed strictly by Jira <code>accountId</code> inside Forge KVS so real available sprint capacity can be calculated.</li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>4. Application Security &amp; Injection Defenses</h2>
+      <ul class="policy-list">
+        <li>
+          <strong>Native UI Kit 2 Rendering:</strong> All frontend views (<code>jira:projectPage</code> and <code>jira:issuePanel</code>) render natively through Atlassian's sandboxed UI Kit 2 reconciler with zero raw HTML injection or untrusted Custom UI iframes.
+        </li>
+        <li>
+          <strong>CSV Formula Injection Hardening:</strong> Sprint capacity snapshot exports sanitize leading formula characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) in accordance with RFC-4180 spreadsheet safety standards.
+        </li>
+        <li>
+          <strong>Atlassian Marketplace Licensing:</strong> Paid licensing (Free forever for up to 10 Jira users; paid via Atlassian above 10 users) is validated natively through Forge's built-in license context with zero external billing calls.
+        </li>
+      </ul>
+    </section>
+
+    <section class="policy-section">
+      <h2>5. Data Retention, Deletion &amp; Support Contact</h2>
+      <p>
+        SprintCap configuration persists inside Atlassian Forge KVS only while the app is installed on your Jira Cloud site. Uninstalling SprintCap from Jira Cloud triggers Atlassian's automated Forge Storage lifecycle purge. No backup copies exist outside Atlassian Cloud.
+      </p>
+      <p>
+        For enterprise security questionnaires, GDPR/CCPA inquiries, or product support, contact:
+      </p>
+      <ul class="policy-list">
+        <li><strong>Security &amp; Support Email:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a> (24-hour response SLA)</li>
+        <li><strong>Issue Tracker &amp; Security Disclosures:</strong> <a href="https://github.com/shashwat282002/b2b-data-mcp-tools/issues" target="_blank" rel="noopener noreferrer">github.com/shashwat282002/b2b-data-mcp-tools/issues</a></li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">SPRINTCAP | 100% RUNS ON ATLASSIAN FORGE ZERO-EGRESS</span>
+      <div class="footer-links">
+        <a href="./sprintcap-privacy.html">Privacy &amp; Security</a>
+        <a href="mailto:shashwat.bindal2002@gmail.com">Support</a>
+        <a href="./pixelpulse-privacy.html">PixelPulse Privacy</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
