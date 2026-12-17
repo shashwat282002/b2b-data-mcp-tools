@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shashwat Bindal | Commerce Apps, 10 Apify MCP Actors &amp; Fixed-Price Services</title>
-  <meta name="description" content="Live developer and product portfolio hub indexing TierLock B2B (Wix Stores), ShopXRay (Chrome/Edge), PixelPulse (Shopify), SprintCap (Jira Forge), 10 live zero-proxy Apify MCP Actors, and fixed-price Contra services." />
+  <meta name="description" content="Live developer and product portfolio hub indexing TierLock: Volume Discounts, Wholesale &amp; MOQ (Wix Stores), ShopXRay (Chrome/Edge), PixelPulse (Shopify), SprintCap (Jira Forge), 10 live zero-proxy Apify MCP Actors, and fixed-price Contra services." />
   <meta property="og:title" content="Shashwat Bindal | Commerce Apps, Apify MCP Actors &amp; Fixed-Price Services" />
   <meta property="og:description" content="4 flagship apps and extensions, 10 live zero-proxy Apify Actors with Standby REST and MCP support, and fixed-price productized Contra services." />
   <meta property="og:type" content="website" />
@@ -112,14 +112,23 @@
       align-items: start;
     }
 
+    .hero-grid > *,
+    .card-grid-2 > *,
+    .card-grid-3 > *,
+    .ledger-meta > * {
+      min-width: 0;
+    }
+
     .kicker {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
+      max-width: 100%;
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
+      line-height: 1.4;
       text-transform: uppercase;
       color: #1D4ED8;
       background: #EFF6FF;
@@ -129,9 +138,15 @@
       margin-bottom: 18px;
     }
 
+    .kicker > span:last-child {
+      min-width: 0;
+    }
+
     .kicker-dot {
       width: 6px;
       height: 6px;
+      flex: 0 0 auto;
+      margin-top: 5px;
       background: #047857;
       display: inline-block;
     }
@@ -288,6 +303,14 @@
       font-weight: 700;
       color: #0F172A;
       margin-top: 2px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
     }
 
     .ledger-table {
@@ -508,6 +531,8 @@
 
     .table-wrap {
       overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid #DCE2EA;
       background: #FFFFFF;
       margin-bottom: 28px;
@@ -561,6 +586,7 @@
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       color: #64748B;
+      overflow-wrap: anywhere;
     }
 
     .mcp-bar {
@@ -733,6 +759,7 @@
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       color: #64748B;
+      overflow-wrap: anywhere;
     }
 
     code {
@@ -743,6 +770,7 @@
       padding: 1px 4px;
       color: #0F172A;
       border-radius: 2px;
+      overflow-wrap: anywhere;
     }
 
     .footer {
@@ -769,8 +797,26 @@
       .proof-strip { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
       .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
-      .nav-links { display: none; }
+      .topbar-inner { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 8px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; font-size: 12.5px; }
       h1 { font-size: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 10px 16px; }
+      .hero { padding: 36px 0; }
+      .section { padding: 40px 0; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 23px; }
+      .ledger-head { flex-wrap: wrap; gap: 6px; }
+      .ledger-meta { grid-template-columns: 1fr; }
+      .ledger-meta-cell { border-right: none; border-bottom: 1px solid #E2E8F0; }
+      .ledger-meta-cell:last-child { border-bottom: none; }
+      .check-row { flex-wrap: wrap; }
+      .arch-card, .service-card, .dir-card, .mcp-bar { padding: 18px 16px; }
+      .arch-head { flex-wrap: wrap; }
+      .btn { max-width: 100%; }
     }
   </style>
 </head>
@@ -806,7 +852,7 @@
           </div>
           <h1>Commerce Apps, Zero-Proxy MCP Actors, and Fixed-Price Sprints.</h1>
           <p class="hero-sub">
-            Central index for live Wix Stores, Shopify, Jira Cloud, and Chrome/Edge software, ten deterministic zero-proxy Apify data engines exposed over Streamable-HTTP MCP, and fixed-scope Contra productized services.
+            Central index for live Wix Stores, Shopify, Jira Cloud, and Chrome/Edge software, ten zero-proxy Apify data engines ready for AI agents via MCP, and fixed-scope Contra productized services.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#apps">Browse Flagship Apps</a>
@@ -836,7 +882,7 @@
         <aside class="ledger-card" aria-label="Live storefront index ledger">
           <div class="ledger-head">
             <span>LIVE STOREFRONT &amp; REGISTRY LEDGER</span>
-            <span class="ledger-status">HTTP 200 | LIVE</span>
+            <span class="ledger-status">Live</span>
           </div>
           <div class="ledger-meta">
             <div class="ledger-meta-cell">
@@ -848,6 +894,7 @@
               <div class="meta-v">apify.com/shashwatbindal</div>
             </div>
           </div>
+          <div class="table-scroll">
           <table class="ledger-table">
             <thead>
               <tr>
@@ -879,6 +926,7 @@
               </tr>
             </tbody>
           </table>
+          </div>
           <div class="ledger-checks">
             <div class="check-row">
               <span class="check-k">OFFICIAL N8N TEMPLATE #25191</span>
@@ -912,14 +960,14 @@
                 <span class="arch-num">APP 01 | WIX STORES</span>
                 <span class="pill pill-green">$0 / $19 / $49</span>
               </div>
-              <h3>TierLock B2B</h3>
+              <h3>TierLock: Volume Discounts, Wholesale &amp; MOQ</h3>
               <p>
-                Native Wix Stores wholesale pricing, step-down volume tiers, and MOQ/case-pack cart guard running on official Wix Cloud Serverless SPIs across Catalog V1 and V3 with zero duplicate SKUs.
+                Built natively for Wix Stores to run wholesale pricing, volume discount tiers, and minimum order quantity (MOQ) rules from one product catalog with zero duplicate products.
               </p>
               <ul class="spec-bullets">
-                <li>Customer-tag price locks, cross-variant volume breaks, and post-discount MOV guard</li>
-                <li>Net-30 invoice fees, below-MOQ handling fees, and 100% free storefront styling</li>
-                <li>84/84 edge cases verified across 0d, 2d, and 3d ISO-4217 currencies</li>
+                <li>Customer-tag wholesale pricing, volume breaks, and minimum order value rules</li>
+                <li>Net-30 invoice options, small-order handling fees, and 100% free storefront styling</li>
+                <li>Works on every Wix Store with cent-accurate pricing across 100+ world currencies</li>
               </ul>
             </div>
             <div class="card-actions">
@@ -936,12 +984,12 @@
               </div>
               <h3>ShopXRay</h3>
               <p>
-                Local Chrome and Edge forensic extension detecting 142+ Shopify OS 2.0 apps, live Pixel IDs, 19 consent management platforms, California CIPA Section 631 consent gates, and ADA overlay traps.
+                Private Chrome and Edge extension that scans any Shopify store on-device for 142+ apps, live ad pixel IDs, 19 consent banners, privacy compliance risks, and accessibility overlay traps.
               </p>
               <ul class="spec-bullets">
-                <li>Audits Shopify Plus, OS 2.0 apps, live Meta/Google/TikTok Pixel IDs in browser</li>
-                <li>Flags pre-consent pixel firing and CIPA Section 631 / ADA overlay exposure</li>
-                <li>Zero shopper PII sent to external servers; local browser execution</li>
+                <li>Detects Shopify Plus, storefront apps, and live Meta, Google, and TikTok pixel IDs</li>
+                <li>Flags pre-consent tracking leaks, CIPA privacy risks, and accessibility overlay traps</li>
+                <li>100% private on-device scan with zero shopper data sent to external servers</li>
               </ul>
             </div>
             <div class="card-actions">
@@ -1152,7 +1200,7 @@
 
         <div class="mcp-bar">
           <div class="mcp-bar-copy">
-            <div class="mcp-bar-title">Hosted Streamable-HTTP MCP Server &amp; No-Code Connectors</div>
+            <div class="mcp-bar-title">Hosted MCP Server &amp; No-Code Connectors</div>
             <p class="mcp-bar-text">
               Connect Claude Desktop, Cursor, Windsurf, or Cline directly to <code>https://mcp.apify.com</code>, or import ready-made n8n, Make.com, Google Sheets, Clay, and OpenAPI 3.1 templates from GitHub.
             </p>
@@ -1297,7 +1345,7 @@
         <div class="section-kicker">04 / VERIFIED PAGES, PRIVACY &amp; PUBLIC DATASETS</div>
         <h2>Direct Legal, Ecosystem, and Sample Index</h2>
         <p class="section-desc">
-          Direct HTTP 200 links to every hosted product policy, verified third-party directory listing, and zero-signup sample CSV extract.
+          Direct links to every hosted product policy, verified third-party directory listing, and zero-signup sample CSV extract.
         </p>
 
         <div class="card-grid-3">
@@ -1305,16 +1353,16 @@
             <h3>Product &amp; Privacy Pages</h3>
             <ul class="dir-list">
               <li>
-                <a href="./tierlock-b2b.html">TierLock B2B Product Page</a>
-                <span class="dir-meta">Wix Stores Catalog V1 + V3</span>
+                <a href="./tierlock-b2b.html">TierLock: Volume Discounts, Wholesale &amp; MOQ</a>
+                <span class="dir-meta">Built Natively for Wix Stores</span>
               </li>
               <li>
-                <a href="./tierlock-b2b-privacy.html">TierLock B2B Privacy Policy</a>
+                <a href="./tierlock-b2b-privacy.html">TierLock Privacy Policy</a>
                 <span class="dir-meta">GDPR / CCPA / Wix App Market</span>
               </li>
               <li>
                 <a href="./shopxray.html">ShopXRay Extension Page</a>
-                <span class="dir-meta">Chrome &amp; Edge Forensic Inspector</span>
+                <span class="dir-meta">Chrome &amp; Edge Private Store Audit</span>
               </li>
               <li>
                 <a href="./shopxray-privacy.html">ShopXRay Privacy Policy</a>
@@ -1344,7 +1392,7 @@
               </li>
               <li>
                 <a href="https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Glama Healthy MCP Connector</a>
-                <span class="dir-meta">Remote Streamable-HTTP Listing</span>
+                <span class="dir-meta">Remote MCP Server Listing</span>
               </li>
               <li>
                 <a href="https://www.agensi.io/creators/shashwat-bindal" target="_blank" rel="noopener noreferrer">Agensi Creator Profile (v2.0.0)</a>
@@ -1385,8 +1433,8 @@
                 <span class="dir-meta">CC0 Public Release (250 rows)</span>
               </li>
               <li>
-                <a href="https://www.kaggle.com/shashwatbindal" target="_blank" rel="noopener noreferrer">Kaggle Public Datasets</a>
-                <span class="dir-meta">kaggle.com/shashwatbindal</span>
+                <a href="https://www.kaggle.com/shashwatbindal/datasets" target="_blank" rel="noopener noreferrer">Kaggle Public Datasets (9 CC0)</a>
+                <span class="dir-meta">kaggle.com/shashwatbindal/datasets</span>
               </li>
             </ul>
           </div>
@@ -1411,13 +1459,52 @@
       var btn = document.getElementById("copy-mcp-btn");
       if (!btn) return;
       var mcpUrl = "https://mcp.apify.com/?tools=fetch-actor-details,shashwatbindal/b2b-website-contact-email-verifier,shashwatbindal/unified-ats-jobs-hiring-leads,shashwatbindal/shopify-store-catalog-intelligence,shashwatbindal/google-news-rss-markdown-feed,shashwatbindal/app-store-play-store-reviews";
-      btn.addEventListener("click", function () {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(mcpUrl).then(function () {
-            btn.textContent = "Copied MCP URL";
-            setTimeout(function () { btn.textContent = "Copy MCP URL"; }, 1800);
-          });
+      var defaultLabel = "Copy MCP URL";
+      var resetTimer = null;
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          ta.style.left = "-9999px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (err) {
+          return false;
         }
+      }
+
+      function setTempLabel(label) {
+        btn.textContent = label;
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          btn.textContent = defaultLabel;
+        }, 2000);
+      }
+
+      btn.addEventListener("click", async function () {
+        var copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            await navigator.clipboard.writeText(mcpUrl);
+            copied = true;
+          }
+        } catch (err) {
+          copied = false;
+        }
+        if (!copied) {
+          copied = fallbackCopy(mcpUrl);
+        }
+        setTempLabel(copied ? "Copied!" : "Copy Failed");
       });
     })();
   </script>

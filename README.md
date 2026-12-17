@@ -4,7 +4,7 @@
 
 # Shashwat Bindal: Product Portfolio, B2B Data MCP Tools & Fixed-Price Services
 
-[![Live Storefront Hub](https://img.shields.io/badge/Live%20Hub-GitHub%20Pages%20HTTP%20200-1D4ED8?style=flat-square)](https://shashwat282002.github.io/b2b-data-mcp-tools/)
+[![Live Storefront Hub](https://img.shields.io/badge/Live%20Hub-GitHub%20Pages%20Live-1D4ED8?style=flat-square)](https://shashwat282002.github.io/b2b-data-mcp-tools/)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-v1.0.0%20Verified-047857?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools)
 [![Official Approved n8n Template #25191](https://img.shields.io/badge/Official%20n8n%20Template-%2325191%20Approved-047857?style=flat-square)](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/)
 [![Agensi Creator v2.0.0](https://img.shields.io/badge/Agensi-v2.0.0%20Verified-0F172A?style=flat-square)](https://www.agensi.io/creators/shashwat-bindal)
@@ -15,7 +15,7 @@ Public product index, hosted remote MCP configuration, no-code connectors (Googl
 
 > **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/)
 >
-> **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools)
+> **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools) | [Kaggle Datasets (9 CC0)](https://www.kaggle.com/shashwatbindal/datasets)
 
 ***
 
@@ -23,7 +23,7 @@ Public product index, hosted remote MCP configuration, no-code connectors (Googl
 
 | Product | Platform & Scope | Pricing | Live Product & Privacy Links |
 | :- | :- | :- | :- |
-| **TierLock B2B** | Native Wix Stores wholesale pricing, step-down volume tiers, MOQ/case-pack cart guard, and Net-30 checkout fees across Catalog V1 and V3 | `$0` Free / `$19` Growth / `$49` B2B Pro | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b-privacy.html) |
+| **TierLock: Volume Discounts, Wholesale & MOQ** | Built natively for Wix Stores: wholesale pricing, volume tiers, MOQ/case-pack cart guard, and Net-30 checkout options on every Wix Store | `$0` Free / `$19` Growth / `$49` B2B Pro | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b-privacy.html) |
 | **ShopXRay** | Local Chrome and Edge extension detecting 142+ Shopify OS 2.0 apps, live Pixel IDs, 19 CMPs, CA CIPA Section 631 consent gates, and ADA overlay traps | Free Core / `$9/mo` Pro | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray-privacy.html) |
 | **PixelPulse** | Shopify tracking and Web Pixels compliance monitor with strict consent gating, mandatory GDPR webhooks, and zero shopper PII storage | Shopify App | [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/pixelpulse-privacy.html) |
 | **SprintCap** | Native Jira Cloud sprint capacity planner and overload radar hosted 100% on Atlassian Forge with read-only Jira scopes and zero external servers | Atlassian Forge | [Privacy & Security Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/sprintcap-privacy.html) |
@@ -167,7 +167,7 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 ├── smithery.yaml                                           # Smithery.ai remote HTTP config schema
 ├── docs/
 │   ├── index.html                                          # Live Swiss editorial product & services storefront hub
-│   ├── tierlock-b2b.html                                   # TierLock B2B Wix Stores product page
+│   ├── tierlock-b2b.html                                   # TierLock: Volume Discounts, Wholesale & MOQ product page
 │   ├── tierlock-b2b-privacy.html                           # TierLock B2B privacy policy
 │   ├── shopxray.html                                       # ShopXRay Chrome/Edge extension product page
 │   ├── shopxray-privacy.html                               # ShopXRay privacy policy

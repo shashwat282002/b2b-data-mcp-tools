@@ -3,53 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopXRay v1.1.0 - Shopify Pixel, CIPA &amp; ADA Forensic Inspector</title>
-  <meta name="description" content="Local Chrome extension for Shopify Plus, OS 2.0 apps, live Pixel IDs, 19 CMPs, CA CIPA Section 631 consent gates, and ADA overlay traps. Unlimited Free Core or $9/mo Pro." />
+  <title>ShopXRay | Instant Shopify App, Pixel, Privacy &amp; Accessibility Audit</title>
+  <meta name="description" content="Private Chrome and Edge extension for Shopify stores. Detects 142+ apps, live ad pixel IDs, 19 consent banners, privacy consent risks, and accessibility overlay traps on-device. Unlimited Free Core or $9/mo Pro." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='4' fill='%2314181F' stroke='%23262C36' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%2310B981' stroke-width='1.6'/%3E%3Cline x1='12' y1='3.5' x2='12' y2='7.5' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='12' y1='16.5' x2='12' y2='20.5' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='3.5' y1='12' x2='7.5' y2='12' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='16.5' y1='12' x2='20.5' y2='12' stroke='%2310B981' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23E6EDF3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-base: #0B0E11;
-      --bg-panel: #14181F;
-      --bg-recess: #0F1318;
-      --bg-hover: #1B212B;
-      --border-hairline: #262C36;
-      --border-strong: #394250;
-      --text-primary: #E6EDF3;
-      --text-secondary: #9BA7B4;
-      --text-muted: #6E7A88;
-      --pass: #10B981;
-      --pass-bg: rgba(16, 185, 129, 0.11);
-      --warn: #F59E0B;
-      --warn-bg: rgba(245, 158, 11, 0.11);
-      --fail: #EF4444;
-      --fail-bg: rgba(239, 68, 68, 0.13);
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      background: var(--bg-base);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
+      background: #0B0E11;
+      color: #E6EDF3;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 15px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: var(--text-primary); text-decoration: none; }
-    a:hover { color: var(--pass); }
+    a { color: #E6EDF3; text-decoration: none; }
+    a:hover { color: #10B981; }
 
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-    .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .num { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; text-align: right; }
 
     .topbar {
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-panel);
+      border-bottom: 1px solid #262C36;
+      background: #14181F;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -73,19 +53,19 @@
     }
 
     .brand-name {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.1em;
     }
 
     .brand-ver {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10.5px;
       font-weight: 700;
-      color: var(--pass);
-      background: var(--pass-bg);
-      border: 1px solid var(--pass);
+      color: #10B981;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid #10B981;
       padding: 1px 6px;
       border-radius: 2px;
     }
@@ -97,8 +77,8 @@
       font-size: 13px;
     }
 
-    .nav-links a { color: var(--text-secondary); }
-    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a { color: #9BA7B4; }
+    .nav-links a:hover { color: #E6EDF3; }
 
     .container {
       max-width: 1120px;
@@ -108,7 +88,7 @@
 
     .hero {
       padding: 56px 0 48px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
     }
 
     .hero-grid {
@@ -118,23 +98,39 @@
       align-items: start;
     }
 
+    .hero-grid > *,
+    .pricing-grid > *,
+    .bench-grid > *,
+    .terminal-score-band > *,
+    .term-quad > * {
+      min-width: 0;
+    }
+
     .kicker {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      font-family: var(--font-mono);
+      max-width: 100%;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
+      line-height: 1.4;
       text-transform: uppercase;
-      color: var(--pass);
+      color: #10B981;
       margin-bottom: 14px;
+    }
+
+    .kicker > span:last-child {
+      min-width: 0;
     }
 
     .dot {
       width: 7px;
       height: 7px;
-      background: var(--pass);
+      flex: 0 0 auto;
+      margin-top: 4px;
+      background: #10B981;
       display: inline-block;
     }
 
@@ -148,7 +144,7 @@
 
     .hero-sub {
       font-size: 16px;
-      color: var(--text-secondary);
+      color: #9BA7B4;
       max-width: 580px;
       margin-bottom: 24px;
     }
@@ -166,19 +162,19 @@
       justify-content: center;
       height: 40px;
       padding: 0 18px;
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       border-radius: 2px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid #394250;
       cursor: pointer;
     }
 
     .btn-primary {
-      background: var(--pass);
-      border-color: var(--pass);
+      background: #10B981;
+      border-color: #10B981;
       color: #07120D;
     }
 
@@ -188,99 +184,99 @@
     }
 
     .btn-secondary {
-      background: var(--bg-panel);
-      color: var(--text-primary);
+      background: #14181F;
+      color: #E6EDF3;
     }
 
     .btn-secondary:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
+      background: #1B212B;
+      color: #E6EDF3;
     }
 
     .hero-proof-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-panel);
+      border: 1px solid #262C36;
+      background: #14181F;
     }
 
     .proof-cell {
       padding: 12px 14px;
-      border-right: 1px solid var(--border-hairline);
+      border-right: 1px solid #262C36;
     }
 
     .proof-cell:last-child { border-right: none; }
 
     .proof-val {
-      font-family: var(--font-mono);
-      font-size: 18px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 17px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #E6EDF3;
       line-height: 1.2;
     }
 
     .proof-lbl {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: #6E7A88;
       margin-top: 3px;
     }
 
-    /* Live Terminal Preview Panel */
     .terminal-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
+      background: #14181F;
+      border: 1px solid #394250;
     }
 
     .terminal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       padding: 10px 14px;
-      background: var(--bg-recess);
-      border-bottom: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
+      background: #0F1318;
+      border-bottom: 1px solid #262C36;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
     }
 
-    .terminal-host { color: var(--text-primary); font-weight: 600; }
-    .terminal-ms { color: var(--pass); }
+    .terminal-host { color: #E6EDF3; font-weight: 600; }
+    .terminal-ms { color: #10B981; }
 
     .terminal-score-band {
       display: grid;
       grid-template-columns: 120px 1fr;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
     }
 
     .term-score-box {
       padding: 14px;
-      border-right: 1px solid var(--border-hairline);
+      border-right: 1px solid #262C36;
     }
 
     .term-kicker {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 9.5px;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: #6E7A88;
       text-transform: uppercase;
     }
 
     .term-num {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 30px;
       font-weight: 700;
-      color: var(--fail);
+      color: #EF4444;
       line-height: 1.1;
       margin-top: 4px;
     }
 
     .term-grade {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10px;
       font-weight: 700;
-      color: var(--fail);
+      color: #EF4444;
       margin-top: 4px;
     }
 
@@ -291,15 +287,15 @@
 
     .term-q {
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
+      border-right: 1px solid #262C36;
     }
 
     .term-q:nth-child(2n) { border-right: none; }
     .term-q:nth-child(3), .term-q:nth-child(4) { border-bottom: none; }
 
     .term-q-val {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
       font-weight: 700;
       margin-top: 3px;
@@ -307,12 +303,12 @@
 
     .term-q-sub {
       font-size: 11px;
-      color: var(--text-muted);
+      color: #6E7A88;
     }
 
-    .c-pass { color: var(--pass); }
-    .c-warn { color: var(--warn); }
-    .c-fail { color: var(--fail); }
+    .c-pass { color: #10B981; }
+    .c-warn { color: #F59E0B; }
+    .c-fail { color: #EF4444; }
 
     .term-rows {
       padding: 12px 14px;
@@ -327,26 +323,25 @@
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 7px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
     }
 
     .term-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .term-row dt { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; }
-    .term-row dd { color: var(--text-primary); font-family: var(--font-mono); font-size: 11px; text-align: right; }
+    .term-row dt { color: #6E7A88; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+    .term-row dd { color: #E6EDF3; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; text-align: right; }
 
-    /* Sections */
     .section {
       padding: 52px 0;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
     }
 
     .section-kicker {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--pass);
+      color: #10B981;
       margin-bottom: 8px;
     }
 
@@ -358,16 +353,23 @@
     }
 
     .section-desc {
-      color: var(--text-secondary);
+      color: #9BA7B4;
       max-width: 740px;
       margin-bottom: 24px;
     }
 
-    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
     .table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-panel);
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #262C36;
+      background: #14181F;
     }
 
     table {
@@ -379,51 +381,50 @@
     th, td {
       text-align: left;
       padding: 11px 13px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
       vertical-align: top;
     }
 
     th {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
-      background: var(--bg-recess);
+      color: #6E7A88;
+      background: #0F1318;
       white-space: nowrap;
     }
 
-    td { color: var(--text-secondary); }
+    td { color: #9BA7B4; }
     tr:last-child td { border-bottom: none; }
 
     .col-highlight {
       background: rgba(16, 185, 129, 0.06);
-      color: var(--text-primary);
-      border-left: 1px solid var(--pass);
-      border-right: 1px solid var(--pass);
+      color: #E6EDF3;
+      border-left: 1px solid #10B981;
+      border-right: 1px solid #10B981;
     }
 
     th.col-highlight {
-      color: var(--pass);
+      color: #10B981;
       background: rgba(16, 185, 129, 0.12);
     }
 
     .pill {
       display: inline-block;
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10.5px;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 2px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid #394250;
     }
 
-    .pill-pass { color: var(--pass); background: var(--pass-bg); border-color: var(--pass); }
-    .pill-warn { color: var(--warn); background: var(--warn-bg); border-color: var(--warn); }
-    .pill-fail { color: var(--fail); background: var(--fail-bg); border-color: var(--fail); }
+    .pill-pass { color: #10B981; background: rgba(16, 185, 129, 0.11); border-color: #10B981; }
+    .pill-warn { color: #F59E0B; background: rgba(245, 158, 11, 0.11); border-color: #F59E0B; }
+    .pill-fail { color: #EF4444; background: rgba(239, 68, 68, 0.13); border-color: #EF4444; }
 
-    /* Benchmark KPI strip */
     .bench-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -432,35 +433,34 @@
     }
 
     .bench-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
+      background: #14181F;
+      border: 1px solid #262C36;
       padding: 14px 16px;
     }
 
     .bench-val {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 22px;
       font-weight: 700;
-      color: var(--pass);
+      color: #10B981;
       line-height: 1.15;
     }
 
     .bench-lbl {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: #6E7A88;
       margin-top: 6px;
     }
 
     .bench-sub {
       font-size: 12px;
-      color: var(--text-secondary);
+      color: #9BA7B4;
       margin-top: 3px;
     }
 
-    /* Two-tier pricing grid */
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -468,8 +468,8 @@
     }
 
     .tier-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-hairline);
+      background: #14181F;
+      border: 1px solid #262C36;
       padding: 26px 28px;
       display: flex;
       flex-direction: column;
@@ -477,20 +477,21 @@
     }
 
     .tier-card.tier-pro {
-      border-color: var(--pass);
+      border-color: #10B981;
     }
 
     .tier-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 16px;
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid #262C36;
     }
 
     .tier-name {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -498,16 +499,16 @@
     }
 
     .tier-price {
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 28px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #E6EDF3;
     }
 
     .tier-price small {
       font-size: 12px;
       font-weight: 500;
-      color: var(--text-muted);
+      color: #6E7A88;
     }
 
     .feat-list {
@@ -517,7 +518,7 @@
       gap: 9px;
       margin-bottom: 20px;
       font-size: 13.5px;
-      color: var(--text-secondary);
+      color: #9BA7B4;
     }
 
     .feat-list li {
@@ -530,12 +531,12 @@
       position: absolute;
       left: 0;
       top: 0;
-      font-family: var(--font-mono);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-weight: 700;
-      color: var(--pass);
+      color: #10B981;
     }
 
-    .feat-list strong { color: var(--text-primary); font-weight: 600; }
+    .feat-list strong { color: #E6EDF3; font-weight: 600; }
 
     .footer {
       padding: 32px 0 48px;
@@ -544,18 +545,39 @@
       justify-content: space-between;
       gap: 14px;
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: #6E7A88;
     }
 
-    .footer-links { display: flex; gap: 20px; }
-    .footer-links a { color: var(--text-secondary); }
-    .footer-links a:hover { color: var(--text-primary); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+    .footer-links a { color: #9BA7B4; }
+    .footer-links a:hover { color: #E6EDF3; }
 
     @media (max-width: 900px) {
       .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
       .bench-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-proof-bar { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #262C36; }
+      .topbar-inner { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 8px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; font-size: 12.5px; }
       h1 { font-size: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 10px 16px; }
+      .hero { padding: 36px 0; }
+      .section { padding: 40px 0; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 23px; }
+      .terminal-head { flex-wrap: wrap; }
+      .terminal-score-band { grid-template-columns: 1fr; }
+      .term-score-box { border-right: none; border-bottom: 1px solid #262C36; }
+      .term-row { flex-wrap: wrap; gap: 4px 10px; }
+      .term-row dd { text-align: left; }
+      .tier-top { flex-wrap: wrap; }
+      .tier-card { padding: 20px 16px; }
+      .btn { max-width: 100%; }
     }
   </style>
 </head>
@@ -575,7 +597,7 @@
           <circle cx="12" cy="12" r="1.8" fill="#E6EDF3"/>
         </svg>
         <span class="brand-name">SHOPXRAY</span>
-        <span class="brand-ver">v1.1.0</span>
+        <span class="brand-ver">CHROME &amp; EDGE</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#compare">Compare Tools</a>
@@ -592,11 +614,11 @@
         <div>
           <div class="kicker">
             <span class="dot" aria-hidden="true"></span>
-            <span>MANIFEST V3 | 100% LOCAL DOM INSPECTOR | ZERO TOKEN CAPS</span>
+            <span>CHROME &amp; EDGE EXTENSION | 100% PRIVATE ON-DEVICE SCAN</span>
           </div>
-          <h1>Shopify Stack, Live Pixel IDs, CIPA &amp; ADA Audit in 11.6 ms.</h1>
+          <h1>Instant Shopify App, Pixel, Privacy &amp; Accessibility Audit.</h1>
           <p class="hero-sub">
-            One click inspects Shopify Plus, OS 2.0 app blocks, live ad pixel IDs (zero ad-account login), 19 consent management platforms, California CIPA Section 631 consent gates, and ADA overlay traps locally inside your active tab.
+            One click inspects any Shopify store right inside your browser. Detects 142+ apps, pixels &amp; compliance risks, including live ad pixel IDs (no ad-account login needed), 19 consent banners, California CIPA privacy risks, and accessibility overlay traps.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#pricing">Free Forever Core + $9/mo Pro</a>
@@ -605,16 +627,16 @@
           </div>
           <div class="hero-proof-bar">
             <div class="proof-cell">
-              <div class="proof-val">11.65 ms</div>
-              <div class="proof-lbl">Avg Live Scan</div>
+              <div class="proof-val">Instant</div>
+              <div class="proof-lbl">Page Scan</div>
             </div>
             <div class="proof-cell">
-              <div class="proof-val">15 / 15</div>
-              <div class="proof-lbl">Shopify Recall</div>
+              <div class="proof-val">142+</div>
+              <div class="proof-lbl">Apps &amp; Checks</div>
             </div>
             <div class="proof-cell">
-              <div class="proof-val">12.07</div>
-              <div class="proof-lbl">Avg Apps / Store</div>
+              <div class="proof-val">100% Private</div>
+              <div class="proof-lbl">On-Device Scan</div>
             </div>
             <div class="proof-cell">
               <div class="proof-val">0 / 20</div>
@@ -625,43 +647,43 @@
 
         <aside class="terminal-card" aria-label="Sample live audit readout">
           <div class="terminal-head">
-            <span class="terminal-host">LIVE READOUT: dagnedover.com</span>
-            <span class="terminal-ms">LOCAL SCAN | 100% ON-DEVICE</span>
+            <span class="terminal-host">SAMPLE AUDIT: dagnedover.com</span>
+            <span class="terminal-ms">100% PRIVATE ON-DEVICE SCAN</span>
           </div>
           <div class="terminal-score-band">
             <div class="term-score-box">
               <div class="term-kicker">HEALTH SCORE</div>
-              <div class="term-num">36<span style="font-size:14px;color:var(--text-muted)">/100</span></div>
+              <div class="term-num">36<span style="font-size:14px;color:#6E7A88">/100</span></div>
               <div class="term-grade">FAIL</div>
             </div>
             <div class="term-quad">
               <div class="term-q">
-                <div class="term-kicker">CA CIPA 631</div>
+                <div class="term-kicker">CA CIPA PRIVACY</div>
                 <div class="term-q-val c-warn">ELEVATED</div>
-                <div class="term-q-sub">2 CMPs | 3 ungated</div>
+                <div class="term-q-sub">2 banners | 3 ungated</div>
               </div>
               <div class="term-q">
-                <div class="term-kicker">ADA / WCAG 2.1</div>
+                <div class="term-kicker">ACCESSIBILITY</div>
                 <div class="term-q-val c-fail">OVERLAY TRAP</div>
                 <div class="term-q-sub">EqualWeb + 17 issues</div>
               </div>
               <div class="term-q">
                 <div class="term-kicker">STORE STACK</div>
                 <div class="term-q-val c-pass">SHOPIFY PLUS</div>
-                <div class="term-q-sub">17 apps | 5 OS 2.0</div>
+                <div class="term-q-sub">17 apps detected</div>
               </div>
               <div class="term-q">
-                <div class="term-kicker">WEB PIXELS API</div>
-                <div class="term-q-val c-pass">DETECTED</div>
-                <div class="term-q-sub">1,740 DOM nodes</div>
+                <div class="term-kicker">AD TRACKING</div>
+                <div class="term-q-val c-pass">ACTIVE PIXELS</div>
+                <div class="term-q-sub">Instant Page Scan</div>
               </div>
             </div>
           </div>
           <dl class="term-rows">
-            <div class="term-row"><dt>ACTIVE OVERLAY</dt><dd class="c-fail">EqualWeb (Active Script)</dd></div>
-            <div class="term-row"><dt>RESIDUAL MARKUP</dt><dd class="c-warn">accessiBe [data-acsb] (0 pts)</dd></div>
-            <div class="term-row"><dt>DETECTED CMPs</dt><dd>Shopify Privacy API, OneTrust</dd></div>
-            <div class="term-row"><dt>REMEDIATION</dt><dd class="c-pass">Store-Specific Liquid + WCAG Patches</dd></div>
+            <div class="term-row"><dt>ACTIVE OVERLAY</dt><dd class="c-fail">EqualWeb (Active Widget)</dd></div>
+            <div class="term-row"><dt>LEFTOVER CODE</dt><dd class="c-warn">Old accessiBe code (no score penalty)</dd></div>
+            <div class="term-row"><dt>CONSENT BANNERS</dt><dd>Shopify Privacy, OneTrust</dd></div>
+            <div class="term-row"><dt>FIX GUIDES</dt><dd class="c-pass">Store-Specific Theme &amp; Privacy Fixes</dd></div>
           </dl>
         </aside>
       </div>
@@ -672,15 +694,15 @@
         <div class="section-kicker">COMPETITIVE PRICING &amp; CAPABILITY MATRIX</div>
         <h2>Replace 4 Separate Extensions Paying $85 to $350+/mo</h2>
         <p class="section-desc">
-          Shopify agencies and CRO developers typically combine Koala Inspector, axe DevTools, Store Leads, and Wappalyzer. ShopXRay unifies storefront tech-stack detection, live pixel IDs, CIPA consent gates, and ADA overlay audits in one local popup at 3x to 28x lower cost.
+          Shopify agencies and store owners typically combine Koala Inspector, axe DevTools, Store Leads, and Wappalyzer. ShopXRay detects 142+ apps, pixels &amp; compliance risks in one private on-device popup at 3x to 28x lower cost.
         </p>
 
-        <div class="table-wrap">
+        <div class="table-wrap table-scroll">
           <table>
             <thead>
               <tr>
                 <th>Capability</th>
-                <th class="col-highlight">ShopXRay v1.1.0</th>
+                <th class="col-highlight">ShopXRay</th>
                 <th>Koala Inspector</th>
                 <th>axe DevTools</th>
                 <th>Store Leads</th>
@@ -698,22 +720,22 @@
               </tr>
               <tr>
                 <td><strong>Unlimited Core Scans (No Login)</strong></td>
-                <td class="col-highlight"><span class="pill pill-pass">YES</span> Zero token caps</td>
+                <td class="col-highlight"><span class="pill pill-pass">YES</span> Unlimited Free Scans</td>
                 <td>No (token wall)</td>
                 <td>Partial (export locked)</td>
                 <td>No (paid SaaS)</td>
                 <td>No (50/mo cap)</td>
               </tr>
               <tr>
-                <td><strong>Shopify Plus + OS 2.0 App Blocks</strong></td>
-                <td class="col-highlight"><span class="pill pill-pass">YES</span> 100+ apps + OS 2.0</td>
+                <td><strong>Shopify Plus &amp; App Detection</strong></td>
+                <td class="col-highlight"><span class="pill pill-pass">YES</span> 142+ apps &amp; checks</td>
                 <td>Shopify apps only</td>
                 <td>No</td>
                 <td>Database index only</td>
                 <td>Shallow Shopify</td>
               </tr>
               <tr>
-                <td><strong>Live Pixel IDs (Zero Ad Login)</strong></td>
+                <td><strong>Live Ad Pixel IDs (No Login)</strong></td>
                 <td class="col-highlight"><span class="pill pill-pass">YES</span> Meta, GA4, GTM, Ads, Klaviyo, Clarity</td>
                 <td>No</td>
                 <td>No</td>
@@ -721,23 +743,23 @@
                 <td>No</td>
               </tr>
               <tr>
-                <td><strong>CA CIPA Section 631 + 19 CMPs</strong></td>
-                <td class="col-highlight"><span class="pill pill-pass">YES</span> 19 CMPs + CMv2</td>
+                <td><strong>Privacy Consent &amp; CIPA Risk</strong></td>
+                <td class="col-highlight"><span class="pill pill-pass">YES</span> 19 banners + Consent Mode</td>
                 <td>No</td>
                 <td>No</td>
                 <td>No</td>
                 <td>No</td>
               </tr>
               <tr>
-                <td><strong>ADA Overlay Trap vs Native WCAG + Highlighter</strong></td>
-                <td class="col-highlight"><span class="pill pill-pass">YES</span> Active vs Residual</td>
+                <td><strong>Accessibility Overlay Trap + Highlighter</strong></td>
+                <td class="col-highlight"><span class="pill pill-pass">YES</span> Active vs Leftover</td>
                 <td>No</td>
                 <td>WCAG only (no overlay trap)</td>
                 <td>No</td>
                 <td>No</td>
               </tr>
               <tr>
-                <td><strong>Auto-Generated Liquid &amp; Web Pixel Fix Patches</strong></td>
+                <td><strong>Ready-to-Paste Store Fix Snippets</strong></td>
                 <td class="col-highlight"><span class="pill pill-pass">YES</span> 1 Free + Full Pro</td>
                 <td>No</td>
                 <td>No</td>
@@ -745,7 +767,7 @@
                 <td>No</td>
               </tr>
               <tr>
-                <td><strong>White-Label Agency Client PDF + JSON/CSV</strong></td>
+                <td><strong>White-Label Agency Client PDF + CSV/JSON</strong></td>
                 <td class="col-highlight"><span class="pill pill-pass">YES</span> Included in $9/mo</td>
                 <td>CSV only ($55/mo)</td>
                 <td>Pro ($45/mo)</td>
@@ -760,10 +782,10 @@
 
     <section id="benchmark" class="section">
       <div class="container">
-        <div class="section-kicker">VERIFIED 20-LIVE-STORE FORENSIC BENCHMARK (v1.1.0)</div>
+        <div class="section-kicker">VERIFIED 20-LIVE-STORE AUDIT BENCHMARK</div>
         <h2>Tested on 15 Production DTC Shopify Brands + 5 Non-Shopify Controls</h2>
         <p class="section-desc">
-          Every figure below comes directly from our automated 20-site production benchmark executing the shipped <code>scanner.js</code> v1.1.0 against live storefront DOMs (including Shopify Plus Liquid stores, Hydrogen/Next.js Headless stores, and 5 non-Shopify control sites: Stripe, Apify, GitHub, Basecamp, Vercel).
+          Every figure below comes directly from our 20-site live audit across Shopify Plus storefronts, headless brands, and 5 non-Shopify control sites (Stripe, Apify, GitHub, Basecamp, Vercel).
         </p>
 
         <div class="bench-grid">
@@ -773,19 +795,19 @@
             <div class="bench-sub">100% live stability</div>
           </div>
           <div class="bench-card">
-            <div class="bench-val">11.65 ms</div>
-            <div class="bench-lbl">Avg Scan Speed</div>
-            <div class="bench-sub">1.4 ms to 63.4 ms</div>
+            <div class="bench-val">Instant</div>
+            <div class="bench-lbl">Page Scan</div>
+            <div class="bench-sub">1-click on-device audit</div>
           </div>
           <div class="bench-card">
             <div class="bench-val">15 / 15</div>
-            <div class="bench-lbl">Shopify &amp; Theme Hit</div>
-            <div class="bench-sub">0/5 control false pos</div>
+            <div class="bench-lbl">Shopify Detection</div>
+            <div class="bench-sub">0 false positives</div>
           </div>
           <div class="bench-card">
-            <div class="bench-val">12 / 12</div>
-            <div class="bench-lbl">Web Pixels Recall</div>
-            <div class="bench-sub">14/15 Shopify Plus</div>
+            <div class="bench-val">142+</div>
+            <div class="bench-lbl">Apps &amp; Checks</div>
+            <div class="bench-sub">Pixels, banners &amp; ADA</div>
           </div>
           <div class="bench-card">
             <div class="bench-val">12.07</div>
@@ -794,124 +816,111 @@
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap table-scroll">
           <table>
             <thead>
               <tr>
                 <th>Live Storefront</th>
-                <th class="num">Scan</th>
-                <th>Platform &amp; Theme / Architecture</th>
-                <th class="num">Apps (OS 2.0)</th>
-                <th>Detected CMPs &amp; CIPA Risk</th>
-                <th>ADA Overlay &amp; WCAG</th>
+                <th>Platform &amp; Theme</th>
+                <th class="num">Apps Detected</th>
+                <th>Consent Banners &amp; Privacy Risk</th>
+                <th>Accessibility Overlay &amp; Issues</th>
                 <th class="num">Score</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td class="mono">dagnedover.com</td>
-                <td class="num">63.4 ms</td>
                 <td>Shopify Plus | Custom</td>
-                <td class="num">17 (5)</td>
+                <td class="num">17</td>
                 <td>Shopify Privacy, OneTrust | <span class="pill pill-warn">ELEVATED</span></td>
-                <td><span class="c-fail">EqualWeb</span> (+dead accessiBe) | 17</td>
+                <td><span class="c-fail">EqualWeb</span> (+old accessiBe) | 17 issues</td>
                 <td class="num c-fail">36</td>
               </tr>
               <tr>
                 <td class="mono">fellowproducts.com</td>
-                <td class="num">16.1 ms</td>
                 <td>Shopify Plus | Fellow Foundation v3.5</td>
-                <td class="num">15 (6)</td>
+                <td class="num">15</td>
                 <td>Shopify Privacy, OneTrust | <span class="pill pill-warn">ELEVATED</span></td>
                 <td><span class="c-fail">UserWay</span> | 79 issues</td>
                 <td class="num c-fail">43</td>
               </tr>
               <tr>
                 <td class="mono">brightland.co</td>
-                <td class="num">12.3 ms</td>
                 <td>Shopify Plus | Impact v6.6.0</td>
-                <td class="num">16 (8)</td>
+                <td class="num">16</td>
                 <td>Shopify Privacy | <span class="pill pill-warn">ELEVATED</span></td>
                 <td><span class="c-fail">UserWay</span> | 13 issues</td>
                 <td class="num c-warn">58</td>
               </tr>
               <tr>
                 <td class="mono">beistravel.com</td>
-                <td class="num">15.7 ms</td>
                 <td>Shopify Plus | BEIS v1.0</td>
-                <td class="num">21 (12)</td>
+                <td class="num">21</td>
                 <td>Shopify Privacy | <span class="pill pill-warn">ELEVATED</span></td>
                 <td><span class="c-fail">UserWay</span> | 7 issues</td>
                 <td class="num c-warn">60</td>
               </tr>
               <tr>
                 <td class="mono">deathwishcoffee.com</td>
-                <td class="num">16.6 ms</td>
                 <td>Shopify Plus | Dawn v10.0.0</td>
-                <td class="num">15 (7)</td>
+                <td class="num">15</td>
                 <td>None | <span class="pill pill-fail">CRITICAL</span></td>
                 <td>No overlay | 30 issues</td>
                 <td class="num c-warn">63</td>
               </tr>
               <tr>
                 <td class="mono">boysmells.com</td>
-                <td class="num">14.0 ms</td>
                 <td>Shopify Plus | Revyrie Volt</td>
-                <td class="num">21 (12)</td>
+                <td class="num">21</td>
                 <td>Shopify Privacy | <span class="pill pill-warn">ELEVATED</span></td>
                 <td>No overlay | 30 issues</td>
                 <td class="num c-warn">69</td>
               </tr>
               <tr>
                 <td class="mono">burlapandbarrel.com</td>
-                <td class="num">15.5 ms</td>
                 <td>Shopify Plus | Enterprise v2.0.0</td>
-                <td class="num">17 (10)</td>
+                <td class="num">17</td>
                 <td>Shopify Privacy | <span class="pill pill-warn">ELEVATED</span></td>
                 <td>No overlay | 6 issues</td>
                 <td class="num c-warn">69</td>
               </tr>
               <tr>
                 <td class="mono">allbirds.com</td>
-                <td class="num">8.8 ms</td>
                 <td>Shopify Plus | allbirds-theme</td>
-                <td class="num">8 (5)</td>
+                <td class="num">8</td>
                 <td>Shopify Privacy, OneTrust | <span class="pill pill-warn">ELEVATED</span></td>
                 <td>No overlay | 13 issues</td>
                 <td class="num c-warn">74</td>
               </tr>
               <tr>
                 <td class="mono">brooklinen.com</td>
-                <td class="num">10.2 ms</td>
                 <td>Shopify Plus | Dawn v7.0.0</td>
-                <td class="num">13 (4)</td>
+                <td class="num">13</td>
                 <td>Shopify Privacy, OneTrust | <span class="pill pill-pass">GUARDED</span></td>
                 <td>No overlay | 8 issues</td>
                 <td class="num c-pass">83</td>
               </tr>
               <tr>
                 <td class="mono">gymshark.com</td>
-                <td class="num">4.6 ms</td>
-                <td>Shopify Plus | Headless (Next.js)</td>
-                <td class="num">1 (0)</td>
+                <td>Shopify Plus | Headless Storefront</td>
+                <td class="num">1</td>
                 <td>OneTrust | <span class="pill pill-pass">CLEAN</span></td>
                 <td>No overlay | 78 issues</td>
                 <td class="num c-pass">86</td>
               </tr>
               <tr>
                 <td class="mono">chubbiesshorts.com</td>
-                <td class="num">3.3 ms</td>
-                <td>Shopify Plus | Headless (Hydrogen)</td>
-                <td class="num">0 (0)</td>
+                <td>Shopify Plus | Headless Storefront</td>
+                <td class="num">0</td>
                 <td>Termly | <span class="pill pill-pass">CLEAN</span></td>
                 <td>No overlay | 63 issues</td>
                 <td class="num c-pass">87</td>
               </tr>
               <tr>
                 <td class="mono">stripe.com / github.com</td>
-                <td class="num">2.5 ms</td>
-                <td>Non-Shopify Control (0% FP)</td>
-                <td class="num">0 (0)</td>
+                <td>Non-Shopify Control Site</td>
+                <td class="num">0</td>
                 <td>Control | <span class="pill pill-pass">CLEAN</span></td>
                 <td>No overlay | 0 issues</td>
                 <td class="num c-pass">100</td>
@@ -925,9 +934,9 @@
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-kicker">TRANSPARENT PRICING</div>
-        <h2>Unlimited Free Forensic Core. $9/mo Agency Pro.</h2>
+        <h2>Unlimited Free Store Audits. $9/mo Agency Pro.</h2>
         <p class="section-desc">
-          No token counters, no forced signups, and no surprise billing. Upgrade only if you want full store-specific Liquid/Web Pixel fix patches, white-label client PDF deliverables, and raw JSON/CSV exports.
+          No token counters, no forced signups, and no surprise billing. Upgrade only if you want full store-specific fix snippets, white-label client PDF reports, and CSV/JSON exports.
         </p>
 
         <div class="pricing-grid">
@@ -938,17 +947,17 @@
                 <span class="tier-price">$0 <small>/ forever</small></span>
               </div>
               <ul class="feat-list">
-                <li><strong>Unlimited local scans</strong> with zero account and zero token caps</li>
-                <li><strong>Shopify, Shopify Plus &amp; Headless</strong> architecture + clean theme schema version</li>
-                <li><strong>100+ Shopify apps + Zero-Shot OS 2.0 App-Block</strong> auto-discovery</li>
-                <li><strong>Live Pixel ID Extractor</strong> (Meta, GA4, GTM, Google Ads, TikTok, Klaviyo, Clarity)</li>
-                <li><strong>CA CIPA Section 631 Audit</strong> across 19 CMPs + Google Consent Mode v2</li>
-                <li><strong>ADA Overlay Trap vs Residual Markup</strong> + 1-Click In-Page Element Highlighter</li>
-                <li><strong>Same-origin <code>/products.json</code> Catalog Quick-Peek</strong> + Free Copy Markdown + 1 Free Preview Patch</li>
+                <li><strong>Unlimited private on-device scans</strong> with zero account and zero token caps</li>
+                <li><strong>Shopify, Shopify Plus &amp; Headless</strong> store and theme detection</li>
+                <li><strong>Detects 142+ apps, pixels &amp; compliance risks</strong> automatically</li>
+                <li><strong>Live Ad Pixel ID Finder</strong> (Meta, GA4, GTM, Google Ads, TikTok, Klaviyo, Clarity)</li>
+                <li><strong>California CIPA Privacy Check</strong> across 19 consent banners &amp; Google Consent Mode</li>
+                <li><strong>Accessibility Overlay Trap Detector</strong> + 1-click on-page issue highlighter</li>
+                <li><strong>Instant Store Catalog Summary</strong> + Free Markdown Summary + 1 Free Preview Fix</li>
               </ul>
             </div>
-            <div class="mono" style="font-size:12px;color:var(--text-muted);border-top:1px solid var(--border-hairline);padding-top:14px;">
-              100% LOCAL EXECUTION | MANIFEST V3 | ZERO HOST PERMISSIONS
+            <div class="mono" style="font-size:12px;color:#6E7A88;border-top:1px solid #262C36;padding-top:14px;">
+              CHROME &amp; EDGE EXTENSION | 100% PRIVATE ON-DEVICE SCAN | NO ACCOUNT REQUIRED
             </div>
           </div>
 
@@ -960,14 +969,14 @@
               </div>
               <ul class="feat-list">
                 <li><strong>Everything in Free Forever Core</strong>, with zero limits</li>
-                <li><strong>Full Store-Specific Remediation Pack:</strong> auto-generated Liquid, Shopify Customer Privacy API, Google Consent Mode v2, Web Pixels, and WCAG 2.1 AA fix snippets populated with exact Pixel IDs and flagged DOM selectors</li>
+                <li><strong>Full Store-Specific Fix Pack:</strong> ready-to-paste Shopify theme, privacy consent, ad tracking, and accessibility fix snippets pre-filled with exact pixel IDs and flagged page elements</li>
                 <li><strong>White-Label Agency Client PDF Report:</strong> custom agency name and contact email stored locally for clean print-to-PDF client audits</li>
-                <li><strong>Raw JSON &amp; CSV Telemetry Exports</strong> for spreadsheets, QA tickets, and BI pipelines</li>
-                <li><strong>Local 50-Scan Score Delta Tracking</strong> in <code>chrome.storage.local</code> to prove compliance improvements after deployment</li>
-                <li><strong>Cryptographic ECDSA P-256</strong> offline verification (Merchant of Record: Dodo Payments)</li>
+                <li><strong>CSV &amp; JSON Report Exports</strong> for spreadsheets, QA tickets, and client trackers</li>
+                <li><strong>Local 50-Scan Score History</strong> saved privately in your browser to prove compliance gains after fixes</li>
+                <li><strong>Instant Offline License Key</strong> billed securely via Dodo Payments</li>
               </ul>
             </div>
-            <div class="mono" style="font-size:12px;color:var(--pass);border-top:1px solid var(--border-hairline);padding-top:14px;">
+            <div class="mono" style="font-size:12px;color:#10B981;border-top:1px solid #262C36;padding-top:14px;">
               3x TO 28x CHEAPER THAN KOALA, AXE, STORE LEADS &amp; WAPPALYZER
             </div>
           </div>
@@ -977,7 +986,7 @@
   </main>
 
   <footer class="container footer">
-    <span class="mono">SHOPXRAY v1.1.0 | LOCAL SHOPIFY PIXEL, CIPA &amp; ADA FORENSIC INSPECTOR</span>
+    <span class="mono">SHOPXRAY | CHROME &amp; EDGE SHOPIFY AUDIT EXTENSION</span>
     <div class="footer-links">
       <a href="./shopxray-privacy.html">Privacy Policy</a>
       <a href="./">B2B Data MCP Suite</a>

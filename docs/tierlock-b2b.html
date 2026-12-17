@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TierLock B2B | Wholesale Pricing, Volume Tiers &amp; MOQ Guard for Wix Stores</title>
-  <meta name="description" content="Native Wix Stores B2B app for wholesale price lists, customer-tag locks, step-down volume breaks, MOQ/case-pack cart guard, and Net-30 checkout fees across Catalog V1 and V3." />
+  <title>TierLock: Volume Discounts, Wholesale &amp; MOQ for Wix Stores</title>
+  <meta name="description" content="Built natively for Wix Stores. Run wholesale price lists, customer-group pricing, volume discount tiers, MOQ and case-pack order limits, and Net-30 checkout options from one product catalog." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M7 11V8.5a5 5 0 0 1 10 0V11' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='square'/%3E%3Crect x='5.5' y='11' width='13' height='8.5' rx='1.5' fill='%231D4ED8'/%3E%3Cpath d='M9 15.2h6' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,14 +107,24 @@
       align-items: start;
     }
 
+    .hero-grid > *,
+    .arch-grid > *,
+    .pricing-grid > *,
+    .faq-grid > *,
+    .ledger-meta > * {
+      min-width: 0;
+    }
+
     .kicker {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
+      max-width: 100%;
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
+      line-height: 1.4;
       text-transform: uppercase;
       color: #1D4ED8;
       background: #EFF6FF;
@@ -124,9 +134,15 @@
       margin-bottom: 18px;
     }
 
+    .kicker > span:last-child {
+      min-width: 0;
+    }
+
     .kicker-dot {
       width: 6px;
       height: 6px;
+      flex: 0 0 auto;
+      margin-top: 5px;
       background: #047857;
       display: inline-block;
     }
@@ -276,6 +292,13 @@
       font-weight: 700;
       color: #0F172A;
       margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
     }
 
     .ledger-table {
@@ -399,7 +422,7 @@
       color: #1D4ED8;
     }
 
-    .arch-spi {
+    .arch-tag {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
       color: #475569;
@@ -448,6 +471,8 @@
 
     .table-wrap {
       overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid #DCE2EA;
       background: #FFFFFF;
     }
@@ -672,7 +697,7 @@
       color: #64748B;
     }
 
-    .footer-links { display: flex; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
     .footer-links a { color: #475569; }
     .footer-links a:hover { color: #0F172A; }
 
@@ -682,22 +707,41 @@
       .proof-strip { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
       .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
+      .topbar-inner { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 8px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; font-size: 12.5px; }
       h1 { font-size: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 10px 16px; }
+      .hero { padding: 36px 0; }
+      .section { padding: 40px 0; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 23px; }
+      .ledger-head { flex-wrap: wrap; gap: 6px; }
+      .ledger-meta { grid-template-columns: 1fr; }
+      .ledger-meta-cell { border-right: none; border-bottom: 1px solid #E2E8F0; }
+      .ledger-meta-cell:last-child { border-bottom: none; }
+      .check-row { flex-wrap: wrap; gap: 4px 10px; }
+      .arch-head { flex-wrap: wrap; gap: 6px 10px; }
+      .arch-card, .plan-card, .faq-item { padding: 20px 16px; }
+      .btn { max-width: 100%; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./tierlock-b2b.html" aria-label="TierLock B2B Home">
+      <a class="brand" href="./tierlock-b2b.html" aria-label="TierLock Home">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
           <path d="M7 11V8.5a5 5 0 0 1 10 0V11" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square" />
           <rect x="5.5" y="11" width="13" height="8.5" rx="1.5" fill="#1D4ED8" />
           <path d="M9 15.2h6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
         </svg>
-        <span class="brand-name">TIERLOCK B2B</span>
-        <span class="v-badge">CATALOG V1 + V3</span>
+        <span class="brand-name">TIERLOCK</span>
+        <span class="v-badge">WIX STORES</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#architecture">Capabilities</a>
@@ -715,25 +759,25 @@
         <div>
           <div class="kicker">
             <span class="kicker-dot" aria-hidden="true"></span>
-            <span>WIX STORES NATIVE SPI | DUAL CATALOG V1 + V3 READY</span>
+            <span>BUILT NATIVELY FOR WIX STORES | WORKS ON EVERY WIX STORE</span>
           </div>
-          <h1>Wholesale Pricing, Volume Tiers, and MOQ Guard in One Wix App.</h1>
+          <h1>TierLock: Volume Discounts, Wholesale &amp; MOQ for Wix Stores.</h1>
           <p class="hero-sub">
-            Sell to retail and B2B buyers from one Wix catalog with zero duplicate SKUs. Enforce customer-tag price locks, step-down volume tables, case-pack minimums, and Net-30 checkout fees on native Wix Cloud Serverless SPIs.
+            Sell to retail and wholesale buyers from one Wix catalog with zero duplicate products. Set customer-group pricing, step-down volume tables, case-pack order minimums, and Net-30 checkout options directly inside Wix Checkout.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="#pricing">View Pricing Plans</a>
             <a class="btn btn-secondary" href="#compare">Compare Legacy Apps</a>
             <a class="btn btn-secondary" href="./tierlock-b2b-privacy.html">Privacy Policy</a>
           </div>
-          <div class="proof-strip" aria-label="Core engineering specifications">
+          <div class="proof-strip" aria-label="Core store benefits">
             <div class="proof-cell">
-              <div class="proof-val">84 / 84</div>
-              <div class="proof-lbl">Edge Cases Verified</div>
+              <div class="proof-val">100% Native</div>
+              <div class="proof-lbl">Inside Wix Checkout</div>
             </div>
             <div class="proof-cell">
-              <div class="proof-val">&lt; 50 ms</div>
-              <div class="proof-lbl">500 Rules x 200 Items</div>
+              <div class="proof-val">1 Catalog</div>
+              <div class="proof-lbl">Zero Duplicate Products</div>
             </div>
             <div class="proof-cell">
               <div class="proof-val">0 Caps</div>
@@ -746,21 +790,22 @@
           </div>
         </div>
 
-        <aside class="ledger-card" aria-label="Sample wholesale price sheet and cart guard evaluation">
+        <aside class="ledger-card" aria-label="Sample wholesale price sheet and cart guard preview">
           <div class="ledger-head">
-            <span>PRICE SHEET &amp; CART GUARD SPECIMEN</span>
-            <span class="ledger-status">SPI ACTIVE | V3</span>
+            <span>WHOLESALE PRICE &amp; CART GUARD PREVIEW</span>
+            <span class="ledger-status">LIVE IN WIX CHECKOUT</span>
           </div>
           <div class="ledger-meta">
             <div class="ledger-meta-cell">
-              <div class="meta-k">BUYER CRM TAG</div>
+              <div class="meta-k">BUYER GROUP TAG</div>
               <div class="meta-v">wholesale-tier-1</div>
             </div>
             <div class="ledger-meta-cell">
-              <div class="meta-k">CONFLICT MODE</div>
-              <div class="meta-v">BEST_PRICE (PENNY-EXACT)</div>
+              <div class="meta-k">PRICE SELECTION</div>
+              <div class="meta-v">Best Price Automatically Applied</div>
             </div>
           </div>
+          <div class="table-scroll">
           <table class="ledger-table">
             <thead>
               <tr>
@@ -797,22 +842,23 @@
               </tr>
             </tbody>
           </table>
+          </div>
           <div class="ledger-checks">
             <div class="check-row">
               <span class="check-k">CASE-PACK MULTIPLE (6x)</span>
               <span class="check-pass">PASS (QTY 24 = 4 CASES)</span>
             </div>
             <div class="check-row">
-              <span class="check-k">POST-DISCOUNT MOV ($300.00)</span>
+              <span class="check-k">MINIMUM ORDER VALUE ($300.00)</span>
               <span class="check-pass">PASS ($806.40 NET)</span>
             </div>
             <div class="check-row">
-              <span class="check-k">NET-30 INVOICE FEE (PRO SPI)</span>
+              <span class="check-k">NET-30 INVOICE OPTION (B2B PRO)</span>
               <span class="check-warn">OPTIONAL AT CHECKOUT</span>
             </div>
           </div>
           <div style="padding: 8px 16px; border-top: 1px solid #E2E8F0; background: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #64748B;">
-            ILLUSTRATIVE RULE EVALUATION SPECIMEN (SINGLE CATALOG, ZERO DUPLICATE SKUS)
+            SAMPLE WHOLESALE ORDER PREVIEW (SINGLE CATALOG, ZERO DUPLICATE PRODUCTS)
           </div>
         </aside>
       </div>
@@ -820,74 +866,74 @@
 
     <section id="architecture" class="section">
       <div class="container">
-        <div class="section-kicker">NATIVE WIX CLOUD ARCHITECTURE</div>
-        <h2>Four B2B Commerce Engines Unified Without Portal Overlays</h2>
+        <div class="section-kicker">BUILT NATIVELY FOR WIX STORES</div>
+        <h2>Four Wholesale Tools Built Directly Into Wix Checkout</h2>
         <p class="section-desc">
-          TierLock B2B connects directly to official Wix eCommerce SPIs so pricing, cart validation, and checkout fees execute inside native Wix Checkout across both Catalog V1 and Catalog V3 stores.
+          TierLock runs directly inside your native Wix Cart and Checkout with no external portals, no duplicate products, and full support across every Wix Store.
         </p>
 
         <div class="arch-grid">
           <article class="arch-card">
             <div class="arch-head">
-              <span class="arch-num">MODULE 01</span>
-              <span class="arch-spi">DiscountTriggers SPI</span>
+              <span class="arch-num">TOOL 01</span>
+              <span class="arch-tag">Automatic Checkout Discounts</span>
             </div>
-            <h3>Customer-Tag Wholesale Price Lock &amp; Volume Tiers</h3>
+            <h3>Wholesale Price Locks &amp; Volume Discount Tiers</h3>
             <p>
-              Assign percentage off, fixed amount off, or fixed unit price tiers by Variant, Product, Collection, or entire store without duplicating products.
+              Assign percentage off, fixed dollar off, or fixed unit price tiers by variant, product, collection, or your entire store without duplicating products.
             </p>
             <ul class="spec-bullets">
-              <li>Deterministic specificity precedence: Variant, Product, Collection, All Store</li>
-              <li><code>BEST_PRICE</code> or <code>PRIORITY</code> conflict mode when buyers hold multiple tags</li>
-              <li>Collection mix-and-match quantity pooling and automatic 5-trigger Wix rule chunking</li>
+              <li>Clear rule order from specific product variants up to store-wide discounts</li>
+              <li>Best Price mode automatically awards the lowest price when buyers belong to multiple groups</li>
+              <li>Mix-and-match collection volume breaks that combine quantities across products</li>
             </ul>
           </article>
 
           <article class="arch-card">
             <div class="arch-head">
-              <span class="arch-num">MODULE 02</span>
-              <span class="arch-spi">EcomValidations SPI</span>
+              <span class="arch-num">TOOL 02</span>
+              <span class="arch-tag">Cart &amp; Order Limit Guard</span>
             </div>
-            <h3>Single-Pass MOQ, MOV &amp; Case-Pack Guard</h3>
+            <h3>MOQ, Minimum Order Value &amp; Case-Pack Guard</h3>
             <p>
-              Block invalid retail or wholesale carts directly inside Cart and Checkout (<code>validateInCart: true</code>) and report every violated rule in one pass.
+              Prevent invalid retail or wholesale carts right inside the Cart and Checkout pages and explain every missing requirement in one clear message.
             </p>
             <ul class="spec-bullets">
-              <li>Segmented Min Qty, Max Qty, Case-Pack multiples (for example 6x or 12x), and Collection caps</li>
-              <li>Post-discount or pre-discount Minimum Order Value (MOV) and fraud Max Order Value caps</li>
-              <li>Wholesale-only SKU locks for guests with exempt VIP customer groups</li>
+              <li>Minimum quantity, maximum quantity, case-pack multiples (such as 6x or 12x), and collection caps</li>
+              <li>Minimum Order Value checked after discounts (or before discounts) plus maximum order caps</li>
+              <li>Wholesale-only product locks for guest visitors with VIP buyer exemptions</li>
             </ul>
           </article>
 
           <article class="arch-card">
             <div class="arch-head">
-              <span class="arch-num">MODULE 03</span>
-              <span class="arch-spi">EcomAdditionalFees SPI</span>
+              <span class="arch-num">TOOL 03</span>
+              <span class="arch-tag">Flexible Order Fees &amp; Net-30</span>
             </div>
-            <h3>Net-30 Fees, Below-MOQ Handling &amp; Buyer Onboarding</h3>
+            <h3>Net-30 Invoicing, Small-Order Fees &amp; Buyer Approval</h3>
             <p>
-              Convert small wholesale orders instead of losing them by applying flat or percentage-of-shortfall handling fees, Net-30 invoice fees, or pallet surcharges on B2B Pro.
+              Keep smaller wholesale orders profitable instead of turning them away by adding optional flat or percentage small-order handling fees, Net-30 invoice fees, or pallet surcharges on B2B Pro.
             </p>
             <ul class="spec-bullets">
-              <li>Live B2B registration form with Tax-ID / VAT and resale certificate intake</li>
-              <li>1-click approval applies normalized Wix CRM labels automatically</li>
-              <li>Native Net-30 Wix Quote and Invoice generation (+30 UTC days due date)</li>
+              <li>Built-in wholesale signup form collecting business details, Tax ID / VAT, and resale certificates</li>
+              <li>1-click approval automatically assigns the matching wholesale label in Wix Contacts</li>
+              <li>Native Net-30 Wix Quotes and Invoices with automatic 30-day due dates</li>
             </ul>
           </article>
 
           <article class="arch-card">
             <div class="arch-head">
-              <span class="arch-num">MODULE 04</span>
-              <span class="arch-spi">Catalog V1 + V3 Adapter</span>
+              <span class="arch-num">TOOL 04</span>
+              <span class="arch-tag">Bulk CSV Price Import</span>
             </div>
-            <h3>Penny-Exact Multi-Currency &amp; Formula-Safe CSV</h3>
+            <h3>Global Multi-Currency Accuracy &amp; Bulk CSV Import</h3>
             <p>
-              Built on integer minor-unit <code>BigInt</code> arithmetic with zero floating-point drift across 0-decimal, 2-decimal, and 3-decimal ISO-4217 currencies.
+              Cent-accurate pricing across global currencies paired with fast spreadsheet imports so updating thousands of wholesale prices takes seconds.
             </p>
             <ul class="spec-bullets">
-              <li>Exact rounding for <code>JPY/KRW</code> (0d), <code>USD/EUR/GBP/INR</code> (2d), and <code>KWD/BHD/OMR</code> (3d)</li>
-              <li>Dual Catalog V1 and V3 storefront slots on Product Page and Cart Page</li>
-              <li>Bulk CSV import/export up to 10,000 rows with UTF-8 BOM and formula-injection guards</li>
+              <li>Exact rounding across 100+ world currencies including USD, EUR, GBP, JPY, INR, and KWD</li>
+              <li>Works on every Wix Store with native Product Page and Cart Page displays</li>
+              <li>Bulk CSV Price Import and Export up to 10,000 rows, ready for Excel and Google Sheets</li>
             </ul>
           </article>
         </div>
@@ -897,17 +943,17 @@
     <section id="compare" class="section section-white">
       <div class="container">
         <div class="section-kicker">WIX APP MARKET COMPARISON</div>
-        <h2>How TierLock B2B Compares to Legacy Wholesale &amp; MOQ Apps</h2>
+        <h2>How TierLock Compares to Legacy Wholesale &amp; MOQ Apps</h2>
         <p class="section-desc">
-          Legacy Wix setups force merchants to stitch together two separate apps for wholesale pricing and MOQ limits, or adopt external portal overlays that cap monthly B2B orders and disable Wix Subscriptions, Loyalty, and native discounts.
+          Legacy Wix setups force store owners to pay for two separate apps for wholesale pricing and order limits, or use external checkout portals that cap monthly B2B orders and disable Wix Subscriptions, Loyalty, and native discounts.
         </p>
 
-        <div class="table-wrap">
+        <div class="table-wrap table-scroll">
           <table class="compare-table">
             <thead>
               <tr>
                 <th>Capability</th>
-                <th class="col-tierlock">TierLock B2B</th>
+                <th class="col-tierlock">TierLock</th>
                 <th>Kayabyte (2 Apps)</th>
                 <th>SparkLayer B2B</th>
                 <th>WD Strategies</th>
@@ -944,17 +990,17 @@
                 <td>Not applicable</td>
               </tr>
               <tr>
-                <td><strong>Dual Catalog V1 + V3 &amp; Modifiers</strong></td>
-                <td class="col-tierlock"><span class="tag-yes">NATIVE</span> Dual adapter, V1/V3 slots &amp; V3 paid modifiers</td>
-                <td>Wix Editor PDP focus</td>
+                <td><strong>Works on Every Wix Store</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">NATIVE</span> Works across all Wix Stores &amp; product options</td>
+                <td>Classic product page focus</td>
                 <td>External overlay (requires unique SKU per variant)</td>
-                <td>V1-focused</td>
-                <td>V1-focused (3.0 star)</td>
+                <td>Older store layouts only</td>
+                <td>Older store layouts only (3.0 star)</td>
                 <td>Not applicable</td>
               </tr>
               <tr>
-                <td><strong>Tiered Volume Breaks &amp; Dual VAT/GST</strong></td>
-                <td class="col-tierlock"><span class="tag-yes">YES</span> Cross-variant table, dual tax &amp; RTL &lt;bdi&gt;</td>
+                <td><strong>Tiered Volume Breaks &amp; Tax Display</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> Cross-variant table, VAT/GST display &amp; RTL support</td>
                 <td>Group prices (no volume upsell bar)</td>
                 <td>Overlay widget</td>
                 <td>Basic tiered pricing</td>
@@ -971,9 +1017,9 @@
                 <td>No</td>
               </tr>
               <tr>
-                <td><strong>Below-MOQ &amp; Net-30 Credit Guard</strong></td>
-                <td class="col-tierlock"><span class="tag-yes">YES</span> Pro Handling Fee SPI, Credit Limit &amp; Signed Lock</td>
-                <td>Order on Account (no Handling Fee SPI)</td>
+                <td><strong>Small-Order Fees &amp; Net-30 Guard</strong></td>
+                <td class="col-tierlock"><span class="tag-yes">YES</span> Handling fees, credit limits &amp; locked quotes</td>
+                <td>Order on Account (no small-order fee)</td>
                 <td>External portal (Growth/Pro)</td>
                 <td>Separate Quote app</td>
                 <td>No</td>
@@ -999,7 +1045,7 @@
         <div class="section-kicker">TRANSPARENT WIX BILLING PLANS</div>
         <h2>Start Free With Full Storefront Styling. Scale as Wholesale Grows.</h2>
         <p class="section-desc">
-          In compliance with 2026 Wix App Market standards, 100% of storefront styling and theme customization controls are free on every tier. Paid plans scale strictly by rule capacity and B2B checkout automation.
+          100% of storefront styling and theme customization controls are free on every tier. Paid plans scale strictly by rule capacity and wholesale checkout automation.
         </p>
 
         <div class="pricing-grid">
@@ -1018,10 +1064,10 @@
                 <li><strong>1 Wholesale or Volume Rule</strong> (up to 5 products)</li>
                 <li><strong>1 MOQ / Cart Guard Rule</strong> (min qty, case-pack, or MOV)</li>
                 <li><strong>1 Wholesale Customer Group</strong></li>
-                <li><strong>Dual Catalog V1 + V3</strong> native support</li>
+                <li><strong>Works on Every Wix Store</strong> with native checkout discounts</li>
               </ul>
             </div>
-            <a class="btn btn-secondary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20B2B%20Free%20Plan%20Inquiry">Get Started Free</a>
+            <a class="btn btn-secondary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20Free%20Plan%20Inquiry">Get Started Free</a>
           </div>
 
           <div class="plan-card plan-featured">
@@ -1035,14 +1081,14 @@
                 <div class="plan-annual">Or $15/mo billed annually (save 21%)</div>
               </div>
               <ul class="plan-list">
-                <li><strong>Unlimited Monthly B2B Orders</strong>, unlimited rules, customer groups &amp; CRM tags</li>
+                <li><strong>Unlimited Monthly B2B Orders</strong>, unlimited rules, customer groups &amp; buyer tags</li>
                 <li><strong>Cross-Variant Bulk Matrix</strong> &amp; Cart Volume Upsell / Free-Shipping Progress Bar</li>
-                <li><strong>Unified MOQ + Case-Pack Guard</strong> (stock-aware relaxation &amp; split-line caps)</li>
-                <li><strong>Coupon Anti-Stacking Guard</strong> &amp; Wholesale Registration Form (1-click CRM tag)</li>
-                <li><strong>RFC-4180 Bulk CSV Import &amp; Formula-Safe Export</strong> (up to 10,000 rows)</li>
+                <li><strong>Unified MOQ + Case-Pack Guard</strong> (stock-aware limits &amp; split-line caps)</li>
+                <li><strong>Coupon Anti-Stacking Guard</strong> &amp; Wholesale Registration Form (1-click approval)</li>
+                <li><strong>Bulk CSV Price Import &amp; Export</strong> (up to 10,000 rows for Excel &amp; Google Sheets)</li>
               </ul>
             </div>
-            <a class="btn btn-primary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20B2B%20Growth%20Plan%20Inquiry">Choose Growth</a>
+            <a class="btn btn-primary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20Growth%20Plan%20Inquiry">Choose Growth</a>
           </div>
 
           <div class="plan-card">
@@ -1057,10 +1103,10 @@
               </div>
               <ul class="plan-list">
                 <li><strong>Everything in Growth</strong> (unlimited orders, rules, CSV &amp; registration portal)</li>
-                <li><strong>Net-30 Credit Limit Guard</strong> &amp; Wix Billing Quote / Invoice Fee SPI</li>
-                <li><strong>Below-MOQ Small-Order Handling Fee SPI</strong> (flat or % shortfall)</li>
-                <li><strong>EU VAT / UK / India GST Dual Tax-Exempt Pricing</strong> &amp; RTL &lt;bdi&gt; support</li>
-                <li><strong>HMAC-Signed Quote Price Locks</strong>, Multi-Currency Overrides, POS/Draft Order Audit &amp; Priority Support</li>
+                <li><strong>Net-30 Credit Limit Guard</strong> &amp; Wix Quote / Invoice options</li>
+                <li><strong>Small-Order Handling Fees</strong> (flat fee or percentage of shortfall)</li>
+                <li><strong>EU VAT / UK / India GST Tax Display</strong> &amp; right-to-left (RTL) language support</li>
+                <li><strong>Locked Wholesale Quotes</strong>, Multi-Currency Overrides, POS / Draft Order support &amp; Priority Support</li>
               </ul>
             </div>
             <a class="btn btn-secondary" href="mailto:shashwat.bindal2002@gmail.com?subject=TierLock%20B2B%20Pro%20Plan%20Inquiry">Choose B2B Pro</a>
@@ -1068,7 +1114,7 @@
         </div>
 
         <div class="plan-note">
-          <strong>Graceful Plan Downgrade Guarantee:</strong> If you downgrade from B2B Pro or Growth to Free, excess rules are paused cleanly in <code>FROZEN_BY_PLAN</code> status without deleting your configurations. Re-upgrading restores every paused rule to <code>ACTIVE</code> immediately.
+          <strong>Graceful Plan Downgrade Guarantee:</strong> If you downgrade from B2B Pro or Growth to Free, extra rules are safely paused without deleting your setup. Re-upgrading turns every paused rule back on immediately.
         </div>
       </div>
     </section>
@@ -1076,24 +1122,24 @@
     <section id="faq" class="section section-white">
       <div class="container">
         <div class="section-kicker">FREQUENTLY ASKED QUESTIONS</div>
-        <h2>Technical &amp; Billing Answers for Wix Merchants</h2>
+        <h2>Answers for Wix Store Owners</h2>
         <div class="faq-grid">
           <div class="faq-item">
-            <h3>Does TierLock B2B work on both Wix Catalog V1 and Catalog V3?</h3>
+            <h3>Does TierLock work on every Wix Store?</h3>
             <p>
-              Yes. TierLock B2B ships with a dual catalog adapter that detects Catalog V1 and Catalog V3 payloads automatically and provides native Product Page and Cart Page plugin slots for both catalog versions.
+              Yes. TierLock works automatically across all Wix Stores and places native volume discount tables and cart limit banners directly on your Product and Cart pages.
             </p>
           </div>
           <div class="faq-item">
             <h3>Do I need to duplicate my products to offer wholesale pricing?</h3>
             <p>
-              No. Retail and wholesale buyers shop the exact same Wix product catalog and shared inventory pool. Customer-tag rules evaluate Wix CRM contact labels at pricing and checkout time.
+              No. Retail and wholesale buyers shop the exact same Wix product catalog and shared inventory. Wholesale rules check buyer labels in Wix Contacts automatically at checkout.
             </p>
           </div>
           <div class="faq-item">
             <h3>How does Minimum Order Value (MOV) work with wholesale discounts?</h3>
             <p>
-              By default, TierLock B2B evaluates MOV on the post-discount net subtotal so a $320 retail cart discounted 20% to $256 properly triggers a $300 MOV guard. Merchants can also toggle pre-discount MOV per rule.
+              By default, TierLock checks Minimum Order Value on the final discounted subtotal, so a $320 retail cart discounted 20% to $256 properly triggers a $300 minimum order guard. You can also check pre-discount subtotals per rule.
             </p>
           </div>
           <div class="faq-item">
@@ -1103,15 +1149,15 @@
             </p>
           </div>
           <div class="faq-item">
-            <h3>What happens if a buyer holds two different wholesale tags?</h3>
+            <h3>What happens if a buyer belongs to two different wholesale groups?</h3>
             <p>
-              Under the default <code>BEST_PRICE</code> strategy, TierLock B2B deterministically awards the lowest unit price. Merchants can switch to <code>PRIORITY</code> mode in settings to enforce explicit rule ranking instead.
+              By default, TierLock automatically gives the buyer the lowest qualifying unit price. You can switch to Rule Priority mode in settings anytime if you want a custom rule order instead.
             </p>
           </div>
           <div class="faq-item">
-            <h3>What happens to my store discounts if I uninstall TierLock B2B?</h3>
+            <h3>What happens to my store discounts if I uninstall TierLock?</h3>
             <p>
-              When you remove TierLock B2B, our idempotent <code>App Instance Removed</code> handler automatically deletes all TierLock-managed Wix Discount Rules so no orphaned wholesale discounts remain active.
+              When you remove TierLock from your Wix dashboard, all TierLock-managed store discounts are cleaned up automatically so no old wholesale discounts remain active.
             </p>
           </div>
         </div>
@@ -1120,7 +1166,7 @@
 
     <div class="container">
       <footer class="footer">
-        <span class="mono">TIERLOCK B2B | NATIVE WIX STORES WHOLESALE &amp; MOQ ENGINE</span>
+        <span class="mono">TIERLOCK: VOLUME DISCOUNTS, WHOLESALE &amp; MOQ | BUILT NATIVELY FOR WIX STORES</span>
         <div class="footer-links">
           <a href="./tierlock-b2b-privacy.html">Privacy Policy</a>
           <a href="mailto:shashwat.bindal2002@gmail.com">Support (shashwat.bindal2002@gmail.com)</a>
