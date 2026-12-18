@@ -653,11 +653,47 @@
       color: #475569;
     }
 
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .video-grid > * {
+      min-width: 0;
+    }
+
     .video-shell {
-      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    .video-card-kicker {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 6px;
+    }
+
+    .video-card-kicker.is-new {
+      color: #047857;
+    }
+
+    .video-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #0F172A;
+      margin-bottom: 14px;
     }
 
     .video-frame {
+      margin-top: auto;
       background: #0F172A;
       border: 1px solid #1E293B;
       border-radius: 14px;
@@ -756,7 +792,7 @@
 
     @media (max-width: 960px) {
       .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
-      .arch-grid, .faq-grid { grid-template-columns: 1fr; }
+      .arch-grid, .faq-grid, .video-grid { grid-template-columns: 1fr; }
       .proof-strip { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
       .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
@@ -799,7 +835,7 @@
         <span class="v-badge">V1.3.0 | LIVE ON WIX APP MARKET</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#walkthrough">4K Walkthrough</a>
+        <a href="#walkthrough">4K Walkthroughs</a>
         <a href="#architecture">Capabilities</a>
         <a href="#compare">Comparison</a>
         <a href="#pricing">Pricing</a>
@@ -926,31 +962,56 @@
 
     <section id="walkthrough" class="section">
       <div class="container">
-        <div class="section-kicker">4K 60FPS PRODUCT WALKTHROUGH | @SIGNALVAULTTOOLS</div>
-        <h2>Watch the 55-Second 4K Walkthrough</h2>
+        <div class="section-kicker">4K 60FPS PRODUCT WALKTHROUGHS | @SIGNALVAULTTOOLS</div>
+        <h2>Watch the 4K Product Walkthroughs</h2>
         <p class="section-desc">
-          See how TierLock adds customer-tag wholesale pricing, step-down volume tables, and minimum order quantity checks inside Wix Stores from a single product catalog.
+          See how TierLock runs customer-tag wholesale pricing, step-down volume tables, minimum order checks, bulk quick-order sheets, printable quote PDFs, repeat orders, and auto-VIP spend tiers inside Wix Stores from one product catalog.
         </p>
 
-        <div class="video-shell">
-          <div class="video-frame">
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/EH50_G4ykFw?rel=0"
-              title="TierLock: Wholesale and Volume Pricing for Wix Stores (55-Second 4K Walkthrough)"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
-            ></iframe>
-          </div>
-          <div class="video-bar">
-            <span class="video-bar-meta">TRUE 4K 60FPS WALKTHROUGH | WIX STORES WHOLESALE &amp; VOLUME TIERS</span>
-            <div class="video-bar-links">
-              <a href="https://youtu.be/EH50_G4ykFw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
-              <a href="https://www.youtube.com/playlist?list=PLD6wqEmus6BM" target="_blank" rel="noopener noreferrer">Wix Tutorials Playlist</a>
-              <a href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">@SignalVaultTools</a>
+        <div class="video-grid">
+          <article class="video-shell">
+            <div class="video-card-kicker">OVERVIEW | 55-SECOND WALKTHROUGH</div>
+            <h3 class="video-card-title">TierLock Overview: Wholesale Pricing, Volume Tiers &amp; MOQ Guard</h3>
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/EH50_G4ykFw?rel=0"
+                title="TierLock: Wholesale and Volume Pricing for Wix Stores (55-Second 4K Walkthrough)"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
             </div>
-          </div>
+            <div class="video-bar">
+              <span class="video-bar-meta">TRUE 4K 60FPS | WIX STORES WHOLESALE &amp; VOLUME TIERS</span>
+              <div class="video-bar-links">
+                <a href="https://youtu.be/EH50_G4ykFw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                <a href="https://www.youtube.com/playlist?list=PLD6wqEmus6BM" target="_blank" rel="noopener noreferrer">Wix Tutorials Playlist</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="video-shell">
+            <div class="video-card-kicker is-new">NEW IN V1.5 | FEATURE DEEP-DIVE</div>
+            <h3 class="video-card-title">TierLock v1.5 Feature Deep-Dive: Bulk Quick-Order Matrix, Printable Quote PDF, Repeat Last Order &amp; Auto-VIP Tiers</h3>
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/6zDw6tW1pm8?rel=0"
+                title="TierLock v1.5 Feature Deep-Dive: Bulk Quick-Order Matrix, Printable Quote PDF, Repeat Last Order and Auto-VIP Tiers"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-bar">
+              <span class="video-bar-meta">TRUE 4K 60FPS | BULK QUICK-ORDER, QUOTE PDF &amp; AUTO-VIP</span>
+              <div class="video-bar-links">
+                <a href="https://youtu.be/6zDw6tW1pm8" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+                <a href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">@SignalVaultTools</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
