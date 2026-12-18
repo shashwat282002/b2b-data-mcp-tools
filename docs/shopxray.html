@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopXRay | Instant Shopify App, Pixel, Privacy &amp; Accessibility Audit</title>
-  <meta name="description" content="Private Chrome and Edge extension for Shopify stores. Detects 142+ apps, live ad pixel IDs, 19 consent banners, privacy consent risks, and accessibility overlay traps on-device. Unlimited Free Core or $9/mo Pro." />
+  <title>ShopXRay v1.2.0 | Live Shopify Pixel Event Recorder, App &amp; Compliance Audit</title>
+  <meta name="description" content="Private Chrome and Edge extension for Shopify stores. ShopXRay v1.2.0 features a real-time Live Pixel Event Recorder (Meta, GA4, TikTok, Klaviyo, Pinterest, Snapchat), duplicate-order guard alerts, 142+ apps, 19 consent banners, privacy consent checks, and accessibility overlay detection. Free Core or $19 one-time Pro on Whop." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='4' fill='%2314181F' stroke='%23262C36' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%2310B981' stroke-width='1.6'/%3E%3Cline x1='12' y1='3.5' x2='12' y2='7.5' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='12' y1='16.5' x2='12' y2='20.5' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='3.5' y1='12' x2='7.5' y2='12' stroke='%2310B981' stroke-width='1.5'/%3E%3Cline x1='16.5' y1='12' x2='20.5' y2='12' stroke='%2310B981' stroke-width='1.5'/%3E%3Ccircle cx='12' cy='12' r='1.8' fill='%23E6EDF3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -101,6 +101,7 @@
     .hero-grid > *,
     .pricing-grid > *,
     .bench-grid > *,
+    .recorder-grid > *,
     .terminal-score-band > *,
     .term-quad > * {
       min-width: 0;
@@ -461,6 +462,66 @@
       margin-top: 3px;
     }
 
+    .recorder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .recorder-card {
+      background: #14181F;
+      border: 1px solid #262C36;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .recorder-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #262C36;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #10B981;
+    }
+
+    .recorder-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #E6EDF3;
+      margin-top: 4px;
+    }
+
+    .recorder-card p {
+      font-size: 13.5px;
+      color: #9BA7B4;
+    }
+
+    .recorder-note {
+      background: #14181F;
+      border: 1px solid #394250;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      font-size: 13px;
+      color: #9BA7B4;
+    }
+
+    .recorder-note strong {
+      color: #E6EDF3;
+    }
+
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -615,7 +676,7 @@
     .footer-links a:hover { color: #E6EDF3; }
 
     @media (max-width: 900px) {
-      .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero-grid, .pricing-grid, .recorder-grid { grid-template-columns: 1fr; }
       .bench-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-proof-bar { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
@@ -661,9 +722,10 @@
           <circle cx="12" cy="12" r="1.8" fill="#E6EDF3"/>
         </svg>
         <span class="brand-name">SHOPXRAY</span>
-        <span class="brand-ver">CHROME &amp; EDGE</span>
+        <span class="brand-ver">V1.2.0 | CHROME &amp; EDGE</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#recorder">Live Recorder</a>
         <a href="#walkthrough">4K Walkthrough</a>
         <a href="#compare">Compare Tools</a>
         <a href="#benchmark">20-Store Benchmark</a>
@@ -679,21 +741,21 @@
         <div>
           <div class="kicker">
             <span class="dot" aria-hidden="true"></span>
-            <span>CHROME &amp; EDGE EXTENSION | 100% PRIVATE ON-DEVICE SCAN</span>
+            <span>V1.2.0 CHROME &amp; EDGE EXTENSION | LIVE PIXEL RECORDER &amp; PRIVATE SCAN</span>
           </div>
-          <h1>Instant Shopify App, Pixel, Privacy &amp; Accessibility Audit.</h1>
+          <h1>Instant Shopify App, Live Pixel Event, Privacy &amp; Accessibility Audit.</h1>
           <p class="hero-sub">
-            One click inspects any Shopify store right inside your browser. Detects 142+ apps, pixels &amp; compliance risks, including live ad pixel IDs (no ad-account login needed), 19 consent banners, California CIPA privacy risks, and accessibility overlay traps.
+            One click inspects any Shopify store right inside your browser. ShopXRay v1.2.0 adds a real-time Live Pixel Event Recorder across Meta, GA4, TikTok, Klaviyo, Pinterest, and Snapchat with duplicate-order guard alerts, plus 142+ app checks, 19 consent banners, California CIPA privacy checks, and accessibility overlay detection.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#pricing">Free Forever Core + $9/mo Pro</a>
-            <a class="btn btn-secondary" href="#benchmark">View 20-Live-Store Audit</a>
-            <a class="btn btn-secondary" href="./shopxray-privacy.html">Privacy Policy</a>
+            <a class="btn btn-primary" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Get Pro ($19 on Whop)</a>
+            <a class="btn btn-secondary" href="#recorder">Live Pixel Recorder</a>
+            <a class="btn btn-secondary" href="#pricing">Free Core vs Pro</a>
           </div>
           <div class="hero-proof-bar">
             <div class="proof-cell">
-              <div class="proof-val">Instant</div>
-              <div class="proof-lbl">Page Scan</div>
+              <div class="proof-val">6 Platforms</div>
+              <div class="proof-lbl">Live Pixel Recorder</div>
             </div>
             <div class="proof-cell">
               <div class="proof-val">142+</div>
@@ -745,12 +807,63 @@
             </div>
           </div>
           <dl class="term-rows">
+            <div class="term-row"><dt>LIVE PIXEL RECORDER</dt><dd class="c-pass">Meta, GA4, TikTok, Klaviyo, Pinterest, Snap</dd></div>
+            <div class="term-row"><dt>DUPLICATE-ORDER GUARD</dt><dd class="c-warn">Flags repeated purchase &amp; missing dedup ID</dd></div>
             <div class="term-row"><dt>ACTIVE OVERLAY</dt><dd class="c-fail">EqualWeb (Active Widget)</dd></div>
-            <div class="term-row"><dt>LEFTOVER CODE</dt><dd class="c-warn">Old accessiBe code (no score penalty)</dd></div>
             <div class="term-row"><dt>CONSENT BANNERS</dt><dd>Shopify Privacy, OneTrust</dd></div>
-            <div class="term-row"><dt>FIX GUIDES</dt><dd class="c-pass">Store-Specific Theme &amp; Privacy Fixes</dd></div>
+            <div class="term-row"><dt>PRO EXPORT</dt><dd class="c-pass">1-Click CSV + Client PDF ($19 on Whop)</dd></div>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <section id="recorder" class="section">
+      <div class="container">
+        <div class="section-kicker">NEW IN V1.2.0 | LIVE PIXEL EVENT RECORDER</div>
+        <h2>Capture Live Ad Events Across 6 Platforms in Real Time</h2>
+        <p class="section-desc">
+          Browse any Shopify product page, add items to cart, or test checkout while ShopXRay v1.2.0 records live browser tracking events privately on your device. Catch double-counted purchases and broken conversion events before they waste ad spend.
+        </p>
+
+        <div class="recorder-grid">
+          <div class="recorder-card">
+            <div class="recorder-card-top">
+              <span>01 / REAL-TIME CAPTURE</span>
+              <span class="pill pill-pass">6 PLATFORMS</span>
+            </div>
+            <h3>Meta, GA4, TikTok, Klaviyo, Pinterest &amp; Snapchat</h3>
+            <p>
+              Records page views, product views, add-to-cart actions, checkout starts, and purchases in one clean timeline without logging into any ad account.
+            </p>
+          </div>
+
+          <div class="recorder-card">
+            <div class="recorder-card-top">
+              <span>02 / ATTRIBUTION SAFETY</span>
+              <span class="pill pill-warn">GUARD ALERTS</span>
+            </div>
+            <h3>Duplicate-Order Guard Alerts</h3>
+            <p>
+              Instantly flags double-fired purchase events, missing deduplication event IDs, and missing order values or currencies so reported revenue stays accurate.
+            </p>
+          </div>
+
+          <div class="recorder-card">
+            <div class="recorder-card-top">
+              <span>03 / CLIENT HANDOFF</span>
+              <span class="pill pill-pass">PRO $19 WHOP</span>
+            </div>
+            <h3>1-Click CSV Event Export</h3>
+            <p>
+              Export the full recorded event timeline, timestamps, platform names, and duplicate-order warnings straight to a clean CSV file for client audits and agency QA trackers.
+            </p>
+          </div>
+        </div>
+
+        <div class="recorder-note">
+          <span><strong>ShopXRay v1.2.0 Pro ($19 one-time on Whop):</strong> Includes 1-click Live Pixel Recorder CSV exports, store-specific fix snippets, and white-label client PDF reports with no monthly subscription.</span>
+          <a class="btn btn-primary" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Get Pro ($19 on Whop)</a>
+        </div>
       </div>
     </section>
 
@@ -808,7 +921,7 @@
             <tbody>
               <tr>
                 <td><strong>Pricing (Free vs Paid)</strong></td>
-                <td class="col-highlight"><strong class="c-pass">$0 Free Forever</strong><br>$9/mo or $79/yr Pro</td>
+                <td class="col-highlight"><strong class="c-pass">$0 Free Forever</strong><br>$19 one-time Pro (Whop)</td>
                 <td>~15 tokens Free<br><strong>$22-$55/mo</strong></td>
                 <td>Basic scan Free<br><strong>$45/mo</strong> / seat</td>
                 <td>No live tab audit<br><strong>$75-$250/mo</strong></td>
@@ -833,6 +946,14 @@
               <tr>
                 <td><strong>Live Ad Pixel IDs (No Login)</strong></td>
                 <td class="col-highlight"><span class="pill pill-pass">YES</span> Meta, GA4, GTM, Ads, Klaviyo, Clarity</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td><strong>Live Pixel Event Recorder (6 Platforms)</strong></td>
+                <td class="col-highlight"><span class="pill pill-pass">YES</span> Meta, GA4, TikTok, Klaviyo, Pinterest, Snap + Duplicate Guard</td>
                 <td>No</td>
                 <td>No</td>
                 <td>No</td>
@@ -864,7 +985,7 @@
               </tr>
               <tr>
                 <td><strong>White-Label Agency Client PDF + CSV/JSON</strong></td>
-                <td class="col-highlight"><span class="pill pill-pass">YES</span> Included in $9/mo</td>
+                <td class="col-highlight"><span class="pill pill-pass">YES</span> Included in $19 Pro</td>
                 <td>CSV only ($55/mo)</td>
                 <td>Pro ($45/mo)</td>
                 <td>CSV at $250/mo</td>
@@ -1029,10 +1150,10 @@
 
     <section id="pricing" class="section">
       <div class="container">
-        <div class="section-kicker">TRANSPARENT PRICING</div>
-        <h2>Unlimited Free Store Audits. $9/mo Agency Pro.</h2>
+        <div class="section-kicker">TRANSPARENT PRICING | SHOPXRAY V1.2.0</div>
+        <h2>Unlimited Free Store Audits. $19 One-Time Pro on Whop.</h2>
         <p class="section-desc">
-          No token counters, no forced signups, and no surprise billing. Upgrade only if you want full store-specific fix snippets, white-label client PDF reports, and CSV/JSON exports.
+          No token counters, no recurring monthly subscriptions, and no forced signups. Upgrade once on Whop if you want 1-click Live Pixel Recorder CSV exports, full store-specific fix snippets, and white-label client PDF reports.
         </p>
 
         <div class="pricing-grid">
@@ -1044,6 +1165,7 @@
               </div>
               <ul class="feat-list">
                 <li><strong>Unlimited private on-device scans</strong> with zero account and zero token caps</li>
+                <li><strong>Live Pixel Event Recorder:</strong> inspect real-time Meta, GA4, TikTok, Klaviyo, Pinterest, and Snapchat events with duplicate-order guard alerts</li>
                 <li><strong>Shopify, Shopify Plus &amp; Headless</strong> store and theme detection</li>
                 <li><strong>Detects 142+ apps, pixels &amp; compliance risks</strong> automatically</li>
                 <li><strong>Live Ad Pixel ID Finder</strong> (Meta, GA4, GTM, Google Ads, TikTok, Klaviyo, Clarity)</li>
@@ -1053,7 +1175,7 @@
               </ul>
             </div>
             <div class="mono" style="font-size:12px;color:#6E7A88;border-top:1px solid #262C36;padding-top:14px;">
-              CHROME &amp; EDGE EXTENSION | 100% PRIVATE ON-DEVICE SCAN | NO ACCOUNT REQUIRED
+              V1.2.0 CHROME &amp; EDGE EXTENSION | 100% PRIVATE ON-DEVICE SCAN | NO ACCOUNT REQUIRED
             </div>
           </div>
 
@@ -1061,19 +1183,23 @@
             <div>
               <div class="tier-top">
                 <span class="tier-name c-pass">ShopXRay Pro</span>
-                <span class="tier-price">$9 <small>/ mo or $79/yr ($6.58/mo)</small></span>
+                <span class="tier-price">$19 <small>one-time on Whop</small></span>
               </div>
               <ul class="feat-list">
                 <li><strong>Everything in Free Forever Core</strong>, with zero limits</li>
+                <li><strong>Live Pixel Event Recorder 1-Click CSV Export:</strong> export captured Meta, GA4, TikTok, Klaviyo, Pinterest, and Snapchat events plus duplicate-order guard alerts straight to spreadsheets</li>
                 <li><strong>Full Store-Specific Fix Pack:</strong> ready-to-paste Shopify theme, privacy consent, ad tracking, and accessibility fix snippets pre-filled with exact pixel IDs and flagged page elements</li>
                 <li><strong>White-Label Agency Client PDF Report:</strong> custom agency name and contact email stored locally for clean print-to-PDF client audits</li>
-                <li><strong>CSV &amp; JSON Report Exports</strong> for spreadsheets, QA tickets, and client trackers</li>
+                <li><strong>CSV &amp; JSON Audit Report Exports</strong> for spreadsheets, QA tickets, and client trackers</li>
                 <li><strong>Local 50-Scan Score History</strong> saved privately in your browser to prove compliance gains after fixes</li>
-                <li><strong>Instant Offline License Key</strong> billed securely via Dodo Payments</li>
+                <li><strong>Instant Pro Access on Whop</strong> with one-time checkout and zero monthly renewal fees</li>
               </ul>
             </div>
-            <div class="mono" style="font-size:12px;color:#10B981;border-top:1px solid #262C36;padding-top:14px;">
-              3x TO 28x CHEAPER THAN KOALA, AXE, STORE LEADS &amp; WAPPALYZER
+            <div style="border-top:1px solid #262C36;padding-top:16px;">
+              <a class="btn btn-primary" style="width:100%;margin-bottom:10px;" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Buy ShopXRay Pro ($19 on Whop)</a>
+              <div class="mono" style="font-size:11.5px;color:#10B981;">
+                ONE-TIME $19 CHECKOUT | PAYS FOR ITSELF IN ONE CLIENT AUDIT
+              </div>
             </div>
           </div>
         </div>
@@ -1082,10 +1208,12 @@
   </main>
 
   <footer class="container footer">
-    <span class="mono">SHOPXRAY | CHROME &amp; EDGE SHOPIFY AUDIT EXTENSION</span>
+    <span class="mono">SHOPXRAY V1.2.0 | CHROME &amp; EDGE SHOPIFY AUDIT EXTENSION</span>
     <div class="footer-links">
+      <a href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Buy Pro ($19 Whop)</a>
       <a href="./shopxray-privacy.html">Privacy Policy</a>
-      <a href="./">B2B Data MCP Suite</a>
+      <a href="./apify-benchmarks.html">Apify Benchmarks</a>
+      <a href="./">Portfolio Hub</a>
       <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>

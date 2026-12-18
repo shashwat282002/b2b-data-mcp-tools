@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apify Reliability &amp; Cost Migration Benchmarks | Shashwat Bindal</title>
+  <meta name="description" content="Reproducible reliability and cost migration guide for 3 live B2B Apify Actors: Website Contact and Email Verifier ($1.20/1k, $0 empty), Unified ATS Jobs ($1.50/1k, $0 board check), and Shopify Store Catalog Intelligence ($1.60/1k, $0 non-match)." />
+  <meta property="og:title" content="Apify Reliability &amp; Cost Migration Benchmarks" />
+  <meta property="og:description" content="Compare predictable flat pricing, $0 empty-target billing, zero proxy overhead, and drop-in n8n and CSV workflows across 3 high-demand B2B Apify Actors." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3Crect x='15.5' y='10.5' width='3' height='3' fill='%231D4ED8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #F7F8FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #1D4ED8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .topbar {
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #0F172A;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-name {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0F172A;
+    }
+
+    .v-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 2px 7px;
+      border-radius: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .nav-links a { color: #475569; }
+    .nav-links a:hover { color: #0F172A; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 56px 0 52px;
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero-grid > *,
+    .card-grid-3 > *,
+    .card-grid-2 > *,
+    .calc-grid > *,
+    .calc-results > *,
+    .ledger-meta > * {
+      min-width: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      max-width: 100%;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 18px;
+    }
+
+    .kicker > span:last-child { min-width: 0; }
+
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 auto;
+      margin-top: 5px;
+      background: #047857;
+      display: inline-block;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #0F172A;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: #475569;
+      max-width: 570px;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 16px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: 1px solid #CBD5E1;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover { text-decoration: none; }
+
+    .btn-primary {
+      background: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    .btn-secondary:hover {
+      background: #F1F5F9;
+      border-color: #94A3B8;
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 11px;
+    }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #DCE2EA;
+      background: #F8FAFC;
+    }
+
+    .proof-cell {
+      padding: 13px 14px;
+      border-right: 1px solid #DCE2EA;
+    }
+
+    .proof-cell:last-child { border-right: none; }
+
+    .proof-val {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .proof-lbl {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-top: 4px;
+    }
+
+    .ledger-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+
+    .ledger-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    .ledger-status {
+      color: #34D399;
+      font-weight: 700;
+    }
+
+    .ledger-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .ledger-meta-cell {
+      padding: 10px 16px;
+      border-right: 1px solid #E2E8F0;
+    }
+
+    .ledger-meta-cell:last-child { border-right: none; }
+
+    .meta-k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+    }
+
+    .meta-v {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .ledger-table th,
+    .ledger-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    .ledger-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      background: #FFFFFF;
+    }
+
+    .ledger-table td.num,
+    .ledger-table th.num {
+      text-align: right;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ledger-checks {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #F8FAFC;
+    }
+
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #E2E8F0;
+      gap: 10px;
+    }
+
+    .check-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .check-k { color: #475569; }
+    .check-pass { color: #047857; font-weight: 700; }
+
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid #DCE2EA;
+    }
+
+    .section-white { background: #FFFFFF; }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: #475569;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #DCE2EA;
+      background: #FFFFFF;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .data-table th,
+    .data-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid #E2E8F0;
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table th {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      background: #F8FAFC;
+      white-space: nowrap;
+    }
+
+    .data-table td { color: #334155; }
+
+    .data-table td.num,
+    .data-table th.num {
+      text-align: right;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .actor-title {
+      font-weight: 700;
+      color: #0F172A;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .actor-sub {
+      font-size: 12px;
+      color: #64748B;
+      display: block;
+    }
+
+    .pill {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .pill-blue {
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .pill-green {
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+    }
+
+    .pill-amber {
+      color: #B45309;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .bench-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bench-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .bench-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D4ED8;
+    }
+
+    .bench-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .bench-price-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bench-price {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .bench-price-note {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #047857;
+    }
+
+    .bench-card p {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .scenario-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .scenario-title {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #64748B;
+      margin-bottom: 6px;
+    }
+
+    .scenario-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #334155;
+      padding: 3px 0;
+    }
+
+    .scenario-line strong {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      color: #0F172A;
+    }
+
+    .scenario-line.scenario-save strong {
+      color: #047857;
+    }
+
+    .spec-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .spec-bullets li {
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .spec-bullets li::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: #047857;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .calc-panel {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 24px 26px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin-bottom: 7px;
+    }
+
+    .field-val {
+      color: #0F172A;
+      font-size: 12px;
+    }
+
+    .calc-select,
+    .calc-range {
+      width: 100%;
+    }
+
+    .calc-select {
+      height: 40px;
+      padding: 0 12px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #0F172A;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 2px;
+    }
+
+    .calc-range {
+      accent-color: #1D4ED8;
+      cursor: pointer;
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .calc-stat {
+      background: #F8FAFC;
+      border: 1px solid #DCE2EA;
+      padding: 14px 16px;
+    }
+
+    .calc-stat.calc-stat-accent {
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+    }
+
+    .calc-stat-k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+      margin-bottom: 5px;
+    }
+
+    .calc-stat-v {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .calc-stat-accent .calc-stat-v {
+      color: #047857;
+    }
+
+    .calc-stat-sub {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1D4ED8;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .step-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .cta-banner {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 22px 24px;
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .cta-banner-copy {
+      max-width: 680px;
+    }
+
+    .cta-banner-title {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+
+    .cta-banner-text {
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .footer {
+      padding: 32px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 12.5px;
+      color: #64748B;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a { color: #475569; }
+    .footer-links a:hover { color: #0F172A; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .card-grid-3, .card-grid-2, .calc-grid { grid-template-columns: 1fr; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
+      .topbar-inner { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 8px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; font-size: 12.5px; }
+      h1 { font-size: 30px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 10px 16px; }
+      .hero { padding: 36px 0; }
+      .section { padding: 40px 0; }
+      h1 { font-size: 27px; }
+      h2 { font-size: 23px; }
+      .ledger-head { flex-wrap: wrap; gap: 6px; }
+      .ledger-meta { grid-template-columns: 1fr; }
+      .ledger-meta-cell { border-right: none; border-bottom: 1px solid #E2E8F0; }
+      .ledger-meta-cell:last-child { border-bottom: none; }
+      .check-row { flex-wrap: wrap; }
+      .bench-card, .calc-panel, .step-card, .cta-banner { padding: 18px 16px; }
+      .calc-results { grid-template-columns: 1fr; }
+      .bench-head { flex-wrap: wrap; }
+      .btn { max-width: 100%; height: auto; min-height: 38px; padding: 8px 14px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="Shashwat Bindal Product Hub">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
+          <path d="M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
+          <rect x="15.5" y="10.5" width="3" height="3" fill="#1D4ED8" />
+        </svg>
+        <span class="brand-name">SHASHWAT BINDAL</span>
+        <span class="v-badge">APIFY BENCHMARKS</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./">Portfolio Hub</a>
+        <a href="#matrix">Comparison Matrix</a>
+        <a href="#actors">3 Core Actors</a>
+        <a href="#estimator">Cost Estimator</a>
+        <a href="#migration">Migration Guide</a>
+        <a href="https://apify.com/shashwatbindal?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Apify Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>REPRODUCIBLE RELIABILITY &amp; COST MIGRATION GUIDE</span>
+          </div>
+          <h1>Predictable B2B Data Runs. Zero Credits Wasted on Empty Targets.</h1>
+          <p class="hero-sub">
+            Built for revenue teams, agencies, and automation builders tired of high failure rates, unexpected proxy bills, and paying for dead domains or empty job boards. Every Actor below is tested daily, bills $0 on empty or non-matching targets, and drops straight into n8n, Google Sheets, Make, and CSV pipelines.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#actors">Compare Top 3 Actors</a>
+            <a class="btn btn-secondary" href="#estimator">Estimate Run Cost</a>
+            <a class="btn btn-secondary" href="#migration">5-Minute Migration</a>
+          </div>
+          <div class="proof-strip" aria-label="Reliability guarantees">
+            <div class="proof-cell">
+              <div class="proof-val">$0.00</div>
+              <div class="proof-lbl">Empty-Target Charge</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">$0.00</div>
+              <div class="proof-lbl">Proxy Overhead</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">10 / 10</div>
+              <div class="proof-lbl">Daily Health Checks</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">n8n + CSV</div>
+              <div class="proof-lbl">Drop-In Output</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="ledger-card" aria-label="Benchmark billing summary">
+          <div class="ledger-head">
+            <span>VERIFIED RELIABILITY &amp; BILLING LEDGER</span>
+            <span class="ledger-status">Live</span>
+          </div>
+          <div class="ledger-meta">
+            <div class="ledger-meta-cell">
+              <div class="meta-k">FREE TRIAL CREDITS</div>
+              <div class="meta-v">Apify Free Monthly Tier</div>
+            </div>
+            <div class="ledger-meta-cell">
+              <div class="meta-k">HEALTH MONITORING</div>
+              <div class="meta-v">Automated Daily Checks</div>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>High-Demand Category</th>
+                  <th class="num">All-In Rate</th>
+                  <th class="num">Empty Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="#actor-email">B2B Contact &amp; Email Verifier</a></td>
+                  <td class="num">$1.20 / 1k</td>
+                  <td class="num" style="color:#047857;font-weight:700;">$0.00</td>
+                </tr>
+                <tr>
+                  <td><a href="#actor-ats">Unified ATS Jobs &amp; Leads</a></td>
+                  <td class="num">$1.50 / 1k</td>
+                  <td class="num" style="color:#047857;font-weight:700;">$0.00</td>
+                </tr>
+                <tr>
+                  <td><a href="#actor-shopify">Shopify Store Catalog Intel</a></td>
+                  <td class="num">$1.60 / 1k</td>
+                  <td class="num" style="color:#047857;font-weight:700;">$0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ledger-checks">
+            <div class="check-row">
+              <span class="check-k">EMPTY OR NON-MATCHING TARGETS</span>
+              <span class="check-pass">$0.00 CHARGED</span>
+            </div>
+            <div class="check-row">
+              <span class="check-k">RESIDENTIAL PROXY ADD-ONS</span>
+              <span class="check-pass">NOT REQUIRED</span>
+            </div>
+            <div class="check-row">
+              <span class="check-k">OFFICIAL N8N TEMPLATE #25191</span>
+              <a class="check-pass" href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">APPROVED</a>
+            </div>
+            <div class="check-row">
+              <span class="check-k">CSV / SHEETS / MAKE COMPATIBLE</span>
+              <span class="check-pass">FLAT SCHEMA</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="matrix" class="section">
+      <div class="container">
+        <div class="section-kicker">01 / SIDE-BY-SIDE RELIABILITY &amp; COST MATRIX</div>
+        <h2>Why Teams Migrate Out of High-Failure Scraping Categories</h2>
+        <p class="section-desc">
+          When a lead enrichment or store-monitoring scraper silently fails 6% to 20% of runs, teams lose hours re-running batches and burn credits on dead pages. Here is how our three highest-demand live Apify Actors solve those gaps with transparent, verifiable billing.
+        </p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category &amp; Live Apify Actor</th>
+                <th class="num">All-In Rate</th>
+                <th class="num">Empty Target</th>
+                <th>Common Legacy Scraper Pain Points</th>
+                <th>Our Reliability &amp; Cost Guarantee</th>
+                <th class="num">Try Free</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">B2B Website Contact &amp; Email Verifier</a>
+                  <span class="actor-sub">Ranked business emails, team contacts, socials &amp; deliverability grades</span>
+                </td>
+                <td class="num"><strong>$1.20 / 1,000</strong><br /><span style="font-size:11px;color:#64748B;">all-in domains</span></td>
+                <td class="num"><span class="pill pill-green">$0 Empty</span></td>
+                <td>High run failure rates (up to 19.7% failed runs and 20%+ aborted runs in legacy tools), credit charges on unreachable sites, and unverified placeholder emails.</td>
+                <td>Direct live website checks with zero proxy surcharges, real mail-server deliverability grading, and $0 charged whenever a domain is unreachable or empty.</td>
+                <td class="num"><a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Free</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Unified ATS Jobs &amp; Hiring Leads</a>
+                  <span class="actor-sub">Live Greenhouse, Lever, Ashby, Workday + 8 more job boards</span>
+                </td>
+                <td class="num"><strong>$1.50 / 1,000</strong><br /><span style="font-size:11px;color:#64748B;">live jobs</span></td>
+                <td class="num"><span class="pill pill-green">$0 Board Check</span></td>
+                <td>Extra per-board lookup fees even when a company has zero matching roles, 6.5%+ failed run rates, unsorted stale listings, and missing Workday or Ashby coverage.</td>
+                <td>Direct live feeds across 12 hiring platforms sorted newest-first, USD salary parsing, hiring surge signals, delta-only mode, and $0 charged for empty boards.</td>
+                <td class="num"><a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Free</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <a class="actor-title" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Shopify Store Catalog Intelligence</a>
+                  <span class="actor-sub">Shopify, Shopify Plus &amp; WooCommerce stack, SKUs &amp; contacts</span>
+                </td>
+                <td class="num"><strong>$1.60 / 1,000</strong><br /><span style="font-size:11px;color:#64748B;">stores ($0.60 SKUs)</span></td>
+                <td class="num"><span class="pill pill-green">$0 Non-Match</span></td>
+                <td>2% to 20%+ run failure and abort churn, stale cached store directories that miss recent app installs, and full billing on non-Shopify or filtered-out domains.</td>
+                <td>Live verification of store platform, 62+ installed apps (with include/exclude filters), full product pricing and stock telemetry, and $0 billed on non-matches.</td>
+                <td class="num"><a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Free</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="actors" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">02 / ACTOR DEEP DIVES &amp; REAL-WORLD COST BREAKDOWNS</div>
+        <h2>Three Production Actors Ready for Immediate Switch-Over</h2>
+        <p class="section-desc">
+          Test any Actor on 25 of your own target domains or companies using Apify's free monthly credits before moving a full workflow. Every Actor outputs clean, flat tables ready for CSV download, Google Sheets, Clay, Make, or n8n.
+        </p>
+
+        <div class="card-grid-3">
+          <article id="actor-email" class="bench-card">
+            <div>
+              <div class="bench-head">
+                <span class="bench-num">ACTOR 01 | CONTACT ENRICHMENT</span>
+                <span class="pill pill-green">$0 EMPTY</span>
+              </div>
+              <h3>B2B Website Contact &amp; Email Verifier</h3>
+              <div class="bench-price-row">
+                <span class="bench-price">$1.20</span>
+                <span class="bench-price-note">/ 1,000 domains all-in</span>
+              </div>
+              <p>
+                Built for outbound and RevOps teams who want verified company contacts without burning credits on parked, broken, or empty websites.
+              </p>
+              <div class="scenario-box">
+                <div class="scenario-title">Sample 10,000-Domain Batch (20% Dead Sites)</div>
+                <div class="scenario-line"><span>Valid domains enriched</span><strong>8,000</strong></div>
+                <div class="scenario-line"><span>Dead or empty sites billed</span><strong>$0.00</strong></div>
+                <div class="scenario-line scenario-save"><span>Total predictable cost</span><strong>$9.60</strong></div>
+              </div>
+              <ul class="spec-bullets">
+                <li>Ranked best business email plus team and founder contacts</li>
+                <li>Live email deliverability grades (MX, SPF, DMARC) to protect sender reputation</li>
+                <li>6 social links, formatted phone numbers, and 65+ website technology signals</li>
+                <li>Instant CSV, Google Sheets, Clay, and n8n Template #25191 compatibility</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Free on Apify</a>
+              <a class="btn btn-secondary btn-sm" href="https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/" target="_blank" rel="noopener noreferrer">n8n Template</a>
+            </div>
+          </article>
+
+          <article id="actor-ats" class="bench-card">
+            <div>
+              <div class="bench-head">
+                <span class="bench-num">ACTOR 02 | HIRING SIGNALS</span>
+                <span class="pill pill-green">$0 BOARD CHECK</span>
+              </div>
+              <h3>Unified ATS Jobs &amp; Hiring Leads</h3>
+              <div class="bench-price-row">
+                <span class="bench-price">$1.50</span>
+                <span class="bench-price-note">/ 1,000 live jobs</span>
+              </div>
+              <p>
+                Monitor live hiring surges across Greenhouse, Lever, Ashby, Workday, and 8 additional enterprise job boards without paying per-board check fees.
+              </p>
+              <div class="scenario-box">
+                <div class="scenario-title">Sample 1,000 Boards Checked (40% No New Roles)</div>
+                <div class="scenario-line"><span>Empty boards billed</span><strong>$0.00</strong></div>
+                <div class="scenario-line"><span>New matching jobs extracted</span><strong>4,000</strong></div>
+                <div class="scenario-line scenario-save"><span>Total predictable cost</span><strong>$6.00</strong></div>
+              </div>
+              <ul class="spec-bullets">
+                <li>Live Greenhouse, Lever, Ashby, Workday, SmartRecruiters, Teamtailor + 6 more</li>
+                <li>Normalized USD salary ranges, 40+ tech stack tags, and hiring surge scores</li>
+                <li>New-or-changed delta tracking so recurring runs never pay twice for old jobs</li>
+                <li>Includes 25-row zero-signup sample CSV and 4K n8n setup walkthrough</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Free on Apify</a>
+              <a class="btn btn-secondary btn-sm" href="./samples/ats_hiring_surge_dec2026_sample.csv" download="ats_hiring_surge_dec2026_sample.csv">25-Row Sample CSV</a>
+            </div>
+          </article>
+
+          <article id="actor-shopify" class="bench-card">
+            <div>
+              <div class="bench-head">
+                <span class="bench-num">ACTOR 03 | ECOMMERCE INTEL</span>
+                <span class="pill pill-green">$0 NON-MATCH</span>
+              </div>
+              <h3>Shopify Store Catalog Intelligence</h3>
+              <div class="bench-price-row">
+                <span class="bench-price">$1.60</span>
+                <span class="bench-price-note">/ 1,000 stores ($0.60 SKUs)</span>
+              </div>
+              <p>
+                Verify live Shopify, Shopify Plus, and WooCommerce stores, detect installed apps, and pull product catalog pricing with $0 charged for filtered-out domains.
+              </p>
+              <div class="scenario-box">
+                <div class="scenario-title">Sample 5,000 Domains (35% Non-Matching)</div>
+                <div class="scenario-line"><span>Qualified stores matched</span><strong>3,250</strong></div>
+                <div class="scenario-line"><span>Non-matching domains billed</span><strong>$0.00</strong></div>
+                <div class="scenario-line scenario-save"><span>Total predictable cost</span><strong>$5.20</strong></div>
+              </div>
+              <ul class="spec-bullets">
+                <li>Detects 62+ ecommerce apps with include/exclude targeting filters</li>
+                <li>Full product pricing, variant count, catalog depth, and stock availability</li>
+                <li>Verified business contact emails plus Shopify Plus storefront confirmation</li>
+                <li>Direct CSV export plus Make.com and n8n agency prospecting templates</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Free on Apify</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/shashwat282002/b2b-data-mcp-tools/tree/main/n8n_templates" target="_blank" rel="noopener noreferrer">n8n Templates</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="section">
+      <div class="container">
+        <div class="section-kicker">03 / INTERACTIVE RUN COST ESTIMATOR</div>
+        <h2>Calculate Your Exact Cost With $0 Empty-Target Billing</h2>
+        <p class="section-desc">
+          Adjust your batch size and typical dead, empty, or filtered-out percentage to see exactly what you pay with our flat transparent pricing and zero proxy fees.
+        </p>
+
+        <div class="calc-panel">
+          <div class="calc-grid">
+            <div>
+              <div class="field-group">
+                <label class="field-label" for="actor-select">
+                  <span>Select Live Apify Actor</span>
+                  <span class="field-val" id="calc-rate-label">$1.20 / 1,000</span>
+                </label>
+                <select id="actor-select" class="calc-select">
+                  <option value="email">B2B Website Contact &amp; Email Verifier ($1.20 / 1,000 domains)</option>
+                  <option value="ats">Unified ATS Jobs &amp; Hiring Leads ($1.50 / 1,000 jobs)</option>
+                  <option value="shopify">Shopify Store Catalog Intelligence ($1.60 / 1,000 stores)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="target-count">
+                  <span id="calc-unit-label">Total Domains in Batch</span>
+                  <span class="field-val" id="calc-count-val">10,000</span>
+                </label>
+                <input id="target-count" class="calc-range" type="range" min="1000" max="50000" step="1000" value="10000" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="empty-pct">
+                  <span id="calc-empty-label">Dead / Empty Target Rate</span>
+                  <span class="field-val" id="calc-empty-val">20%</span>
+                </label>
+                <input id="empty-pct" class="calc-range" type="range" min="0" max="60" step="5" value="20" />
+              </div>
+            </div>
+
+            <div>
+              <div class="calc-results">
+                <div class="calc-stat calc-stat-accent">
+                  <div class="calc-stat-k">Estimated Total Cost</div>
+                  <div class="calc-stat-v" id="calc-total-cost">$9.60</div>
+                  <div class="calc-stat-sub">Includes $0 proxy overhead</div>
+                </div>
+                <div class="calc-stat">
+                  <div class="calc-stat-k">Credits Saved on Empty</div>
+                  <div class="calc-stat-v" id="calc-saved-cost">$2.40</div>
+                  <div class="calc-stat-sub" id="calc-skipped-note">2,000 skipped at $0.00</div>
+                </div>
+                <div class="calc-stat">
+                  <div class="calc-stat-k">Valid Records Billed</div>
+                  <div class="calc-stat-v" id="calc-billed-count">8,000</div>
+                  <div class="calc-stat-sub">Only verified results count</div>
+                </div>
+                <div class="calc-stat">
+                  <div class="calc-stat-k">Effective Cost / 1,000</div>
+                  <div class="calc-stat-v" id="calc-eff-rate">$0.96</div>
+                  <div class="calc-stat-sub">Across total input batch</div>
+                </div>
+              </div>
+              <a id="calc-cta-link" class="btn btn-primary" style="width:100%;" href="https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Try Selected Actor Free on Apify</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="migration" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">04 / REPRODUCIBLE 5-MINUTE MIGRATION PLAYBOOK</div>
+        <h2>How to Benchmark &amp; Switch Without Disrupting Live Pipelines</h2>
+        <p class="section-desc">
+          Follow these three repeatable steps to validate completion rate, data freshness, and exact cost against your current setup before moving production volume.
+        </p>
+
+        <div class="card-grid-3">
+          <div class="step-card">
+            <span class="step-num">Step 01 | Side-by-Side Test</span>
+            <h3>Run 25 Real Targets at $0 Upfront</h3>
+            <p>
+              Open any of the three Actors on Apify using free monthly credits. Paste 25 domains, job boards, or Shopify stores from your current list and compare completed rows, field depth, and total billed amount.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 02 | Connect Your Stack</span>
+            <h3>Drop Into n8n, Sheets, Make, or CSV</h3>
+            <p>
+              Export straight to CSV or connect directly inside n8n (Official Approved Template #25191), Make.com blueprints, Google Sheets, or Clay without managing proxy pools or custom servers.
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">Step 03 | Cap &amp; Automate</span>
+            <h3>Set Hard Budget Caps &amp; Delta Mode</h3>
+            <p>
+              Apply Apify's built-in per-run spend limit, rely on $0 billing for empty or non-matching targets, and enable incremental delta checks on recurring schedules so you only pay for fresh records.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div class="cta-banner-copy">
+            <div class="cta-banner-title">Need All 10 Live Actors or Ready-Made Workflow Templates?</div>
+            <p class="cta-banner-text">
+              Explore all 10 live zero-proxy Actors on Apify Store or grab copy-paste n8n, Make.com, Google Sheets, and Clay templates from our public GitHub repository.
+            </p>
+          </div>
+          <div class="cta-row" style="margin-bottom:0;">
+            <a class="btn btn-primary btn-sm" href="https://apify.com/shashwatbindal?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Browse All 10 on Apify</a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Open Workflow Templates</a>
+            <a class="btn btn-secondary btn-sm" href="./">Back to Portfolio Hub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <footer class="footer">
+        <span class="mono">SHASHWAT BINDAL | APIFY RELIABILITY &amp; COST BENCHMARKS</span>
+        <div class="footer-links">
+          <a href="./">Portfolio Hub</a>
+          <a href="./shopxray.html">ShopXRay v1.2.0</a>
+          <a href="https://apify.com/shashwatbindal?utm_source=github_pages&amp;utm_medium=benchmarks" target="_blank" rel="noopener noreferrer">Apify Store</a>
+          <a href="https://whop.com/signalvault-b2b/" target="_blank" rel="noopener noreferrer">Whop Storefront</a>
+          <a href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">YouTube (@SignalVaultTools)</a>
+          <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:shashwat.bindal2002@gmail.com">Support (shashwat.bindal2002@gmail.com)</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var actors = {
+        email: {
+          rate: 1.20,
+          unitLabel: "Total Domains in Batch",
+          emptyLabel: "Dead / Empty Domain Rate",
+          rateLabel: "$1.20 / 1,000",
+          ctaLabel: "Try Contact & Email Verifier Free on Apify",
+          url: "https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github_pages&utm_medium=benchmarks"
+        },
+        ats: {
+          rate: 1.50,
+          unitLabel: "Total Jobs & Empty Checks Evaluated",
+          emptyLabel: "Empty Board / Filtered Share",
+          rateLabel: "$1.50 / 1,000",
+          ctaLabel: "Try Unified ATS Jobs Free on Apify",
+          url: "https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github_pages&utm_medium=benchmarks"
+        },
+        shopify: {
+          rate: 1.60,
+          unitLabel: "Total Store Domains in Batch",
+          emptyLabel: "Non-Matching Store Rate",
+          rateLabel: "$1.60 / 1,000",
+          ctaLabel: "Try Shopify Store Catalog Intel Free on Apify",
+          url: "https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github_pages&utm_medium=benchmarks"
+        }
+      };
+
+      var selectEl = document.getElementById("actor-select");
+      var countEl = document.getElementById("target-count");
+      var emptyEl = document.getElementById("empty-pct");
+      var rateLabelEl = document.getElementById("calc-rate-label");
+      var unitLabelEl = document.getElementById("calc-unit-label");
+      var emptyLabelEl = document.getElementById("calc-empty-label");
+      var countValEl = document.getElementById("calc-count-val");
+      var emptyValEl = document.getElementById("calc-empty-val");
+      var totalCostEl = document.getElementById("calc-total-cost");
+      var savedCostEl = document.getElementById("calc-saved-cost");
+      var skippedNoteEl = document.getElementById("calc-skipped-note");
+      var billedCountEl = document.getElementById("calc-billed-count");
+      var effRateEl = document.getElementById("calc-eff-rate");
+      var ctaLinkEl = document.getElementById("calc-cta-link");
+
+      if (!selectEl || !countEl || !emptyEl) return;
+
+      function fmtInt(n) {
+        return Math.round(n).toLocaleString("en-US");
+      }
+
+      function fmtUsd(v) {
+        return "$" + v.toFixed(2);
+      }
+
+      function render() {
+        var cfg = actors[selectEl.value] || actors.email;
+        var total = Number(countEl.value) || 10000;
+        var pct = Number(emptyEl.value) || 0;
+        var skipped = Math.round(total * (pct / 100));
+        var billed = Math.max(0, total - skipped);
+        var cost = (billed / 1000) * cfg.rate;
+        var saved = (skipped / 1000) * cfg.rate;
+        var effRate = total > 0 ? (cost / (total / 1000)) : 0;
+
+        rateLabelEl.textContent = cfg.rateLabel;
+        unitLabelEl.textContent = cfg.unitLabel;
+        emptyLabelEl.textContent = cfg.emptyLabel;
+        countValEl.textContent = fmtInt(total);
+        emptyValEl.textContent = pct + "%";
+        totalCostEl.textContent = fmtUsd(cost);
+        savedCostEl.textContent = fmtUsd(saved);
+        skippedNoteEl.textContent = fmtInt(skipped) + " skipped at $0.00";
+        billedCountEl.textContent = fmtInt(billed);
+        effRateEl.textContent = fmtUsd(effRate);
+        ctaLinkEl.href = cfg.url;
+        ctaLinkEl.textContent = cfg.ctaLabel;
+      }
+
+      selectEl.addEventListener("change", render);
+      countEl.addEventListener("input", render);
+      emptyEl.addEventListener("input", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

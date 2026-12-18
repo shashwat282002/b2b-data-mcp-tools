@@ -58,6 +58,7 @@
       align-items: center;
       gap: 10px;
       color: #0F172A;
+      flex-shrink: 0;
     }
 
     .brand:hover { text-decoration: none; }
@@ -68,6 +69,7 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       color: #0F172A;
+      white-space: nowrap;
     }
 
     .v-badge {
@@ -80,17 +82,18 @@
       padding: 2px 7px;
       border-radius: 2px;
       letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       font-size: 13px;
       font-weight: 500;
     }
 
-    .nav-links a { color: #475569; }
+    .nav-links a { color: #475569; white-space: nowrap; }
     .nav-links a:hover { color: #0F172A; text-decoration: none; }
 
     .container {
@@ -907,11 +910,12 @@
         <span class="v-badge">PORTFOLIO HUB</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#apps">Apps &amp; Extensions</a>
+        <a href="#apps">Apps</a>
         <a href="#demos">4K Demos</a>
-        <a href="#actors">10 Apify Actors</a>
-        <a href="#services">Services &amp; Whop</a>
-        <a href="#directory">Privacy &amp; Datasets</a>
+        <a href="#actors">Apify Actors</a>
+        <a href="./apify-benchmarks.html">Benchmarks</a>
+        <a href="#services">Services</a>
+        <a href="#directory">Directory</a>
         <a href="https://whop.com/signalvault-b2b/" target="_blank" rel="noopener noreferrer">Whop Store</a>
         <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -1065,20 +1069,21 @@
             <div>
               <div class="arch-head">
                 <span class="arch-num">EXT 02 | CHROME &amp; EDGE</span>
-                <span class="pill pill-blue">FREE CORE / $9 PRO</span>
+                <span class="pill pill-blue">V1.2.0 | FREE / $19 PRO</span>
               </div>
-              <h3>ShopXRay</h3>
+              <h3>ShopXRay v1.2.0</h3>
               <p>
-                Private Chrome and Edge extension that scans any Shopify store on-device for 142+ apps, live ad pixel IDs, 19 consent banners, privacy compliance risks, and accessibility overlay traps.
+                Private Chrome and Edge extension for Shopify stores featuring a real-time Live Pixel Event Recorder, duplicate-order guard alerts, 142+ app checks, 19 consent banners, privacy checks, and accessibility overlay detection.
               </p>
               <ul class="spec-bullets">
-                <li>Detects Shopify Plus, storefront apps, and live Meta, Google, and TikTok pixel IDs</li>
-                <li>Flags pre-consent tracking leaks, CIPA privacy risks, and accessibility overlay traps</li>
+                <li>Live Pixel Event Recorder for Meta, GA4, TikTok, Klaviyo, Pinterest, and Snapchat</li>
+                <li>Duplicate-order guard alerts plus 1-click CSV export in ShopXRay Pro ($19 on Whop)</li>
                 <li>100% private on-device scan with zero shopper data sent to external servers</li>
               </ul>
             </div>
             <div class="card-actions">
               <a class="btn btn-primary btn-sm" href="./shopxray.html">Product Page</a>
+              <a class="btn btn-secondary btn-sm" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Get Pro ($19 Whop)</a>
               <a class="btn btn-secondary btn-sm" href="./shopxray-privacy.html">Privacy Policy</a>
             </div>
           </article>
@@ -1087,16 +1092,16 @@
             <div>
               <div class="arch-head">
                 <span class="arch-num">APP 03 | SHOPIFY</span>
-                <span class="pill pill-neutral">WEB PIXELS</span>
+                <span class="pill pill-blue">V1.1.0 | WEB PIXELS</span>
               </div>
-              <h3>PixelPulse</h3>
+              <h3>PixelPulse v1.1.0</h3>
               <p>
-                Shopify tracking and Web Pixels compliance monitor for pixel health, strict Web Pixel consent gating, CIPA/ADA checks, and mandatory Shopify GDPR webhooks.
+                Shopify tracking and Web Pixels compliance monitor featuring Live Match Quality Drift Alerts, Duplicate Order Replay Audit, strict consent gating, privacy checks, and mandatory Shopify GDPR webhooks.
               </p>
               <ul class="spec-bullets">
-                <li>Monitors Shopify Web Pixels and storefront consent-mode telemetry</li>
-                <li>Strict zero shopper PII storage architecture</li>
-                <li>Implements mandatory Shopify GDPR customer and shop webhooks</li>
+                <li>Live Match Quality Drift Alerts catching Meta and GA4 signal drops automatically</li>
+                <li>Duplicate Order Replay Audit to prevent double-counted browser and server purchases</li>
+                <li>Strict zero shopper personal-data storage with Shopify privacy webhooks</li>
               </ul>
             </div>
             <div class="card-actions">
@@ -1109,16 +1114,16 @@
             <div>
               <div class="arch-head">
                 <span class="arch-num">APP 04 | JIRA CLOUD</span>
-                <span class="pill pill-green">ATLASSIAN FORGE</span>
+                <span class="pill pill-green">V1.1.0 | ATLASSIAN FORGE</span>
               </div>
-              <h3>SprintCap</h3>
+              <h3>SprintCap v1.1.0</h3>
               <p>
-                Native sprint capacity planner and overload radar for Jira Cloud. Hosted 100% on Atlassian Forge under Runs on Atlassian zero-egress architecture with strictly read-only Jira scopes.
+                Native sprint capacity planner, velocity forecaster, and overload radar for Jira Cloud. Hosted 100% on Atlassian Forge under Runs on Atlassian zero-egress architecture with strictly read-only Jira access.
               </p>
               <ul class="spec-bullets">
-                <li>100% hosted on Atlassian Forge with zero external egress servers</li>
-                <li>Strictly read-only Jira Cloud scopes for sprint capacity visibility</li>
-                <li>Built for engineering leads spotting overloaded assignees pre-sprint</li>
+                <li>Rolling 3-Sprint Velocity Forecast showing realistic team delivery capacity ahead of planning</li>
+                <li>1-Click Rebalance Advisor surfacing overloaded assignees and safe work redistribution</li>
+                <li>100% hosted on Atlassian Forge with zero external servers and read-only Jira access</li>
               </ul>
             </div>
             <div class="card-actions">
@@ -1459,13 +1464,14 @@
 
         <div class="mcp-bar">
           <div class="mcp-bar-copy">
-            <div class="mcp-bar-title">Hosted MCP Server &amp; No-Code Connectors</div>
+            <div class="mcp-bar-title">Reliability &amp; Cost Benchmarks, Hosted MCP &amp; No-Code Connectors</div>
             <p class="mcp-bar-text">
-              Connect Claude Desktop, Cursor, Windsurf, or Cline directly to <code>https://mcp.apify.com</code>, or import ready-made n8n, Make.com, Google Sheets, Clay, and OpenAPI 3.1 templates from GitHub.
+              Compare reliability guarantees and $0 empty-target pricing across our top 3 B2B Apify Actors, connect Claude Desktop or Cursor to <code>https://mcp.apify.com</code>, or import ready-made n8n, Make.com, Google Sheets, and Clay templates.
             </p>
           </div>
           <div class="cta-row" style="margin-bottom: 0;">
-            <button type="button" class="btn btn-primary btn-sm" id="copy-mcp-btn">Copy MCP URL</button>
+            <a class="btn btn-primary btn-sm" href="./apify-benchmarks.html">Reliability &amp; Cost Benchmarks</a>
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-mcp-btn">Copy MCP URL</button>
             <a class="btn btn-secondary btn-sm" href="https://apify.com/shashwatbindal?utm_source=github_pages" target="_blank" rel="noopener noreferrer">All 10 on Apify</a>
             <a class="btn btn-secondary btn-sm" href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">Connectors Repo</a>
           </div>
@@ -1571,6 +1577,7 @@
           </div>
           <div class="cta-row" style="margin-bottom: 0;">
             <a class="btn btn-primary btn-sm" href="https://whop.com/signalvault-b2b/" target="_blank" rel="noopener noreferrer">Visit Whop Storefront</a>
+            <a class="btn btn-secondary btn-sm" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">ShopXRay Pro ($19)</a>
             <a class="btn btn-secondary btn-sm" href="https://whop.com/signalvault-b2b/sec-form-d-funded-startups/" target="_blank" rel="noopener noreferrer">SEC Form D Vault</a>
             <a class="btn btn-secondary btn-sm" href="https://whop.com/signalvault-b2b/shopify-tech-stack-spy-vault/" target="_blank" rel="noopener noreferrer">Shopify Tech Vault</a>
           </div>
@@ -1643,8 +1650,12 @@
                 <span class="dir-meta">GDPR / CCPA / Wix App Market</span>
               </li>
               <li>
-                <a href="./shopxray.html">ShopXRay Extension Page</a>
-                <span class="dir-meta">Chrome &amp; Edge Private Store Audit</span>
+                <a href="./shopxray.html">ShopXRay v1.2.0 Extension Page</a>
+                <span class="dir-meta">Live Pixel Event Recorder &amp; Store Audit</span>
+              </li>
+              <li>
+                <a href="./apify-benchmarks.html">Apify Reliability &amp; Cost Benchmarks</a>
+                <span class="dir-meta">Migration Guide &amp; $0 Empty-Target Pricing</span>
               </li>
               <li>
                 <a href="./shopxray-privacy.html">ShopXRay Privacy Policy</a>
@@ -1728,6 +1739,7 @@
       <footer class="footer">
         <span class="mono">SHASHWAT BINDAL | PRODUCT, MCP TOOLS &amp; FIXED-SCOPE SERVICES HUB</span>
         <div class="footer-links">
+          <a href="./apify-benchmarks.html">Apify Benchmarks</a>
           <a href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">YouTube (@SignalVaultTools)</a>
           <a href="https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d" target="_blank" rel="noopener noreferrer">Wix App Market</a>
           <a href="https://whop.com/signalvault-b2b/" target="_blank" rel="noopener noreferrer">Whop Storefront</a>

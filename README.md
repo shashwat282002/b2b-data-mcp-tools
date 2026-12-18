@@ -16,7 +16,7 @@
 
 Public product index, hosted remote MCP configuration, no-code connectors (Google Sheets Apps Script, OpenAPI 3.1, Make.com blueprints, n8n workflows including **Official Approved n8n Template #25191**, Clay HTTP recipes), and zero-dependency Python/Node.js wrappers for **4 flagship commerce and developer apps**, **10 live zero-proxy Apify Actors** (under [`shashwatbindal`](https://apify.com/shashwatbindal)), and **fixed-price Contra productized services**.
 
-> **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **YouTube 4K Demos:** [@SignalVaultTools](https://www.youtube.com/@SignalVaultTools) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
+> **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **Apify Benchmarks:** [Reliability & Cost Migration Guide](https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html) | **YouTube 4K Demos:** [@SignalVaultTools](https://www.youtube.com/@SignalVaultTools) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
 >
 > **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools) | [Kaggle Datasets (9 CC0)](https://www.kaggle.com/shashwatbindal/datasets)
 
@@ -27,9 +27,9 @@ Public product index, hosted remote MCP configuration, no-code connectors (Googl
 | Product | Platform & Scope | Pricing | Live Product & Privacy Links |
 | :- | :- | :- | :- |
 | **TierLock: Volume & Wholesale** | Live on Wix App Market: wholesale pricing, volume tiers, MOQ/case-pack cart guard, and Net-30 checkout options on every Wix Store | `$0` Free / `$19` Growth / `$49` B2B Pro | [Install Free on Wix App Market](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) \| [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b-privacy.html) |
-| **ShopXRay** | Local Chrome and Edge extension detecting 142+ Shopify OS 2.0 apps, live Pixel IDs, 19 CMPs, CA CIPA Section 631 consent gates, and ADA overlay traps | Free Core / `$9/mo` Pro | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray-privacy.html) |
-| **PixelPulse** | Shopify tracking and Web Pixels compliance monitor with strict consent gating, mandatory GDPR webhooks, and zero shopper PII storage | Shopify App | [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/pixelpulse-privacy.html) |
-| **SprintCap** | Native Jira Cloud sprint capacity planner and overload radar hosted 100% on Atlassian Forge with read-only Jira scopes and zero external servers | Atlassian Forge | [Privacy & Security Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/sprintcap-privacy.html) |
+| **ShopXRay v1.2.0** | Local Chrome and Edge extension with real-time **Live Pixel Event Recorder** (Meta, GA4, TikTok, Klaviyo, Pinterest, Snapchat), duplicate-order guard alerts, 1-click CSV export, 142+ Shopify apps, 19 consent banners, CIPA checks, and accessibility overlay detection | Free Core / `$19` Pro (Whop) | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray.html) \| [Get Pro on Whop ($19)](https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray-privacy.html) |
+| **PixelPulse v1.1.0** | Shopify tracking and Web Pixels compliance monitor with **Live Match Quality Drift Alerts**, **Duplicate Order Replay Audit**, strict consent gating, mandatory GDPR webhooks, and zero shopper personal-data storage | Shopify App | [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/pixelpulse-privacy.html) |
+| **SprintCap v1.1.0** | Native Jira Cloud sprint capacity planner with **Rolling 3-Sprint Velocity Forecast**, **1-Click Rebalance Advisor**, and overload radar hosted 100% on Atlassian Forge with read-only Jira scopes | Atlassian Forge | [Privacy & Security Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/sprintcap-privacy.html) |
 
 ***
 
@@ -53,6 +53,8 @@ Watch true 4K 60fps guided product walkthroughs across all six playlists on [**Y
 Every Actor runs on direct HTTP/JSON/XML/RSS/DNS resolution inside `256 MB` containers under `Limited permissions`, charges `$0.00` for unreachable, non-matching, or empty targets, and supports `outputFormat: "llm_markdown"` (~65% token savings for LLM and MCP workflows).
 
 Create a free Apify account with monthly credits: `https://apify.com/shashwatbindal?utm_source=github&utm_medium=organic&utm_campaign=launch_dec2026`
+
+> **Reproducible Migration & Cost Benchmarks:** See the side-by-side [**Apify Reliability & Cost Migration Guide**](https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html) covering our top 3 high-demand B2B Actors (`$1.20/1k` Contact & Email Verifier, `$1.50/1k` Unified ATS Jobs, and `$1.60/1k` Shopify Store Catalog Intelligence) with `$0` empty-target billing and interactive run-cost estimates.
 
 ### Flagship High-Volume & Standby Suite (#9 to #13)
 
@@ -78,8 +80,9 @@ Create a free Apify account with monthly credits: `https://apify.com/shashwatbin
 
 ## Whop Storefront (SignalVault B2B) & Fixed-Price Services (Contra)
 
-Instant-download verified B2B lead vaults on **[Whop: SignalVault B2B](https://whop.com/signalvault-b2b/)**:
-- **[SignalVault B2B Storefront](https://whop.com/signalvault-b2b/)**: All live B2B lead vaults with instant access
+Instant-download verified B2B lead vaults and tools on **[Whop: SignalVault B2B](https://whop.com/signalvault-b2b/)**:
+- **[SignalVault B2B Storefront](https://whop.com/signalvault-b2b/)**: All live B2B lead vaults and tools with instant access
+- **[ShopXRay v1.2.0 Pro ($19 One-Time)](https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/)**: 1-click Live Pixel Event Recorder CSV export, full fix pack, and white-label client PDF audits
 - **[SEC Form D Funded US Startups](https://whop.com/signalvault-b2b/sec-form-d-funded-startups/)**: Weekly newly funded US startups with verified contact data
 - **[Shopify Tech Stack Spy Vault](https://whop.com/signalvault-b2b/shopify-tech-stack-spy-vault/)**: Verified Shopify store tech stacks and app intelligence
 
@@ -190,9 +193,10 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 ├── smithery.yaml                                           # Smithery.ai remote HTTP config schema
 ├── docs/
 │   ├── index.html                                          # Live Swiss editorial product & services storefront hub
+│   ├── apify-benchmarks.html                               # Apify reliability & cost migration benchmarks guide
 │   ├── tierlock-b2b.html                                   # TierLock: Volume Discounts, Wholesale & MOQ product page
 │   ├── tierlock-b2b-privacy.html                           # TierLock B2B privacy policy
-│   ├── shopxray.html                                       # ShopXRay Chrome/Edge extension product page
+│   ├── shopxray.html                                       # ShopXRay v1.2.0 Chrome/Edge extension product page
 │   ├── shopxray-privacy.html                               # ShopXRay privacy policy
 │   ├── pixelpulse-privacy.html                             # PixelPulse Shopify App privacy policy
 │   ├── sprintcap-privacy.html                              # SprintCap Jira Cloud Forge privacy policy
