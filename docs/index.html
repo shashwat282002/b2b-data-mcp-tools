@@ -115,6 +115,7 @@
     .hero-grid > *,
     .card-grid-2 > *,
     .card-grid-3 > *,
+    .video-grid > *,
     .ledger-meta > * {
       min-width: 0;
     }
@@ -406,6 +407,75 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .video-card {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .video-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .video-frame {
+      background: #0F172A;
+      border: 1px solid #1E293B;
+      border-radius: 13px;
+      padding: 6px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .video-frame iframe {
+      display: block;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: #020617;
+    }
+
+    .video-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #0F172A;
+      margin-bottom: 6px;
+    }
+
+    .video-card p {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .video-card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding-top: 12px;
+      border-top: 1px solid #E2E8F0;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
     }
 
     .arch-card {
@@ -794,6 +864,7 @@
 
     @media (max-width: 960px) {
       .hero-grid, .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: repeat(2, 1fr); }
       .proof-strip { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
       .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
@@ -815,6 +886,9 @@
       .ledger-meta-cell:last-child { border-bottom: none; }
       .check-row { flex-wrap: wrap; }
       .arch-card, .service-card, .dir-card, .mcp-bar { padding: 18px 16px; }
+      .video-grid { grid-template-columns: 1fr; }
+      .video-card { padding: 14px; }
+      .video-frame { padding: 5px; }
       .arch-head { flex-wrap: wrap; }
       .btn { max-width: 100%; height: auto; min-height: 38px; padding: 8px 14px; text-align: center; }
     }
@@ -834,6 +908,7 @@
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="#apps">Apps &amp; Extensions</a>
+        <a href="#demos">4K Demos</a>
         <a href="#actors">10 Apify Actors</a>
         <a href="#services">Services &amp; Whop</a>
         <a href="#directory">Privacy &amp; Datasets</a>
@@ -1054,9 +1129,183 @@
       </div>
     </section>
 
-    <section id="actors" class="section section-white">
+    <section id="demos" class="section section-white">
       <div class="container">
-        <div class="section-kicker">02 / 10 LIVE APIFY ACTORS &amp; HOSTED MCP SUITE</div>
+        <div class="section-kicker">02 / 4K 60FPS PRODUCT WALKTHROUGHS</div>
+        <h2>Watch 4K 60fps Product Demos (@SignalVaultTools)</h2>
+        <p class="section-desc">
+          Short, true 4K 60fps guided walkthroughs across all six product playlists covering Wix wholesale pricing, Shopify pixel audits, SEC Form D funded startup leads, n8n job board automation, Jira PTO sprint capacity, and 48-hour launch videos.
+        </p>
+
+        <div class="video-grid">
+          <article class="video-card">
+            <div>
+              <div class="video-card-head">
+                <span class="arch-num">P1 | WIX WHOLESALE</span>
+                <span class="pill pill-green">4K 60FPS</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/EH50_G4ykFw?rel=0"
+                  title="TierLock: Wholesale and Volume Pricing for Wix Stores"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3>TierLock: Wholesale &amp; Volume Pricing for Wix Stores</h3>
+              <p>Set up customer-tag wholesale pricing, volume discount tiers, and order minimums on one Wix catalog.</p>
+            </div>
+            <div class="video-card-foot">
+              <a href="https://youtu.be/EH50_G4ykFw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLD6wqEmus6BM" target="_blank" rel="noopener noreferrer">P1 Playlist</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div>
+              <div class="video-card-head">
+                <span class="arch-num">P2 | SHOPIFY AUDITS</span>
+                <span class="pill pill-blue">4K 60FPS</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/RTAEyws1fyk?rel=0"
+                  title="Fix Broken Shopify Meta Pixel and Consent Mode v2"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3>Fix Broken Shopify Meta Pixel &amp; Consent Mode v2</h3>
+              <p>Spot missing Meta Pixel events, consent banner gaps, and privacy risks on live Shopify stores.</p>
+            </div>
+            <div class="video-card-foot">
+              <a href="https://youtu.be/RTAEyws1fyk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLfL_sV0hlc-s" target="_blank" rel="noopener noreferrer">P2 Playlist</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div>
+              <div class="video-card-head">
+                <span class="arch-num">P3 | FUNDED STARTUPS</span>
+                <span class="pill pill-green">4K 60FPS</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/tZE7dYDX6zw?rel=0"
+                  title="Find Funded US Startups From SEC Form D in 5 Mins"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3>Find Funded US Startups From SEC Form D in 5 Mins</h3>
+              <p>Pull newly funded US operating startups from official SEC Form D filings with verified contact emails.</p>
+            </div>
+            <div class="video-card-foot">
+              <a href="https://youtu.be/tZE7dYDX6zw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLXQm8cCV3b60" target="_blank" rel="noopener noreferrer">P3 Playlist</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div>
+              <div class="video-card-head">
+                <span class="arch-num">P4 | N8N &amp; APIFY</span>
+                <span class="pill pill-blue">4K 60FPS</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/Eb8-8Eyl53M?rel=0"
+                  title="Scrape 12 Job Boards Into n8n (Workday and Ashby)"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3>Scrape 12 Job Boards Into n8n (Workday &amp; Ashby)</h3>
+              <p>Pull open roles from Workday, Greenhouse, Lever, and Ashby straight into n8n workflows with zero proxies.</p>
+            </div>
+            <div class="video-card-foot">
+              <a href="https://youtu.be/Eb8-8Eyl53M" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLb3VbfD-p1aM" target="_blank" rel="noopener noreferrer">P4 Playlist</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div>
+              <div class="video-card-head">
+                <span class="arch-num">P5 | JIRA CAPACITY</span>
+                <span class="pill pill-green">4K 60FPS</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/l9e1Mt-EZ3M?rel=0"
+                  title="Fix Jira Sprint Overbooking With Live PTO Capacity"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3>Fix Jira Sprint Overbooking With Live PTO Capacity</h3>
+              <p>Track team leave days, real sprint availability, and overloaded assignees directly inside Jira Cloud.</p>
+            </div>
+            <div class="video-card-foot">
+              <a href="https://youtu.be/l9e1Mt-EZ3M" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLZQlYGnWQNJE" target="_blank" rel="noopener noreferrer">P5 Playlist</a>
+            </div>
+          </article>
+
+          <article class="video-card">
+            <div>
+              <div class="video-card-head">
+                <span class="arch-num">P6 | 60FPS LAUNCH VIDEOS</span>
+                <span class="pill pill-blue">4K 60FPS</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/CW6dfFRArHk?rel=0"
+                  title="How We Build 60fps SaaS Launch Videos in 48 Hours"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <h3>How We Build 60fps SaaS Launch Videos in 48 Hours</h3>
+              <p>Inside our 4K 60fps motion-graphics workflow for SaaS product launch videos and ecommerce ad reels.</p>
+            </div>
+            <div class="video-card-foot">
+              <a href="https://youtu.be/CW6dfFRArHk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLXGoRc-khbW0" target="_blank" rel="noopener noreferrer">P6 Playlist</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="mcp-bar" style="margin-top: 24px;">
+          <div class="mcp-bar-copy">
+            <div class="mcp-bar-title">Subscribe to @SignalVaultTools on YouTube</div>
+            <p class="mcp-bar-text">
+              New 4K 60fps product tutorials, live Shopify and Wix teardowns, and weekly automation walkthroughs across all six playlists.
+            </p>
+          </div>
+          <div class="cta-row" style="margin-bottom: 0;">
+            <a class="btn btn-primary btn-sm" href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="actors" class="section">
+      <div class="container">
+        <div class="section-kicker">03 / 10 LIVE APIFY ACTORS &amp; HOSTED MCP SUITE</div>
         <h2>Zero-Proxy Python Data Engines (256 MB RAM)</h2>
         <p class="section-desc">
           All ten Apify Actors run under <code>Limited permissions</code> using direct HTTP, JSON, XML, RSS, and DNS resolution with <code>$0</code> proxy fees, <code>$0</code> billing on dead or empty targets, and <code>outputFormat: "llm_markdown"</code> support (~65% token reduction).
@@ -1224,9 +1473,9 @@
       </div>
     </section>
 
-    <section id="services" class="section">
+    <section id="services" class="section section-white">
       <div class="container">
-        <div class="section-kicker">03 / FIXED-PRICE PRODUCTIZED SERVICES</div>
+        <div class="section-kicker">04 / FIXED-PRICE PRODUCTIZED SERVICES</div>
         <h2>Direct Checkout Services via Contra Escrow</h2>
         <p class="section-desc">
           Fixed-scope execution with transparent pricing and direct Contra checkout across motion production, verified SEC Form D startup datasets, and forensic Shopify pixel/compliance remediation.
@@ -1365,9 +1614,9 @@
       </div>
     </section>
 
-    <section id="directory" class="section section-white">
+    <section id="directory" class="section">
       <div class="container">
-        <div class="section-kicker">04 / VERIFIED PAGES, PRIVACY &amp; PUBLIC DATASETS</div>
+        <div class="section-kicker">05 / VERIFIED PAGES, PRIVACY &amp; PUBLIC DATASETS</div>
         <h2>Direct Legal, Ecosystem, and Sample Index</h2>
         <p class="section-desc">
           Direct links to every hosted product policy, verified third-party directory listing, and zero-signup sample CSV extract.
@@ -1479,6 +1728,7 @@
       <footer class="footer">
         <span class="mono">SHASHWAT BINDAL | PRODUCT, MCP TOOLS &amp; FIXED-SCOPE SERVICES HUB</span>
         <div class="footer-links">
+          <a href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">YouTube (@SignalVaultTools)</a>
           <a href="https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d" target="_blank" rel="noopener noreferrer">Wix App Market</a>
           <a href="https://whop.com/signalvault-b2b/" target="_blank" rel="noopener noreferrer">Whop Storefront</a>
           <a href="https://github.com/shashwat282002/b2b-data-mcp-tools" target="_blank" rel="noopener noreferrer">GitHub</a>

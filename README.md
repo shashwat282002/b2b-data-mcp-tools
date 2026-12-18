@@ -5,6 +5,7 @@
 # Shashwat Bindal: Product Portfolio, B2B Data MCP Tools & Fixed-Price Services
 
 [![Live Storefront Hub](https://img.shields.io/badge/Live%20Hub-GitHub%20Pages%20Live-1D4ED8?style=flat-square)](https://shashwat282002.github.io/b2b-data-mcp-tools/)
+[![YouTube @SignalVaultTools](https://img.shields.io/badge/YouTube-4K%2060fps%20Demos-DC2626?style=flat-square)](https://www.youtube.com/@SignalVaultTools)
 [![TierLock on Wix App Market](https://img.shields.io/badge/Wix%20App%20Market-TierLock%20Live-047857?style=flat-square)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d)
 [![SignalVault B2B on Whop](https://img.shields.io/badge/Whop%20Storefront-SignalVault%20B2B%20Live-0F172A?style=flat-square)](https://whop.com/signalvault-b2b/)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-v1.0.0%20Verified-047857?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools)
@@ -15,7 +16,7 @@
 
 Public product index, hosted remote MCP configuration, no-code connectors (Google Sheets Apps Script, OpenAPI 3.1, Make.com blueprints, n8n workflows including **Official Approved n8n Template #25191**, Clay HTTP recipes), and zero-dependency Python/Node.js wrappers for **4 flagship commerce and developer apps**, **10 live zero-proxy Apify Actors** (under [`shashwatbindal`](https://apify.com/shashwatbindal)), and **fixed-price Contra productized services**.
 
-> **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
+> **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **YouTube 4K Demos:** [@SignalVaultTools](https://www.youtube.com/@SignalVaultTools) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
 >
 > **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools) | [Kaggle Datasets (9 CC0)](https://www.kaggle.com/shashwatbindal/datasets)
 
@@ -29,6 +30,21 @@ Public product index, hosted remote MCP configuration, no-code connectors (Googl
 | **ShopXRay** | Local Chrome and Edge extension detecting 142+ Shopify OS 2.0 apps, live Pixel IDs, 19 CMPs, CA CIPA Section 631 consent gates, and ADA overlay traps | Free Core / `$9/mo` Pro | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray-privacy.html) |
 | **PixelPulse** | Shopify tracking and Web Pixels compliance monitor with strict consent gating, mandatory GDPR webhooks, and zero shopper PII storage | Shopify App | [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/pixelpulse-privacy.html) |
 | **SprintCap** | Native Jira Cloud sprint capacity planner and overload radar hosted 100% on Atlassian Forge with read-only Jira scopes and zero external servers | Atlassian Forge | [Privacy & Security Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/sprintcap-privacy.html) |
+
+***
+
+## 4K 60fps Product Walkthroughs (`@SignalVaultTools`)
+
+Watch true 4K 60fps guided product walkthroughs across all six playlists on [**YouTube (`@SignalVaultTools`)**](https://www.youtube.com/@SignalVaultTools):
+
+| Track | Product / Workflow | 4K 60fps Walkthrough | Full Playlist |
+| :-: | :- | :- | :- |
+| **P1** | **TierLock (Wix Stores Wholesale & Volume Pricing)** | [TierLock: Wholesale & Volume Pricing for Wix Stores](https://youtu.be/EH50_G4ykFw) | [Wix Wholesale & MOQ Tutorials](https://www.youtube.com/playlist?list=PLD6wqEmus6BM) |
+| **P2** | **ShopXRay & PixelPulse (Shopify Pixel & Store Audits)** | [Fix Broken Shopify Meta Pixel & Consent Mode v2](https://youtu.be/RTAEyws1fyk) | [Shopify Pixel & Store Audits](https://www.youtube.com/playlist?list=PLfL_sV0hlc-s) |
+| **P3** | **SEC Form D Funded US Startups (SignalVault & Apify)** | [Find Funded US Startups From SEC Form D in 5 Mins](https://youtu.be/tZE7dYDX6zw) | [SEC Form D Funded Startup Pipelines](https://www.youtube.com/playlist?list=PLXQm8cCV3b60) |
+| **P4** | **Apify & n8n Workflows (12 Job Boards)** | [Scrape 12 Job Boards Into n8n (Workday & Ashby)](https://youtu.be/Eb8-8Eyl53M) | [n8n & Apify Automation Workflows](https://www.youtube.com/playlist?list=PLb3VbfD-p1aM) |
+| **P5** | **SprintCap (Jira Cloud Sprint Capacity & PTO)** | [Fix Jira Sprint Overbooking With Live PTO Capacity](https://youtu.be/l9e1Mt-EZ3M) | [Jira Sprint Capacity & PTO Tutorials](https://www.youtube.com/playlist?list=PLZQlYGnWQNJE) |
+| **P6** | **60fps SaaS Launch Videos & E-Com Ad Reels** | [How We Build 60fps SaaS Launch Videos in 48 Hours](https://youtu.be/CW6dfFRArHk) | [60fps SaaS Launch & E-Com Reels](https://www.youtube.com/playlist?list=PLXGoRc-khbW0) |
 
 ***
 

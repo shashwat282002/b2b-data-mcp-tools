@@ -538,6 +538,68 @@
 
     .feat-list strong { color: #E6EDF3; font-weight: 600; }
 
+    .video-shell {
+      max-width: 920px;
+    }
+
+    .video-frame {
+      background: #0F1318;
+      border: 1px solid #394250;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-frame iframe {
+      display: block;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 100%;
+      border: 0;
+      border-radius: 12px;
+      background: #05070A;
+    }
+
+    .video-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: #14181F;
+      border: 1px solid #262C36;
+      font-size: 13px;
+      color: #9BA7B4;
+    }
+
+    .video-bar-meta {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #E6EDF3;
+      letter-spacing: 0.04em;
+    }
+
+    .video-bar-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .video-bar-links a {
+      color: #10B981;
+    }
+
+    .video-bar-links a:hover {
+      color: #34D399;
+      text-decoration: underline;
+    }
+
     .footer {
       padding: 32px 0 48px;
       display: flex;
@@ -577,6 +639,8 @@
       .term-row dd { text-align: left; }
       .tier-top { flex-wrap: wrap; }
       .tier-card { padding: 20px 16px; }
+      .video-frame { padding: 6px; border-radius: 12px; }
+      .video-bar { padding: 10px 12px; }
       .btn { max-width: 100%; }
     }
   </style>
@@ -600,6 +664,7 @@
         <span class="brand-ver">CHROME &amp; EDGE</span>
       </a>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#walkthrough">4K Walkthrough</a>
         <a href="#compare">Compare Tools</a>
         <a href="#benchmark">20-Store Benchmark</a>
         <a href="#pricing">Pricing</a>
@@ -686,6 +751,37 @@
             <div class="term-row"><dt>FIX GUIDES</dt><dd class="c-pass">Store-Specific Theme &amp; Privacy Fixes</dd></div>
           </dl>
         </aside>
+      </div>
+    </section>
+
+    <section id="walkthrough" class="section">
+      <div class="container">
+        <div class="section-kicker">4K 60FPS STORE AUDIT WALKTHROUGH | @SIGNALVAULTTOOLS</div>
+        <h2>Watch the 4K Store Audit Walkthrough</h2>
+        <p class="section-desc">
+          Watch a live Shopify store walkthrough covering broken Meta Pixel checks, Google Consent Mode v2 gating, privacy banner risks, and one-click on-device audits with ShopXRay.
+        </p>
+
+        <div class="video-shell">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/RTAEyws1fyk?rel=0"
+              title="Fix Broken Shopify Meta Pixel and Consent Mode v2 (4K Store Audit Walkthrough)"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-bar">
+            <span class="video-bar-meta">TRUE 4K 60FPS WALKTHROUGH | SHOPIFY PIXEL &amp; CONSENT MODE AUDITS</span>
+            <div class="video-bar-links">
+              <a href="https://youtu.be/RTAEyws1fyk" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+              <a href="https://www.youtube.com/playlist?list=PLfL_sV0hlc-s" target="_blank" rel="noopener noreferrer">Shopify Audits Playlist</a>
+              <a href="https://www.youtube.com/@SignalVaultTools" target="_blank" rel="noopener noreferrer">@SignalVaultTools</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
