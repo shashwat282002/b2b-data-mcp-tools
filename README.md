@@ -6,7 +6,7 @@
 
 [![Live Storefront Hub](https://img.shields.io/badge/Live%20Hub-GitHub%20Pages%20Live-1D4ED8?style=flat-square)](https://shashwat282002.github.io/b2b-data-mcp-tools/)
 [![YouTube @SignalVaultTools](https://img.shields.io/badge/YouTube-4K%2060fps%20Demos-DC2626?style=flat-square)](https://www.youtube.com/@SignalVaultTools)
-[![TierLock on Wix App Market](https://img.shields.io/badge/Wix%20App%20Market-TierLock%20Live-047857?style=flat-square)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d)
+[![TierLock v1.3.0 on Wix App Market](https://img.shields.io/badge/Wix%20App%20Market-TierLock%20v1.3.0%20Live-047857?style=flat-square)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d)
 [![SignalVault B2B on Whop](https://img.shields.io/badge/Whop%20Storefront-SignalVault%20B2B%20Live-0F172A?style=flat-square)](https://whop.com/signalvault-b2b/)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-v1.0.0%20Verified-047857?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools)
 [![Official Approved n8n Template #25191](https://img.shields.io/badge/Official%20n8n%20Template-%2325191%20Approved-047857?style=flat-square)](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/)
@@ -26,7 +26,7 @@ Public product index, hosted remote MCP configuration, no-code connectors (Googl
 
 | Product | Platform & Scope | Pricing | Live Product & Privacy Links |
 | :- | :- | :- | :- |
-| **TierLock: Volume & Wholesale** | Live on Wix App Market: wholesale pricing, volume tiers, MOQ/case-pack cart guard, and Net-30 checkout options on every Wix Store | `$0` Free / `$19` Growth / `$49` B2B Pro | [Install Free on Wix App Market](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) \| [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b-privacy.html) |
+| **TierLock v1.3.0: Volume & Wholesale** | Live on Wix App Market: wholesale pricing, volume tiers, **1-Page Bulk Quick-Order Matrix & Excel/CSV Paste**, **Printable Branded Wholesale Quote PDF**, **1-Click Repeat Last Order** (live stock and current tier refresh), **Auto-VIP Spend Tiers** (Silver -> Gold -> Platinum live progress bar), MOQ/case-pack cart guard, and Net-30 checkout options on every Wix Store | `$0` Free / `$19` Growth / `$49` B2B Pro | [Install Free on Wix App Market](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) \| [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b.html) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/tierlock-b2b-privacy.html) |
 | **ShopXRay v1.2.0** | Local Chrome and Edge extension with real-time **Live Pixel Event Recorder** (Meta, GA4, TikTok, Klaviyo, Pinterest, Snapchat), duplicate-order guard alerts, 1-click CSV export, 142+ Shopify apps, 19 consent banners, CIPA checks, and accessibility overlay detection | Free Core / `$19` Pro (Whop) | [Product Page](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray.html) \| [Get Pro on Whop ($19)](https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/) \| [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/shopxray-privacy.html) |
 | **PixelPulse v1.1.0** | Shopify tracking and Web Pixels compliance monitor with **Live Match Quality Drift Alerts**, **Duplicate Order Replay Audit**, strict consent gating, mandatory GDPR webhooks, and zero shopper personal-data storage | Shopify App | [Privacy Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/pixelpulse-privacy.html) |
 | **SprintCap v1.1.0** | Native Jira Cloud sprint capacity planner with **Rolling 3-Sprint Velocity Forecast**, **1-Click Rebalance Advisor**, and overload radar hosted 100% on Atlassian Forge with read-only Jira scopes | Atlassian Forge | [Privacy & Security Policy](https://shashwat282002.github.io/b2b-data-mcp-tools/sprintcap-privacy.html) |
@@ -194,7 +194,7 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 ├── docs/
 │   ├── index.html                                          # Live Swiss editorial product & services storefront hub
 │   ├── apify-benchmarks.html                               # Apify reliability & cost migration benchmarks guide
-│   ├── tierlock-b2b.html                                   # TierLock: Volume Discounts, Wholesale & MOQ product page
+│   ├── tierlock-b2b.html                                   # TierLock v1.3.0: Volume Discounts, Wholesale & MOQ product page
 │   ├── tierlock-b2b-privacy.html                           # TierLock B2B privacy policy
 │   ├── shopxray.html                                       # ShopXRay v1.2.0 Chrome/Edge extension product page
 │   ├── shopxray-privacy.html                               # ShopXRay privacy policy
