@@ -675,20 +675,26 @@
     .footer-links a { color: #9BA7B4; }
     .footer-links a:hover { color: #E6EDF3; }
 
+    @media (max-width: 1024px) {
+      .brand,
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+      .btn { min-height: 40px; }
+    }
+
     @media (max-width: 900px) {
       .hero-grid, .pricing-grid, .recorder-grid { grid-template-columns: 1fr; }
       .bench-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-proof-bar { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
       .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #262C36; }
-      .topbar-inner { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 8px 14px; }
-      .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; font-size: 12.5px; }
+      .topbar-inner { height: auto; padding: 6px 20px; flex-wrap: wrap; gap: 0 14px; }
+      .nav-links { flex-wrap: wrap; gap: 0 14px; width: 100%; font-size: 12.5px; }
       h1 { font-size: 30px; }
     }
 
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .topbar-inner { padding: 10px 16px; }
+      .topbar-inner { padding: 6px 16px; }
       .hero { padding: 36px 0; }
       .section { padding: 40px 0; }
       h1 { font-size: 27px; }

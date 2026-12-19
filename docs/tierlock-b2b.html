@@ -790,20 +790,26 @@
     .footer-links a { color: #475569; }
     .footer-links a:hover { color: #0F172A; }
 
+    @media (max-width: 1024px) {
+      .brand,
+      .nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+      .btn { min-height: 40px; }
+    }
+
     @media (max-width: 960px) {
       .hero-grid, .pricing-grid { grid-template-columns: 1fr; }
       .arch-grid, .faq-grid, .video-grid { grid-template-columns: 1fr; }
       .proof-strip { grid-template-columns: repeat(2, 1fr); }
       .proof-cell:nth-child(2) { border-right: none; }
       .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
-      .topbar-inner { height: auto; padding: 10px 20px; flex-wrap: wrap; gap: 8px 14px; }
-      .nav-links { flex-wrap: wrap; gap: 8px 14px; width: 100%; font-size: 12.5px; }
+      .topbar-inner { height: auto; padding: 6px 20px; flex-wrap: wrap; gap: 0 14px; }
+      .nav-links { flex-wrap: wrap; gap: 0 14px; width: 100%; font-size: 12.5px; }
       h1 { font-size: 30px; }
     }
 
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
-      .topbar-inner { padding: 10px 16px; }
+      .topbar-inner { padding: 6px 16px; }
       .hero { padding: 36px 0; }
       .section { padding: 40px 0; }
       h1 { font-size: 27px; }
