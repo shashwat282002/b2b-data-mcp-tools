@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 export const PROTOCOL_VERSION = '2024-11-05';
 export const SERVER_INFO = Object.freeze({
   name: 'signalvault-b2b-mcp',
-  version: '1.0.0',
+  version: '1.1.0',
 });
 
 export const APIFY_API_BASE = 'https://api.apify.com/v2';
@@ -115,6 +115,8 @@ function normalizeOutputFormat(value) {
 
 const VALID_SEC_FORMS = new Set(['D', 'C']);
 const VALID_ATS_PACKS = new Set([
+  'TECH_AND_AI',
+  'ALL_CURATED',
   'AI_STARTUPS',
   'FINTECH',
   'DEVTOOLS_SAAS',
@@ -124,6 +126,19 @@ const VALID_ATS_PACKS = new Set([
   'HEALTH_BIOTECH',
   'ECOMMERCE_CONSUMER',
 ]);
+const VALID_SHOPIFY_DISCOVERY_NICHES = new Set([
+  'all',
+  'beauty_skincare',
+  'apparel_fashion',
+  'food_beverage',
+  'supplements_wellness',
+  'home_kitchen',
+  'fitness_outdoor',
+  'pets',
+  'tech_accessories',
+  'jewelry_watches',
+]);
+const VALID_SHOPIFY_DISCOVERY_COUNTRIES = new Set(['US', 'UK', 'CA', 'AU', 'EU']);
 const VALID_SHOPIFY_NICHES = new Set([
   'APPAREL_FITNESS',
   'BEAUTY_COSMETICS',
@@ -325,20 +340,27 @@ TOOL_REGISTRY.search_ats_jobs = {
   definition: {
     name: 'search_ats_jobs',
     description:
-      'Search live open jobs, disclosed USD salaries, and hiring surge signals across Greenhouse, Lever, Ashby, Workday, and 8 more ATS platforms ($0.95/1K jobs, $0 board check fee).',
+      'Zero-URL keyword job search and 12-platform ATS scraper across 151 live-verified Greenhouse, Ashby, Lever, Workday, SmartRecruiters, Workable, Teamtailor, Recruitee, BreezyHR, Pinpoint, Personio, and Rippling boards ($0.95/1K jobs, $0 board check fee).',
     inputSchema: {
       type: 'object',
       properties: {
-        companyBoards: {
+        searchKeyword: {
+          type: 'string',
+          description:
+            'Zero-URL job title search keyword (for example, "Engineer", "Sales", "Account Executive", or comma-separated "Engineer, Developer"). Leave empty to return all roles.',
+        },
+        titleKeywords: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Explicit ATS boards (for example, ["greenhouse:stripe", "ashby:openai", "lever:netflix"]).',
+          description: 'Optional list of job title keywords (case-insensitive OR match, combined with searchKeyword).',
         },
         presetPacks: {
           type: 'array',
           items: {
             type: 'string',
             enum: [
+              'TECH_AND_AI',
+              'ALL_CURATED',
               'AI_STARTUPS',
               'FINTECH',
               'DEVTOOLS_SAAS',
@@ -349,7 +371,13 @@ TOOL_REGISTRY.search_ats_jobs = {
               'ECOMMERCE_CONSUMER',
             ],
           },
-          description: 'Curated company packs to query when explicit companyBoards are omitted.',
+          description:
+            'Curated verified company packs (defaults to ["TECH_AND_AI"] with 85 boards; use ["ALL_CURATED"] for all 151 boards across 12 ATS platforms) when explicit companyBoards and domains are omitted.',
+        },
+        companyBoards: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Explicit ATS boards (for example, ["greenhouse:stripe", "ashby:openai", "lever:palantir"]).',
         },
         domains: {
           type: 'array',
@@ -359,7 +387,7 @@ TOOL_REGISTRY.search_ats_jobs = {
         keywords: {
           type: 'array',
           items: { type: 'string' },
-          description: 'Role or skill filter keywords (for example, ["Staff Engineer", "Account Executive"]).',
+          description: 'Full-text role or tech stack filter keywords (for example, ["Kubernetes", "LLM"]).',
         },
         locations: {
           type: 'array',
@@ -380,10 +408,17 @@ TOOL_REGISTRY.search_ats_jobs = {
         },
         postedWithinDays: {
           type: 'integer',
-          minimum: 1,
-          maximum: 90,
-          default: 14,
-          description: 'Only include roles posted within the last N days (1 to 90).',
+          minimum: 0,
+          maximum: 365,
+          default: 0,
+          description: 'Only include roles posted within the last N days (0 = any date, up to 365).',
+        },
+        maxItemsPerCompany: {
+          type: 'integer',
+          minimum: 0,
+          maximum: 500,
+          default: 0,
+          description: 'Cap how many matching jobs any single company board can contribute (0 = unlimited).',
         },
         outputFormat: {
           type: 'string',
@@ -403,6 +438,8 @@ TOOL_REGISTRY.search_ats_jobs = {
     },
   },
   buildPayload(args) {
+    const searchKeyword = sanitizeString(args.searchKeyword, 200);
+    const titleKeywords = sanitizeStringArray(args.titleKeywords, { maxItems: 30, maxLen: 100 });
     const companyBoards = sanitizeStringArray(args.companyBoards, { maxItems: 100, maxLen: 180 });
     const presetPacks = sanitizeStringArray(args.presetPacks, { allowed: VALID_ATS_PACKS });
     const domains = sanitizeStringArray(args.domains, { maxItems: 100, maxLen: 255 });
@@ -410,17 +447,20 @@ TOOL_REGISTRY.search_ats_jobs = {
     const locations = sanitizeStringArray(args.locations, { maxItems: 50, maxLen: 100 });
 
     const payload = {
+      searchKeyword,
+      titleKeywords,
       companyBoards,
       presetPacks:
         companyBoards.length === 0 && domains.length === 0 && presetPacks.length === 0
-          ? ['AI_STARTUPS']
+          ? ['TECH_AND_AI']
           : presetPacks,
       domains,
       keywords,
       locations,
       remoteOnly: toBoolean(args.remoteOnly, false),
       minSalaryUsd: clampInt(args.minSalaryUsd, 0, 2_000_000, 0),
-      postedWithinDays: clampInt(args.postedWithinDays, 1, 90, 14),
+      postedWithinDays: clampInt(args.postedWithinDays, 0, 365, 0),
+      maxItemsPerCompany: clampInt(args.maxItemsPerCompany, 0, 500, 0),
       outputFormat: normalizeOutputFormat(args.outputFormat),
       maxResults: clampMaxResults(args.maxResults, 25),
     };
@@ -433,14 +473,37 @@ TOOL_REGISTRY.audit_shopify_stores = {
   definition: {
     name: 'audit_shopify_stores',
     description:
-      'Audit Shopify, Shopify Plus, and WooCommerce storefronts for tech stack, installed apps, tracking pixels, product catalog pricing, and contact emails ($1.20/1K stores, $0 charge on non-matches).',
+      'Zero-URL Shopify store niche discovery across 344 verified DTC brands plus live Shopify, Shopify Plus, and WooCommerce tech stack (135+ apps), tracking pixels, catalog pricing, and MX-verified emails ($1.20/1K stores, $0 charge on non-matches).',
     inputSchema: {
       type: 'object',
       properties: {
+        discoveryNiche: {
+          type: 'string',
+          enum: [
+            'all',
+            'beauty_skincare',
+            'apparel_fashion',
+            'food_beverage',
+            'supplements_wellness',
+            'home_kitchen',
+            'fitness_outdoor',
+            'pets',
+            'tech_accessories',
+            'jewelry_watches',
+          ],
+          description:
+            'Zero-URL niche discovery across 344 live-verified Shopify brands (used automatically when domains are omitted; pass "all" for cross-vertical coverage).',
+        },
+        discoveryCountry: {
+          type: 'string',
+          enum: ['US', 'UK', 'CA', 'AU', 'EU'],
+          description:
+            'Optional headquarters country/region filter for Zero-URL Shopify discovery (US, UK, CA, AU, or EU).',
+        },
         domains: {
           type: 'array',
           items: { type: 'string' },
-          description: 'E-commerce store domains to audit (for example, ["allbirds.com", "colourpop.com"]).',
+          description: 'Optional explicit e-commerce store domains to audit (for example, ["allbirds.com", "colourpop.com"]). Leave empty to use discoveryNiche.',
         },
         presetNiches: {
           type: 'array',
@@ -456,7 +519,7 @@ TOOL_REGISTRY.audit_shopify_stores = {
               'PETS_OUTDOORS',
             ],
           },
-          description: 'Curated DTC niche packs to audit when domains are omitted.',
+          description: 'Optional legacy multi-select DTC niche packs to audit when domains are omitted.',
         },
         mode: {
           type: 'string',
@@ -487,7 +550,7 @@ TOOL_REGISTRY.audit_shopify_stores = {
         detectShopifyApps: {
           type: 'boolean',
           default: true,
-          description: 'Fingerprint 62+ Shopify apps and tracking pixels.',
+          description: 'Fingerprint 135+ Shopify apps and tracking pixels.',
         },
         extractContacts: {
           type: 'boolean',
@@ -514,14 +577,24 @@ TOOL_REGISTRY.audit_shopify_stores = {
   buildPayload(args) {
     const domains = sanitizeStringArray(args.domains, { maxItems: 100, maxLen: 255 });
     const presetNiches = sanitizeStringArray(args.presetNiches, { allowed: VALID_SHOPIFY_NICHES });
+    const nicheClean = sanitizeString(args.discoveryNiche, 40).toLowerCase();
+    let discoveryNiche = VALID_SHOPIFY_DISCOVERY_NICHES.has(nicheClean) ? nicheClean : '';
+    const countryClean = sanitizeString(args.discoveryCountry, 8).toUpperCase();
+    const discoveryCountry = VALID_SHOPIFY_DISCOVERY_COUNTRIES.has(countryClean) ? countryClean : '';
     const modeClean = sanitizeString(args.mode, 32);
     const mode = VALID_SHOPIFY_MODES.has(modeClean) ? modeClean : 'STORE_INTELLIGENCE';
     const requireApps = sanitizeStringArray(args.requireApps, { maxItems: 30, maxLen: 80 });
     const excludeApps = sanitizeStringArray(args.excludeApps, { maxItems: 30, maxLen: 80 });
 
+    if (domains.length === 0 && presetNiches.length === 0 && !discoveryNiche && !discoveryCountry) {
+      discoveryNiche = 'all';
+    }
+
     return {
       domains,
-      presetNiches: domains.length === 0 && presetNiches.length === 0 ? ['APPAREL_FITNESS'] : presetNiches,
+      discoveryNiche,
+      discoveryCountry,
+      presetNiches,
       mode,
       skipNonShopify: true,
       includeWooCommerce: true,

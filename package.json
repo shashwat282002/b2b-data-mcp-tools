@@ -1,6 +1,6 @@
 {
   "name": "signalvault-b2b-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency MCP stdio server for Claude Desktop, Cursor, and Windsurf wrapping 6 live Apify B2B intelligence Actors.",
   "type": "module",
   "main": "./mcp-server/index.mjs",

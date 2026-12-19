@@ -1,6 +1,6 @@
 {
   "name": "signalvault-b2b-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-dependency MCP stdio server wrapping 6 live Apify B2B intelligence Actors (SEC Form D startups, MX/SMTP email verifier, 12-ATS jobs, Shopify store audits, App Store reviews, Google News Markdown).",
   "type": "module",
   "main": "./index.mjs",

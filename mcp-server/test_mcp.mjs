@@ -354,7 +354,135 @@ await runTest('Timeout handling: AbortController cancels hung Apify fetch cleanl
   assert.match(res.result.content[0].text, /timed out/i);
 });
 
-// 10. Strict zero-dash & zero-secret copy lint across all MCP server & root packaging files
+// 10. Zero-URL Discovery support in search_ats_jobs & audit_shopify_stores
+await runTest('Zero-URL Discovery: search_ats_jobs (searchKeyword/TECH_AND_AI/ALL_CURATED) & audit_shopify_stores (discoveryNiche/discoveryCountry)', async () => {
+  // Verify tool schemas expose Zero-URL fields
+  const atsTool = TOOL_DEFINITIONS.find((t) => t.name === 'search_ats_jobs');
+  assert.ok(atsTool.inputSchema.properties.searchKeyword);
+  assert.ok(atsTool.inputSchema.properties.titleKeywords);
+  assert.ok(atsTool.inputSchema.properties.maxItemsPerCompany);
+  assert.ok(atsTool.inputSchema.properties.presetPacks.items.enum.includes('TECH_AND_AI'));
+  assert.ok(atsTool.inputSchema.properties.presetPacks.items.enum.includes('ALL_CURATED'));
+
+  const shopTool = TOOL_DEFINITIONS.find((t) => t.name === 'audit_shopify_stores');
+  assert.ok(shopTool.inputSchema.properties.discoveryNiche);
+  assert.ok(shopTool.inputSchema.properties.discoveryCountry);
+  assert.ok(shopTool.inputSchema.properties.discoveryNiche.enum.includes('beauty_skincare'));
+  assert.ok(shopTool.inputSchema.properties.discoveryNiche.enum.includes('pets'));
+  assert.ok(shopTool.inputSchema.properties.discoveryCountry.enum.includes('US'));
+
+  // Test Zero-URL ATS call with searchKeyword only (defaults to TECH_AND_AI)
+  let capturedAtsBody = null;
+  const atsRes = await handleJsonRpcMessage(
+    {
+      jsonrpc: '2.0',
+      id: 601,
+      method: 'tools/call',
+      params: {
+        name: 'search_ats_jobs',
+        arguments: {
+          searchKeyword: 'Staff Engineer',
+          titleKeywords: ['ML Engineer'],
+          maxItemsPerCompany: 3,
+          maxResults: 10,
+        },
+      },
+    },
+    {
+      token: 'test_token_value_12345',
+      fetchImpl: async (_url, init) => {
+        capturedAtsBody = JSON.parse(init.body);
+        return new Response(JSON.stringify([{ jobTitle: 'Staff Engineer' }]), { status: 200 });
+      },
+    },
+  );
+  assert.equal(atsRes.result.isError, false);
+  assert.equal(capturedAtsBody.searchKeyword, 'Staff Engineer');
+  assert.deepEqual(capturedAtsBody.titleKeywords, ['ML Engineer']);
+  assert.deepEqual(capturedAtsBody.presetPacks, ['TECH_AND_AI']);
+  assert.equal(capturedAtsBody.maxItemsPerCompany, 3);
+  assert.equal(capturedAtsBody.postedWithinDays, 0);
+
+  // Test ALL_CURATED preset pack pass-through
+  let capturedAllBody = null;
+  await handleJsonRpcMessage(
+    {
+      jsonrpc: '2.0',
+      id: 602,
+      method: 'tools/call',
+      params: {
+        name: 'search_ats_jobs',
+        arguments: { searchKeyword: 'Sales', presetPacks: ['ALL_CURATED'], maxResults: 5 },
+      },
+    },
+    {
+      token: 'test_token_value_12345',
+      fetchImpl: async (_url, init) => {
+        capturedAllBody = JSON.parse(init.body);
+        return new Response(JSON.stringify([{ jobTitle: 'Enterprise Sales' }]), { status: 200 });
+      },
+    },
+  );
+  assert.deepEqual(capturedAllBody.presetPacks, ['ALL_CURATED']);
+
+  // Test Zero-URL Shopify discovery ("Find 10 US skincare Shopify stores running Klaviyo")
+  let capturedShopBody = null;
+  const shopRes = await handleJsonRpcMessage(
+    {
+      jsonrpc: '2.0',
+      id: 603,
+      method: 'tools/call',
+      params: {
+        name: 'audit_shopify_stores',
+        arguments: {
+          discoveryNiche: 'beauty_skincare',
+          discoveryCountry: 'US',
+          requireApps: ['Klaviyo'],
+          maxResults: 10,
+        },
+      },
+    },
+    {
+      token: 'test_token_value_12345',
+      fetchImpl: async (_url, init) => {
+        capturedShopBody = JSON.parse(init.body);
+        return new Response(JSON.stringify([{ domain: 'colourpop.com' }]), { status: 200 });
+      },
+    },
+  );
+  assert.equal(shopRes.result.isError, false);
+  assert.deepEqual(capturedShopBody.domains, []);
+  assert.deepEqual(capturedShopBody.presetNiches, []);
+  assert.equal(capturedShopBody.discoveryNiche, 'beauty_skincare');
+  assert.equal(capturedShopBody.discoveryCountry, 'US');
+  assert.deepEqual(capturedShopBody.requireApps, ['Klaviyo']);
+
+  // Test fallback when no domains/niches given (defaults to discoveryNiche='all' and rejects prototype keys)
+  let capturedFallbackBody = null;
+  await handleJsonRpcMessage(
+    {
+      jsonrpc: '2.0',
+      id: 604,
+      method: 'tools/call',
+      params: {
+        name: 'audit_shopify_stores',
+        arguments: { discoveryNiche: '__proto__', discoveryCountry: 'constructor', maxResults: 5 },
+      },
+    },
+    {
+      token: 'test_token_value_12345',
+      fetchImpl: async (_url, init) => {
+        capturedFallbackBody = JSON.parse(init.body);
+        return new Response(JSON.stringify([{ domain: 'allbirds.com' }]), { status: 200 });
+      },
+    },
+  );
+  assert.equal(capturedFallbackBody.discoveryNiche, 'all');
+  assert.equal(capturedFallbackBody.discoveryCountry, '');
+  assert.deepEqual(capturedFallbackBody.presetNiches, []);
+});
+
+// 11. Strict zero-dash & zero-secret copy lint across all MCP server & root packaging files
 await runTest('Copy & secret lint: zero em-dashes, zero en-dashes, zero double-hyphens, zero live tokens', async () => {
   const filesToCheck = [
     path.join(__dirname, 'index.mjs'),
