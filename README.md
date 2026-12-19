@@ -18,7 +18,7 @@ Public product index, hosted remote MCP configuration, no-code connectors (Googl
 
 > **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **Apify Benchmarks:** [Reliability & Cost Migration Guide](https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html) | **Free Blueprints:** [Copy-Paste Clay, Make.com & n8n (`blueprints/`)](blueprints/README.md) | **YouTube 4K Demos:** [@SignalVaultTools](https://www.youtube.com/@SignalVaultTools) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
 >
-> **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools) | [Kaggle Datasets (9 CC0)](https://www.kaggle.com/shashwatbindal/datasets)
+> **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools) | [HuggingFace Datasets (9 CC0, Updated Dec 19)](https://huggingface.co/Shashwat2528/datasets) | [Kaggle Profile](https://www.kaggle.com/shashwatbindal)
 
 ***
 
@@ -46,12 +46,12 @@ Watch true 4K 60fps guided product walkthroughs across all six playlists on [**Y
 
 | Track | Product / Workflow | 4K 60fps Walkthrough | Full Playlist |
 | :-: | :- | :- | :- |
-| **P1** | **TierLock (Wix Stores Wholesale & Volume Pricing)** | [TierLock: Wholesale & Volume Pricing for Wix Stores](https://youtu.be/EH50_G4ykFw)<br>[Wix B2B Bulk Quick Order, Quote PDF & Auto VIP Tiers (v1.5 Deep-Dive)](https://youtu.be/6zDw6tW1pm8) | [Wix Wholesale & MOQ Tutorials](https://www.youtube.com/playlist?list=PLD6wqEmus6BM) |
-| **P2** | **ShopXRay & PixelPulse (Shopify Pixel & Store Audits)** | [Fix Broken Shopify Meta Pixel & Consent Mode v2](https://youtu.be/RTAEyws1fyk)<br>[Stop Shopify Ad Spend Leaks in 1 Click (Short)](https://www.youtube.com/shorts/VPmmBzE9K18) | [Shopify Pixel & Store Audits](https://www.youtube.com/playlist?list=PLfL_sV0hlc-s) |
-| **P3** | **SEC Form D Funded US Startups (SignalVault & Apify)** | [Find Funded US Startups From SEC Form D in 5 Mins](https://youtu.be/tZE7dYDX6zw)<br>[Find Funded US Startups 3 Weeks Early (Short)](https://www.youtube.com/shorts/ss_5MgivwVk) | [SEC Form D Funded Startup Pipelines](https://www.youtube.com/playlist?list=PLXQm8cCV3b60) |
-| **P4** | **Apify & n8n Workflows (12 Job Boards)** | [Scrape 12 Job Boards Into n8n (Workday & Ashby)](https://youtu.be/Eb8-8Eyl53M) | [n8n & Apify Automation Workflows](https://www.youtube.com/playlist?list=PLb3VbfD-p1aM) |
-| **P5** | **SprintCap (Jira Cloud Sprint Capacity & PTO)** | [Fix Jira Sprint Overbooking With Live PTO Capacity](https://youtu.be/l9e1Mt-EZ3M) | [Jira Sprint Capacity & PTO Tutorials](https://www.youtube.com/playlist?list=PLZQlYGnWQNJE) |
-| **P6** | **60fps SaaS Launch Videos & E-Com Ad Reels** | [How We Build 60fps SaaS Launch Videos in 48 Hours](https://youtu.be/CW6dfFRArHk) | [60fps SaaS Launch & E-Com Reels](https://www.youtube.com/playlist?list=PLXGoRc-khbW0) |
+| **P1** | **TierLock (Wix Stores Wholesale & Volume Pricing)** | [SparkLayer Alternative for Wix: Wholesale & Volume Pricing](https://youtu.be/EH50_G4ykFw)<br>[Wix B2B Bulk Quick Order, Quote PDF & Auto VIP Tiers (v1.5 Deep-Dive)](https://youtu.be/6zDw6tW1pm8)<br>[The Wix Trick That Unlocks Wholesale Tiers Live (Short)](https://www.youtube.com/shorts/e1HSL73NVo0) | [Wix Wholesale & MOQ Tutorials](https://www.youtube.com/playlist?list=PLD6wqEmus6BM) |
+| **P2** | **ShopXRay & PixelPulse (Shopify Pixel & Store Audits)** | [Elevar Alternative for Shopify: Fix Meta Pixel & Consent v2](https://youtu.be/RTAEyws1fyk)<br>[Stop Shopify Ad Spend Leaks in 1 Click (Short)](https://www.youtube.com/shorts/VPmmBzE9K18) | [Shopify Pixel & Store Audits](https://www.youtube.com/playlist?list=PLfL_sV0hlc-s) |
+| **P3** | **SEC Form D Funded US Startups (SignalVault & Apify)** | [Crunchbase Alternative: Find Funded US Startups 3 Weeks Early](https://youtu.be/tZE7dYDX6zw)<br>[Find Funded US Startups 3 Weeks Early (Short)](https://www.youtube.com/shorts/ss_5MgivwVk) | [SEC Form D Funded Startup Pipelines](https://www.youtube.com/playlist?list=PLXQm8cCV3b60) |
+| **P4** | **Apify & n8n Workflows (12 Job Boards)** | [Scrape 12 ATS Job Boards Into n8n (Workday, Ashby, Lever)](https://youtu.be/Eb8-8Eyl53M)<br>[Stop Paying For Empty Scraper Runs (Short)](https://www.youtube.com/shorts/sEiqdzEvDVs) | [n8n & Apify Automation Workflows](https://www.youtube.com/playlist?list=PLb3VbfD-p1aM) |
+| **P5** | **SprintCap (Jira Cloud Sprint Capacity & PTO)** | [Tempo Planner Alternative for Jira: Live PTO Sprint Capacity](https://youtu.be/l9e1Mt-EZ3M)<br>[Why 68% of Jira Sprints Slip on Friday (Short)](https://www.youtube.com/shorts/71CYFGVCk3c) | [Jira Sprint Capacity & PTO Tutorials](https://www.youtube.com/playlist?list=PLZQlYGnWQNJE) |
+| **P6** | **60fps SaaS Launch Videos & E-Com Ad Reels** | [How We Build 60fps SaaS Launch Videos in 48 Hours](https://youtu.be/CW6dfFRArHk)<br>[Why Blurry Screen Recordings Kill Signups (Short)](https://www.youtube.com/shorts/uzqrLMtQlb0) | [60fps SaaS Launch & E-Com Reels](https://www.youtube.com/playlist?list=PLXGoRc-khbW0) |
 
 ***
 
@@ -91,7 +91,9 @@ Instant-download verified B2B lead vaults and tools on **[Whop: SignalVault B2B]
 - **[SignalVault B2B Storefront](https://whop.com/signalvault-b2b/)**: All live B2B lead vaults and tools with instant access
 - **[ShopXRay v1.3.0 Pro ($19 One-Time)](https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/)**: Pre-unlocked Whop Pro Lifetime ZIP with Multi-Store Compare Diff CSV, 1-click Live Pixel Event Recorder CSV export, full fix pack, and white-label client PDF audits
 - **[SEC Form D Funded US Startups](https://whop.com/signalvault-b2b/sec-form-d-funded-startups/)**: Weekly newly funded US startups with verified contact data
+- **[Dec 2026 US Funded Startups Master CSV ($29 One-Time)](https://whop.com/signalvault-b2b/dec-2026-us-funded-startups-csv/)**: 125 verified operating US startups with executive names, live websites, and MX-verified business emails
 - **[Shopify Tech Stack Spy Vault](https://whop.com/signalvault-b2b/shopify-tech-stack-spy-vault/)**: Verified Shopify store tech stacks and app intelligence
+- **[Free B2B Signal Sample Vault ($0)](https://whop.com/signalvault-b2b/free-b2b-signal-sample-vault-dec-2026/)**: Instant zero-cost sample extracts across SEC Form D, Shopify tech stacks, and hiring surges
 
 Direct fixed-scope execution via Contra escrow:
 
@@ -259,12 +261,16 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 ├── docs/
 │   ├── index.html                                          # Live Swiss editorial product & services storefront hub
 │   ├── apify-benchmarks.html                               # Apify reliability & cost migration benchmarks guide
-│   ├── tierlock-b2b.html                                   # TierLock v1.3.0: Volume Discounts, Wholesale & MOQ product page
+│   ├── tierlock-b2b.html                                   # TierLock v1.6.0: Volume Discounts, Wholesale & MOQ product page
 │   ├── tierlock-b2b-privacy.html                           # TierLock B2B privacy policy
-│   ├── shopxray.html                                       # ShopXRay v1.2.0 Chrome/Edge extension product page
+│   ├── shopxray.html                                       # ShopXRay v1.3.0 Chrome/Edge extension product page
 │   ├── shopxray-privacy.html                               # ShopXRay privacy policy
-│   ├── pixelpulse-privacy.html                             # PixelPulse Shopify App privacy policy
-│   ├── sprintcap-privacy.html                              # SprintCap Jira Cloud Forge privacy policy
+│   ├── pixelpulse-privacy.html                             # PixelPulse v1.2.0 Shopify App privacy policy
+│   ├── sprintcap-privacy.html                              # SprintCap v1.2.0 Jira Cloud Forge privacy policy
+│   ├── sparklayer-alternative-wix.html                     # BOFU guide: SparkLayer alternative for Wix Stores (TierLock v1.6.0)
+│   ├── koala-inspector-alternative.html                    # BOFU guide + Free Shopify Pixel & CIPA Risk Grader (ShopXRay v1.3.0)
+│   ├── elevar-alternative-shopify.html                     # BOFU guide: Elevar alternative for Shopify (PixelPulse v1.2.0)
+│   ├── tempo-planner-alternative-jira.html                 # BOFU guide + Free Jira Sprint Capacity & PTO Calculator (SprintCap v1.2.0)
 │   └── samples/                                            # Zero-signup 25-row proof CSV extracts
 ├── .cursor/
 │   └── rules/
