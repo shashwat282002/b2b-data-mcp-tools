@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koala Inspector Alternative ($19 One-Time) | ShopXRay v1.3.0 &amp; Free Pixel Risk Grader</title>
+  <meta name="description" content="Compare ShopXRay v1.3.0 ($19 one-time lifetime Pro, zero subscription) vs Koala Inspector ($120 to $240/yr). Includes a free interactive Shopify Pixel and CIPA Privacy Risk Grader." />
+  <meta property="og:title" content="Koala Inspector Alternative | ShopXRay v1.3.0 ($19 One-Time)" />
+  <meta property="og:description" content="Private Chrome and Edge Shopify inspector with Live Pixel Event Recorder, Multi-Store Compare, 142+ apps, and CIPA/ADA audit. Try our free Shopify Pixel Risk Grader." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shashwat282002.github.io/b2b-data-mcp-tools/koala-inspector-alternative.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3Crect x='15.5' y='10.5' width='3' height='3' fill='%231D4ED8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #F7F8FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #1D4ED8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar {
+      border-bottom: 1px solid #DCE2EA;
+      background: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #0F172A; flex-shrink: 0; }
+    .brand:hover { text-decoration: none; }
+    .brand-name {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .v-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: #475569; white-space: nowrap; }
+    .nav-links a:hover { color: #0F172A; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 52px 0 48px; border-bottom: 1px solid #DCE2EA; background: #FFFFFF; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
+    .hero-grid > *, .calc-grid > *, .card-grid-2 > * { min-width: 0; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+    .kicker-dot { width: 6px; height: 6px; background: #047857; flex: 0 0 auto; }
+    h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.14; margin-bottom: 16px; }
+    .hero-sub { font-size: 15.5px; color: #475569; max-width: 590px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: 1px solid #CBD5E1;
+      cursor: pointer;
+      text-align: center;
+      background: #FFFFFF;
+      color: #0F172A;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; background: #F1F5F9; border-color: #94A3B8; }
+    .btn-primary { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+    .proof-strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #DCE2EA; background: #F8FAFC; }
+    .proof-cell { padding: 13px 14px; border-right: 1px solid #DCE2EA; }
+    .proof-cell:last-child { border-right: none; }
+    .proof-val { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 700; color: #0F172A; }
+    .proof-lbl { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; margin-top: 4px; }
+    .summary-card { background: #FFFFFF; border: 1px solid #CBD5E1; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      gap: 8px;
+    }
+    .status-green { color: #34D399; font-weight: 700; }
+    .summary-body { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .fact-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0; font-size: 13px; }
+    .fact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .fact-k { color: #475569; }
+    .fact-v { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #0F172A; text-align: right; }
+    .fact-v.good { color: #047857; }
+    .section { padding: 48px 0; border-bottom: 1px solid #DCE2EA; }
+    .section-white { background: #FFFFFF; }
+    .section-kicker {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      margin-bottom: 8px;
+    }
+    h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-desc { color: #475569; max-width: 740px; margin-bottom: 24px; }
+
+    /* Interactive Calculator Panel */
+    .calc-shell {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .calc-head {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+    .calc-inputs {
+      padding: 22px;
+      border-right: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .calc-results {
+      padding: 22px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 7px; }
+    .field-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+    .pixel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0F172A;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-pill input { width: 16px; height: 16px; accent-color: #1D4ED8; cursor: pointer; flex-shrink: 0; }
+    .calc-select, .calc-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 2px;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+    }
+    .score-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      color: #0F172A;
+    }
+    .score-sub {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #64748B;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .risk-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .risk-low { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .risk-elevated { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .risk-high { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .risk-critical { background: #7F1D1D; color: #FFFFFF; border: 1px solid #7F1D1D; }
+    .metric-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box { background: #FFFFFF; border: 1px solid #DCE2EA; padding: 12px 14px; }
+    .metric-box .k {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748B;
+    }
+    .metric-box .v {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-top: 4px;
+    }
+    .action-list {
+      background: #FFFFFF;
+      border: 1px solid #DCE2EA;
+      padding: 14px 16px;
+    }
+    .action-list h4 {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    .action-list ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .action-list li { position: relative; padding-left: 16px; font-size: 13.5px; color: #1E293B; }
+    .action-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; background: #1D4ED8; }
+    .copy-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .copy-note { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #047857; }
+
+    .table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid #CBD5E1; background: #FFFFFF; -webkit-overflow-scrolling: touch; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+    .cmp-table th, .cmp-table td { padding: 12px 16px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; }
+    .cmp-table th { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; background: #F8FAFC; color: #334155; }
+    .cmp-table th.col-win { background: #EFF6FF; color: #1E3A8A; }
+    .cmp-table td.col-win { background: #FAFCFF; font-weight: 600; color: #0F172A; }
+    .tag-ok {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 1px 6px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .footer { padding: 32px 0 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 12.5px; color: #64748B; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: #475569; }
+    @media (max-width: 1024px) {
+      .brand, .nav-links a, .btn { min-height: 42px; display: inline-flex; align-items: center; }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .calc-grid { grid-template-columns: 1fr; }
+      .calc-inputs { border-right: none; border-bottom: 1px solid #E2E8F0; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
+      .topbar-inner { padding: 8px 20px; flex-wrap: wrap; gap: 4px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 0 14px; width: 100%; font-size: 12.5px; }
+      h1 { font-size: 30px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 8px 16px; }
+      .hero { padding: 34px 0; }
+      .section { padding: 36px 0; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 22px; }
+      .pixel-grid, .metric-pair { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .calc-inputs, .calc-results { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Back to Portfolio Hub">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
+          <path d="M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
+          <rect x="15.5" y="10.5" width="3" height="3" fill="#1D4ED8" />
+        </svg>
+        <span class="brand-name">SHOPXRAY</span>
+        <span class="v-badge">V1.3.0 | $19 LIFETIME</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Portfolio Hub</a>
+        <a href="./shopxray.html">ShopXRay Product</a>
+        <a href="#grader">Free Risk Grader</a>
+        <a href="#comparison">vs Koala Inspector</a>
+        <a href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Get Pro ($19)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>SHOPIFY INSPECTOR COMPARISON | ZERO SUBSCRIPTION</span>
+          </div>
+          <h1>A $19 One-Time Koala Inspector Alternative With Live Pixel &amp; CIPA Audits.</h1>
+          <p class="hero-sub">
+            Stop paying $120 to $240 every year for a Shopify spy extension. ShopXRay v1.3.0 gives agencies and DTC founders 142+ app detection, side-by-side multi-store comparison, a real-time Live Pixel Event Recorder, California CIPA consent checks, and ADA overlay detection in a single private on-device extension.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Get ShopXRay Pro ($19 One-Time on Whop)</a>
+            <a class="btn" href="#grader">Try Free Pixel &amp; CIPA Grader</a>
+          </div>
+          <div class="proof-strip">
+            <div class="proof-cell">
+              <div class="proof-val">$19 Once</div>
+              <div class="proof-lbl">Pre-Unlocked Pro</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">142+ Apps</div>
+              <div class="proof-lbl">Instant Fingerprint</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">19 CMPs</div>
+              <div class="proof-lbl">CIPA &amp; Consent v2</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">100% Local</div>
+              <div class="proof-lbl">Zero Account Login</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="2-year cost comparison">
+          <div class="summary-head">
+            <span>2-YEAR EXTENSION COST</span>
+            <span class="status-green">SAVE $221 TO $461</span>
+          </div>
+          <div class="summary-body">
+            <div class="fact-row">
+              <span class="fact-k">ShopXRay v1.3.0 Pro (Whop Lifetime ZIP)</span>
+              <span class="fact-v good">$19 total</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">Koala Inspector Pro ($9.99 to $19.99/mo)</span>
+              <span class="fact-v">$240 to $480</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">Pro License Key Hassle (Whop Edition)</span>
+              <span class="fact-v good">Zero (Pre-Unlocked)</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">Multi-Store Diff &amp; CSV Export</span>
+              <span class="fact-v good">Included</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">White-Label Agency Client PDF</span>
+              <span class="fact-v good">Included</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="grader" class="section">
+      <div class="container">
+        <div class="section-kicker">01 / FREE ZERO-BACKEND INTERACTIVE TOOL</div>
+        <h2>Free Shopify Pixel &amp; CIPA Privacy Risk Grader</h2>
+        <p class="section-desc">
+          Estimate your Shopify storefront's tracking health score, California CIPA wiretap exposure, and monthly ad-spend waste in 15 seconds. Everything runs locally in your browser with zero data sent to any server.
+        </p>
+
+        <div class="calc-shell" id="pixelRiskGrader">
+          <div class="calc-head">
+            <span>SHOPIFY PIXEL &amp; CIPA RISK CALCULATOR (CLIENT-SIDE)</span>
+            <span class="status-green">FREE | ZERO SIGNUP</span>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="field-group">
+                <span class="field-label">1. Active Storefront Trackers &amp; Session Replay</span>
+                <div class="pixel-grid">
+                  <label class="check-pill"><input type="checkbox" id="pxMeta" checked /> Meta Pixel</label>
+                  <label class="check-pill"><input type="checkbox" id="pxGa4" checked /> Google Analytics 4</label>
+                  <label class="check-pill"><input type="checkbox" id="pxTiktok" checked /> TikTok Pixel</label>
+                  <label class="check-pill"><input type="checkbox" id="pxKlaviyo" checked /> Klaviyo Tracking</label>
+                  <label class="check-pill"><input type="checkbox" id="pxReplay" /> Hotjar / Clarity Replay</label>
+                  <label class="check-pill"><input type="checkbox" id="pxSnapPin" /> Snap / Pinterest Pixel</label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="cmpSelect">2. Consent Banner &amp; Google Consent Mode v2</label>
+                <select id="cmpSelect" class="calc-select">
+                  <option value="none">No Consent Banner (Pixels fire immediately on page load)</option>
+                  <option value="basic">Visual Banner Only (Pixels still fire before click)</option>
+                  <option value="shopify_api">Shopify Customer Privacy API (Partial blocking)</option>
+                  <option value="full_cmv2">OneTrust / Cookiebot / Pandectes + Consent Mode v2 Denied Default</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="dedupSelect">3. Purchase Event Deduplication (Browser + Server CAPI)</label>
+                <select id="dedupSelect" class="calc-select">
+                  <option value="missing">Not verified / Browser pixel only</option>
+                  <option value="partial">CAPI active but duplicate event IDs unverified</option>
+                  <option value="verified">Verified matching event_id on browser and server</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="adaSelect">4. Storefront Accessibility Setup</label>
+                <select id="adaSelect" class="calc-select">
+                  <option value="none">Native accessible theme (No overlay widget)</option>
+                  <option value="overlay">Third-party ADA overlay widget (accessiBe / UserWay)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="adSpendInput">5. Monthly Paid Ad Spend (USD)</label>
+                <input id="adSpendInput" class="calc-input mono" type="number" min="0" max="5000000" step="500" value="15000" />
+              </div>
+
+              <label class="check-pill">
+                <input type="checkbox" id="caTraffic" checked />
+                Store receives California or EU/UK shoppers
+              </label>
+            </div>
+
+            <div class="calc-results" aria-live="polite">
+              <div class="score-banner">
+                <div>
+                  <div class="score-num" id="outScore">44 / 100</div>
+                  <div class="score-sub" id="outGrade">GRADE: D (NEEDS ACTION)</div>
+                </div>
+                <span class="risk-badge risk-high" id="outCipaRisk">CIPA RISK: HIGH</span>
+              </div>
+
+              <div class="metric-pair">
+                <div class="metric-box">
+                  <div class="k">EST. MONTHLY AD LEAKAGE</div>
+                  <div class="v" id="outAdLeak">$1,650 / mo</div>
+                </div>
+                <div class="metric-box">
+                  <div class="k">ANNUAL ATTRIBUTION WASTE</div>
+                  <div class="v" id="outAnnualLeak">$19,800 / yr</div>
+                </div>
+              </div>
+
+              <div class="action-list">
+                <h4>Prioritized Storefront Fix Checklist</h4>
+                <ul id="outActions"></ul>
+              </div>
+
+              <div class="copy-row">
+                <button type="button" id="copyAuditBtn" class="btn btn-primary">Copy Audit Summary</button>
+                <a class="btn" href="https://whop.com/signalvault-b2b/shopxray-pro-shopify-inspector/" target="_blank" rel="noopener noreferrer">Scan Real Store With ShopXRay ($19)</a>
+                <span id="copyStatus" class="copy-note" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">02 / FEATURE &amp; PRICING COMPARISON</div>
+        <h2>ShopXRay v1.3.0 vs Koala Inspector</h2>
+        <p class="section-desc">
+          Koala Inspector focuses on theme and product spying behind recurring monthly plans and account sign-in. ShopXRay adds live pixel event debugging, multi-store stack diffing, privacy compliance, and accessibility checks for a single $19 payment.
+        </p>
+
+        <div class="table-scroll">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="col-win">ShopXRay v1.3.0 Pro</th>
+                <th>Koala Inspector</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pricing Model</strong></td>
+                <td class="col-win"><span class="tag-ok">$19 ONCE</span>One-time pre-unlocked Pro ZIP on Whop (zero recurring billing)</td>
+                <td>$9.99 to $19.99/mo recurring ($120 to $240/yr)</td>
+              </tr>
+              <tr>
+                <td><strong>Account Login &amp; Tracking</strong></td>
+                <td class="col-win"><span class="tag-ok">PRIVATE</span>100% on-device inspection; zero login, zero browsing telemetry</td>
+                <td>Requires account login and cloud sync</td>
+              </tr>
+              <tr>
+                <td><strong>Shopify App Fingerprinting</strong></td>
+                <td class="col-win">142+ Shopify apps including OS 2.0 App Blocks and legacy ScriptTags</td>
+                <td>App detection available on paid plans</td>
+              </tr>
+              <tr>
+                <td><strong>Live Pixel Event Recorder</strong></td>
+                <td class="col-win"><span class="tag-ok">INCLUDED</span>Live Meta, GA4, TikTok, Klaviyo, Snap, and Pinterest events + duplicate alerts</td>
+                <td>Not included</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Store Side-by-Side Compare</strong></td>
+                <td class="col-win"><span class="tag-ok">NEW V1.3</span>Save up to 20 stores, compare spend delta, app gaps, and export Diff CSV</td>
+                <td>Single-store view only</td>
+              </tr>
+              <tr>
+                <td><strong>California CIPA &amp; 19 CMP Detection</strong></td>
+                <td class="col-win"><span class="tag-ok">INCLUDED</span>Flags ungated ad pixels, session replay, and Consent Mode v2 gaps</td>
+                <td>Not included</td>
+              </tr>
+              <tr>
+                <td><strong>ADA Overlay Trap Detector</strong></td>
+                <td class="col-win">Detects active and residual accessiBe, UserWay, and AudioEye widgets + DOM traps</td>
+                <td>Not included</td>
+              </tr>
+              <tr>
+                <td><strong>White-Label Agency Client PDF</strong></td>
+                <td class="col-win">Custom agency name and email branding on printable client audit reports</td>
+                <td>Not included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>ShopXRay v1.3.0 | Built by Shashwat Bindal</div>
+    <div class="footer-links">
+      <a href="./index.html">Portfolio Hub</a>
+      <a href="./shopxray.html">ShopXRay Product Page</a>
+      <a href="./shopxray-privacy.html">Privacy Policy</a>
+      <a href="./sparklayer-alternative-wix.html">TierLock vs SparkLayer</a>
+      <a href="./elevar-alternative-shopify.html">PixelPulse vs Elevar</a>
+      <a href="./tempo-planner-alternative-jira.html">SprintCap vs Tempo</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var pxIds = ['pxMeta', 'pxGa4', 'pxTiktok', 'pxKlaviyo', 'pxReplay', 'pxSnapPin'];
+      var els = {
+        cmp: document.getElementById('cmpSelect'),
+        dedup: document.getElementById('dedupSelect'),
+        ada: document.getElementById('adaSelect'),
+        adSpend: document.getElementById('adSpendInput'),
+        caTraffic: document.getElementById('caTraffic'),
+        outScore: document.getElementById('outScore'),
+        outGrade: document.getElementById('outGrade'),
+        outCipaRisk: document.getElementById('outCipaRisk'),
+        outAdLeak: document.getElementById('outAdLeak'),
+        outAnnualLeak: document.getElementById('outAnnualLeak'),
+        outActions: document.getElementById('outActions'),
+        copyBtn: document.getElementById('copyAuditBtn'),
+        copyStatus: document.getElementById('copyStatus')
+      };
+
+      var lastSummary = '';
+
+      function fmtUsd(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function compute() {
+        var activePixels = 0;
+        var hasReplay = document.getElementById('pxReplay').checked;
+        var hasAdPixel = document.getElementById('pxMeta').checked || document.getElementById('pxTiktok').checked || document.getElementById('pxSnapPin').checked;
+        for (var i = 0; i < pxIds.length; i++) {
+          if (document.getElementById(pxIds[i]).checked) activePixels++;
+        }
+
+        var cmp = els.cmp.value;
+        var dedup = els.dedup.value;
+        var ada = els.ada.value;
+        var ca = els.caTraffic.checked;
+        var spend = Math.max(0, Number(els.adSpend.value) || 0);
+
+        var score = 100;
+        var actions = [];
+
+        if (activePixels > 0 && cmp === 'none') {
+          score -= ca ? 36 : 22;
+          actions.push('Gate Meta, TikTok, and analytics scripts behind Shopify Customer Privacy API with Google Consent Mode v2 default denied.');
+        } else if (activePixels > 0 && cmp === 'basic') {
+          score -= ca ? 28 : 16;
+          actions.push('Connect your visual cookie banner to actual script blocking so pixels stop firing before consent click.');
+        } else if (activePixels > 0 && cmp === 'shopify_api') {
+          score -= 10;
+          actions.push('Verify Google Consent Mode v2 ad_user_data and ad_personalization default states on first page load.');
+        }
+
+        if (hasReplay && cmp !== 'full_cmv2' && ca) {
+          score -= 16;
+          actions.push('Block Hotjar or Microsoft Clarity session replay for California visitors until explicit opt-in consent is recorded.');
+        }
+
+        if (dedup === 'missing' && hasAdPixel) {
+          score -= 18;
+          actions.push('Add server-side CAPI with a shared event_id so browser ad blockers do not drop 12% to 22% of conversions.');
+        } else if (dedup === 'partial' && hasAdPixel) {
+          score -= 9;
+          actions.push('Audit live Purchase events with ShopXRay Live Pixel Recorder to stop duplicate order over-reporting.');
+        }
+
+        if (ada === 'overlay') {
+          score -= 15;
+          actions.push('Replace third-party accessibility overlay widget with native theme alt text, form labels, and keyboard focus fixes.');
+        }
+
+        if (actions.length === 0) {
+          actions.push('Run a 1-click ShopXRay live scan after every theme or app update to confirm zero consent or pixel regressions.');
+        }
+
+        score = Math.max(12, Math.min(100, score));
+
+        var grade = 'A (STRONG)';
+        if (score < 50) grade = 'F (CRITICAL)';
+        else if (score < 65) grade = 'D (NEEDS ACTION)';
+        else if (score < 78) grade = 'C (FAIR)';
+        else if (score < 90) grade = 'B (GOOD)';
+
+        var cipaLabel = 'LOW';
+        var cipaClass = 'risk-low';
+        if (activePixels > 0 && (cmp === 'none' || cmp === 'basic') && ca) {
+          if (hasReplay || activePixels >= 4) {
+            cipaLabel = 'CRITICAL';
+            cipaClass = 'risk-critical';
+          } else {
+            cipaLabel = 'HIGH';
+            cipaClass = 'risk-high';
+          }
+        } else if (activePixels > 0 && cmp === 'shopify_api' && ca) {
+          cipaLabel = 'ELEVATED';
+          cipaClass = 'risk-elevated';
+        } else if (activePixels > 0 && cmp !== 'full_cmv2') {
+          cipaLabel = 'ELEVATED';
+          cipaClass = 'risk-elevated';
+        }
+
+        var leakPct = 0.01;
+        if (dedup === 'missing' && hasAdPixel) leakPct += 0.11;
+        else if (dedup === 'partial' && hasAdPixel) leakPct += 0.05;
+        if (cmp === 'none' || cmp === 'basic') leakPct += ca ? 0.04 : 0.02;
+        if (activePixels === 0) leakPct = 0;
+
+        var monthlyLeak = spend * leakPct;
+        var annualLeak = monthlyLeak * 12;
+
+        els.outScore.textContent = score + ' / 100';
+        els.outGrade.textContent = 'GRADE: ' + grade;
+        els.outCipaRisk.textContent = 'CIPA RISK: ' + cipaLabel;
+        els.outCipaRisk.className = 'risk-badge ' + cipaClass;
+        els.outAdLeak.textContent = fmtUsd(monthlyLeak) + ' / mo';
+        els.outAnnualLeak.textContent = fmtUsd(annualLeak) + ' / yr';
+
+        els.outActions.textContent = '';
+        for (var j = 0; j < Math.min(3, actions.length); j++) {
+          var li = document.createElement('li');
+          li.textContent = actions[j];
+          els.outActions.appendChild(li);
+        }
+
+        lastSummary = [
+          'Shopify Pixel & CIPA Risk Audit (ShopXRay Grader)',
+          'Tracking Health Score: ' + score + '/100 (' + grade + ')',
+          'CIPA Privacy Risk: ' + cipaLabel,
+          'Active Trackers: ' + activePixels + ' | Est. Monthly Ad Leakage: ' + fmtUsd(monthlyLeak) + '/mo (' + fmtUsd(annualLeak) + '/yr)',
+          'Top Actions: ' + actions.slice(0, 3).join(' | ')
+        ].join('\n');
+      }
+
+      var inputs = document.querySelectorAll('#pixelRiskGrader input, #pixelRiskGrader select');
+      for (var k = 0; k < inputs.length; k++) {
+        inputs[k].addEventListener('change', compute);
+        inputs[k].addEventListener('input', compute);
+      }
+
+      els.copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastSummary).then(function () {
+            els.copyStatus.textContent = 'Copied to clipboard';
+            setTimeout(function () { els.copyStatus.textContent = ''; }, 2400);
+          }).catch(function () {
+            els.copyStatus.textContent = 'Summary ready';
+          });
+        } else {
+          els.copyStatus.textContent = 'Summary ready';
+        }
+      });
+
+      compute();
+    })();
+  </script>
+</body>
+</html>

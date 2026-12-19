@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempo Planner &amp; ActivityTimeline Alternative for Jira ($0.65/user) | SprintCap v1.2.0</title>
+  <meta name="description" content="Compare SprintCap v1.2.0 ($0.65/user/mo on Atlassian Forge) vs Tempo Planner and ActivityTimeline ($3.50 to $6.50/user/mo). Includes a free interactive Jira Sprint Capacity and PTO Calculator." />
+  <meta property="og:title" content="Tempo Planner Alternative for Jira Cloud | SprintCap v1.2.0 ($0.65/user/mo)" />
+  <meta property="og:description" content="Runs 100% on Atlassian Forge with zero external servers, PTO capacity tracking, rolling 3-sprint velocity forecast, and 1-click overload rebalance. Try our free Jira PTO calculator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shashwat282002.github.io/b2b-data-mcp-tools/tempo-planner-alternative-jira.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1.5' y='1.5' width='21' height='21' rx='3' fill='%230F172A'/%3E%3Cpath d='M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='square'/%3E%3Crect x='15.5' y='10.5' width='3' height='3' fill='%231D4ED8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #F7F8FA;
+      color: #0F172A;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #1D4ED8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .topbar { border-bottom: 1px solid #DCE2EA; background: #FFFFFF; position: sticky; top: 0; z-index: 30; }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: #0F172A; flex-shrink: 0; }
+    .brand:hover { text-decoration: none; }
+    .brand-name { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+    .v-badge {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 2px 7px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 500; }
+    .nav-links a { color: #475569; white-space: nowrap; }
+    .nav-links a:hover { color: #0F172A; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .hero { padding: 52px 0 48px; border-bottom: 1px solid #DCE2EA; background: #FFFFFF; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: start; }
+    .hero-grid > *, .calc-grid > *, .video-split > * { min-width: 0; }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+    .kicker-dot { width: 6px; height: 6px; background: #047857; flex: 0 0 auto; }
+    h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.14; margin-bottom: 16px; }
+    .hero-sub { font-size: 15.5px; color: #475569; max-width: 590px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: 1px solid #CBD5E1;
+      cursor: pointer;
+      text-align: center;
+      background: #FFFFFF;
+      color: #0F172A;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; background: #F1F5F9; border-color: #94A3B8; }
+    .btn-primary { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+    .btn-primary:hover { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+    .proof-strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid #DCE2EA; background: #F8FAFC; }
+    .proof-cell { padding: 13px 14px; border-right: 1px solid #DCE2EA; }
+    .proof-cell:last-child { border-right: none; }
+    .proof-val { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 16px; font-weight: 700; color: #0F172A; }
+    .proof-lbl { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; margin-top: 4px; }
+    .summary-card { background: #FFFFFF; border: 1px solid #CBD5E1; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: #0F172A;
+      color: #F8FAFC;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      gap: 8px;
+    }
+    .status-green { color: #34D399; font-weight: 700; }
+    .summary-body { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .fact-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #E2E8F0; font-size: 13px; }
+    .fact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .fact-k { color: #475569; }
+    .fact-v { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; color: #0F172A; text-align: right; }
+    .fact-v.good { color: #047857; }
+    .section { padding: 48px 0; border-bottom: 1px solid #DCE2EA; }
+    .section-white { background: #FFFFFF; }
+    .section-kicker { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1D4ED8; margin-bottom: 8px; }
+    h2 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-desc { color: #475569; max-width: 740px; margin-bottom: 24px; }
+
+    /* Interactive Calculator Panel */
+    .calc-shell { background: #FFFFFF; border: 1px solid #CBD5E1; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05); }
+    .calc-head {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+    }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .calc-inputs { padding: 22px; border-right: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 16px; }
+    .calc-results { padding: 22px; background: #F8FAFC; display: flex; flex-direction: column; gap: 16px; }
+    .input-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-group { display: flex; flex-direction: column; gap: 6px; }
+    .field-label {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+    .calc-input, .calc-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 2px;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+    }
+    .field-hint { font-size: 12px; color: #64748B; }
+    .status-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+    }
+    .cap-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #0F172A;
+    }
+    .cap-sub {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: #64748B;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .pill-status {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .st-ok { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+    .st-warn { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .st-over { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+    .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .metric-box { background: #FFFFFF; border: 1px solid #DCE2EA; padding: 12px 14px; }
+    .metric-box .k { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; }
+    .metric-box .v { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; color: #0F172A; margin-top: 4px; }
+    .metric-box .v.good { color: #047857; }
+    .advice-box { background: #FFFFFF; border: 1px solid #DCE2EA; padding: 14px 16px; font-size: 13.5px; color: #1E293B; }
+    .advice-box strong { color: #0F172A; }
+    .copy-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .copy-note { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #047857; }
+
+    .table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid #CBD5E1; background: #FFFFFF; -webkit-overflow-scrolling: touch; }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    .cmp-table th, .cmp-table td { padding: 12px 16px; border-bottom: 1px solid #E2E8F0; text-align: left; vertical-align: top; }
+    .cmp-table th { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; background: #F8FAFC; color: #334155; }
+    .cmp-table th.col-win { background: #EFF6FF; color: #1E3A8A; }
+    .cmp-table td.col-win { background: #FAFCFF; font-weight: 600; color: #0F172A; }
+    .tag-ok {
+      display: inline-block;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #047857;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 1px 6px;
+      border-radius: 2px;
+      margin-right: 6px;
+    }
+    .video-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: start; }
+    .video-card { background: #FFFFFF; border: 1px solid #DCE2EA; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .video-frame { position: relative; width: 100%; padding-top: 56.25%; background: #0F172A; border: 1px solid #CBD5E1; overflow: hidden; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-meta { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #64748B; gap: 8px; }
+    .card { background: #FFFFFF; border: 1px solid #DCE2EA; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .card h3 { font-size: 17px; font-weight: 700; color: #0F172A; }
+    .card p { font-size: 14px; color: #475569; }
+    .bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .bullets li { position: relative; padding-left: 16px; font-size: 13.5px; color: #334155; }
+    .bullets li::before { content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; background: #1D4ED8; }
+    .footer { padding: 32px 0 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 12.5px; color: #64748B; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: #475569; }
+    @media (max-width: 1024px) {
+      .brand, .nav-links a, .btn { min-height: 42px; display: inline-flex; align-items: center; }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .calc-grid, .video-split { grid-template-columns: 1fr; }
+      .calc-inputs { border-right: none; border-bottom: 1px solid #E2E8F0; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .proof-cell:nth-child(2) { border-right: none; }
+      .proof-cell:nth-child(1), .proof-cell:nth-child(2) { border-bottom: 1px solid #DCE2EA; }
+      .topbar-inner { padding: 8px 20px; flex-wrap: wrap; gap: 4px 14px; }
+      .nav-links { flex-wrap: wrap; gap: 0 14px; width: 100%; font-size: 12.5px; }
+      h1 { font-size: 30px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .topbar-inner { padding: 8px 16px; }
+      .hero { padding: 34px 0; }
+      .section { padding: 36px 0; }
+      h1 { font-size: 26px; }
+      h2 { font-size: 22px; }
+      .input-pair, .metric-grid { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .calc-inputs, .calc-results { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Back to Portfolio Hub">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="#0F172A" />
+          <path d="M6.5 8.5h11M6.5 12h7.5M6.5 15.5h9.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square" />
+          <rect x="15.5" y="10.5" width="3" height="3" fill="#1D4ED8" />
+        </svg>
+        <span class="brand-name">SPRINTCAP</span>
+        <span class="v-badge">V1.2.0 | $0.65/USER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./index.html">Portfolio Hub</a>
+        <a href="#calculator">Free PTO Calculator</a>
+        <a href="#comparison">vs Tempo &amp; ActivityTimeline</a>
+        <a href="#walkthrough">4K Walkthrough</a>
+        <a href="./sprintcap-privacy.html">Security &amp; Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>JIRA CLOUD CAPACITY PLANNING | RUNS ON ATLASSIAN FORGE</span>
+          </div>
+          <h1>A $0.65/User Tempo Planner &amp; ActivityTimeline Alternative for Jira Cloud.</h1>
+          <p class="hero-sub">
+            Get live PTO-adjusted sprint capacity, a rolling 3-sprint velocity forecast, and a 1-click overload rebalance advisor without paying $3.50 to $6.50 per seat or sending Jira issue data to third-party servers.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#calculator">Use Free Jira PTO Capacity Calculator</a>
+            <a class="btn" href="./sprintcap-privacy.html">Review Zero-Egress Forge Security</a>
+          </div>
+          <div class="proof-strip">
+            <div class="proof-cell">
+              <div class="proof-val">$0.65</div>
+              <div class="proof-lbl">Per User / Month</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">100% Forge</div>
+              <div class="proof-lbl">Zero External Servers</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">Read-Only</div>
+              <div class="proof-lbl">Jira API Scopes</div>
+            </div>
+            <div class="proof-cell">
+              <div class="proof-val">v1.2.0</div>
+              <div class="proof-lbl">3-Sprint Forecast</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="50-user team annual cost">
+          <div class="summary-head">
+            <span>50-USER JIRA TEAM ANNUAL COST</span>
+            <span class="status-green">SAVE $1,710 TO $3,510/YR</span>
+          </div>
+          <div class="summary-body">
+            <div class="fact-row">
+              <span class="fact-k">SprintCap v1.2.0 ($0.65/user/mo)</span>
+              <span class="fact-v good">$390 / yr</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">ActivityTimeline (~$3.50/user/mo)</span>
+              <span class="fact-v">$2,100 / yr</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">Tempo Capacity Planner (~$4.50 to $6.50/user/mo)</span>
+              <span class="fact-v">$2,700 to $3,900 / yr</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">External Vendor Data Egress</span>
+              <span class="fact-v good">Zero (Runs on Atlassian)</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-k">Setup Time for Scrum Masters</span>
+              <span class="fact-v good">Under 3 Minutes</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="calculator" class="section">
+      <div class="container">
+        <div class="section-kicker">01 / FREE ZERO-BACKEND INTERACTIVE TOOL</div>
+        <h2>Free Jira Sprint Capacity &amp; PTO Calculator</h2>
+        <p class="section-desc">
+          Calculate your team's real net engineering hours, safe story-point ceiling after PTO and ceremonies, overbooking gap, and annual Jira Marketplace savings vs Tempo Planner and ActivityTimeline.
+        </p>
+
+        <div class="calc-shell" id="sprintCapCalc">
+          <div class="calc-head">
+            <span>JIRA SPRINT CAPACITY &amp; PTO PLANNER (CLIENT-SIDE)</span>
+            <span class="status-green">FREE | ZERO SIGNUP</span>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-inputs">
+              <div class="input-pair">
+                <div class="field-group">
+                  <label class="field-label" for="scTeamSize">Engineers in Sprint</label>
+                  <input id="scTeamSize" class="calc-input" type="number" min="1" max="200" value="8" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="scSprintDays">Working Days / Sprint</label>
+                  <select id="scSprintDays" class="calc-select">
+                    <option value="5">1 Week (5 days)</option>
+                    <option value="10" selected>2 Weeks (10 days)</option>
+                    <option value="15">3 Weeks (15 days)</option>
+                    <option value="20">4 Weeks (20 days)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="input-pair">
+                <div class="field-group">
+                  <label class="field-label" for="scPtoDays">Total Team PTO &amp; Holidays (Days)</label>
+                  <input id="scPtoDays" class="calc-input" type="number" min="0" max="400" step="0.5" value="6" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="scFocusPct">Focus Factor (%)</label>
+                  <input id="scFocusPct" class="calc-input" type="number" min="40" max="100" value="80" />
+                </div>
+              </div>
+
+              <div class="input-pair">
+                <div class="field-group">
+                  <label class="field-label" for="scVelocity">3-Sprint Avg Velocity (Pts)</label>
+                  <input id="scVelocity" class="calc-input" type="number" min="1" max="1000" value="64" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="scPlanned">Story Points Planned</label>
+                  <input id="scPlanned" class="calc-input" type="number" min="0" max="1000" value="68" />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="scJiraSeats">Total Jira Cloud Seats (for Annual Cost Savings)</label>
+                <input id="scJiraSeats" class="calc-input" type="number" min="5" max="2000" step="5" value="50" />
+                <span class="field-hint">Used only to compare SprintCap ($0.65/user/mo) against Tempo ($4.50/user/mo) and ActivityTimeline ($3.50/user/mo).</span>
+              </div>
+            </div>
+
+            <div class="calc-results" aria-live="polite">
+              <div class="status-banner">
+                <div>
+                  <div class="cap-num" id="outSafePts">59 pts</div>
+                  <div class="cap-sub" id="outUtilSub">115% OF PTO-ADJUSTED CEILING</div>
+                </div>
+                <span class="pill-status st-over" id="outLoadBadge">OVERBOOKED</span>
+              </div>
+
+              <div class="metric-grid">
+                <div class="metric-box">
+                  <div class="k">NET AVAILABLE ENG DAYS</div>
+                  <div class="v" id="outNetDays">74.0 days</div>
+                </div>
+                <div class="metric-box">
+                  <div class="k">EFFECTIVE FOCUS HOURS</div>
+                  <div class="v" id="outFocusHrs">474 hrs</div>
+                </div>
+                <div class="metric-box">
+                  <div class="k">SPRINTCAP ANNUAL COST</div>
+                  <div class="v good" id="outScAnnual">$390 / yr</div>
+                </div>
+                <div class="metric-box">
+                  <div class="k">ANNUAL SAVINGS VS TEMPO</div>
+                  <div class="v good" id="outSavings">$2,310 / yr</div>
+                </div>
+              </div>
+
+              <div class="advice-box" id="outAdvice">
+                <strong>Rebalance Recommendation:</strong> De-scope 9 story points or move stretch tickets to backlog before sprint start.
+              </div>
+
+              <div class="copy-row">
+                <button type="button" id="copySprintBtn" class="btn btn-primary">Copy Sprint Capacity Brief</button>
+                <a class="btn" href="./sprintcap-privacy.html">Read Forge Security Docs</a>
+                <span id="copySprintStatus" class="copy-note" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="section section-white">
+      <div class="container">
+        <div class="section-kicker">02 / FEATURE &amp; SECURITY COMPARISON</div>
+        <h2>SprintCap v1.2.0 vs Tempo Planner &amp; ActivityTimeline</h2>
+        <p class="section-desc">
+          Most engineering teams do not need a heavy enterprise portfolio suite or external time-tracking servers just to see who is on PTO and prevent sprint overcommitment.
+        </p>
+
+        <div class="table-scroll">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-win">SprintCap v1.2.0</th>
+                <th>Tempo Capacity Planner</th>
+                <th>ActivityTimeline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Price Per Jira User</strong></td>
+                <td class="col-win"><span class="tag-ok">$0.65/MO</span>Flat low seat cost</td>
+                <td>~$4.50 to $6.50/user/mo</td>
+                <td>~$3.50 to $5.00/user/mo</td>
+              </tr>
+              <tr>
+                <td><strong>Hosting &amp; Data Residency</strong></td>
+                <td class="col-win"><span class="tag-ok">RUNS ON ATLASSIAN</span>100% Atlassian Forge; zero external servers</td>
+                <td>External vendor cloud infrastructure</td>
+                <td>External vendor cloud infrastructure</td>
+              </tr>
+              <tr>
+                <td><strong>Jira Permission Model</strong></td>
+                <td class="col-win">Strictly read-only Jira API scopes</td>
+                <td>Broad read/write scopes across projects</td>
+                <td>Broad read/write scopes across projects</td>
+              </tr>
+              <tr>
+                <td><strong>Rolling 3-Sprint Velocity Forecast</strong></td>
+                <td class="col-win"><span class="tag-ok">INCLUDED</span>Automatic realistic commitment ceiling</td>
+                <td>Requires separate reporting add-ons</td>
+                <td>Available in higher configuration views</td>
+              </tr>
+              <tr>
+                <td><strong>1-Click Overload Rebalance Advisor</strong></td>
+                <td class="col-win"><span class="tag-ok">INCLUDED</span>Flags overloaded assignees and suggests safe moves</td>
+                <td>Manual drag-and-drop timeline editing</td>
+                <td>Manual drag-and-drop timeline editing</td>
+              </tr>
+              <tr>
+                <td><strong>Admin Setup Overhead</strong></td>
+                <td class="col-win">Instant board view with zero custom schemes</td>
+                <td>Requires Tempo teams, schemes, and workload setup</td>
+                <td>Requires custom calendars and skill schemas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough" class="section">
+      <div class="container">
+        <div class="section-kicker">03 / 4K 60FPS JIRA WALKTHROUGH</div>
+        <h2>See Live PTO Capacity Inside Jira Cloud</h2>
+        <p class="section-desc">
+          Watch how SprintCap flags PTO-driven sprint overbooking, calculates rolling 3-sprint velocity, and recommends clean assignee rebalances directly inside Jira.
+        </p>
+
+        <div class="video-split">
+          <div class="video-card">
+            <div class="video-meta">
+              <span>SPRINTCAP JIRA WALKTHROUGH</span>
+              <span>4K 60FPS</span>
+            </div>
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/l9e1Mt-EZ3M?rel=0"
+                title="Fix Jira Sprint Overbooking With Live PTO Capacity"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-meta">
+              <span>Live PTO Capacity, Velocity Forecast &amp; Rebalance</span>
+              <a href="https://youtu.be/l9e1Mt-EZ3M" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Built to Pass Security Review on Day One</h3>
+            <p>
+              Security teams block Jira apps that export issue titles, customer names, and user lists to outside databases. SprintCap avoids that entire risk class.
+            </p>
+            <ul class="bullets">
+              <li>100% hosted inside Atlassian Forge infrastructure under Runs on Atlassian</li>
+              <li>Zero external databases, zero third-party analytics beacons, zero data egress</li>
+              <li>Strictly read-only Jira scopes so SprintCap never alters your tickets without your action</li>
+            </ul>
+            <div class="cta-row" style="margin-top: 8px; margin-bottom: 0;">
+              <a class="btn btn-primary" href="./sprintcap-privacy.html">Read Security &amp; Privacy Policy</a>
+              <a class="btn" href="./index.html">Back to Portfolio Hub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <div>SprintCap v1.2.0 for Jira Cloud | Built by Shashwat Bindal</div>
+    <div class="footer-links">
+      <a href="./index.html">Portfolio Hub</a>
+      <a href="./sprintcap-privacy.html">Security &amp; Privacy</a>
+      <a href="./sparklayer-alternative-wix.html">TierLock vs SparkLayer</a>
+      <a href="./koala-inspector-alternative.html">ShopXRay vs Koala</a>
+      <a href="./elevar-alternative-shopify.html">PixelPulse vs Elevar</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var els = {
+        team: document.getElementById('scTeamSize'),
+        days: document.getElementById('scSprintDays'),
+        pto: document.getElementById('scPtoDays'),
+        focus: document.getElementById('scFocusPct'),
+        velocity: document.getElementById('scVelocity'),
+        planned: document.getElementById('scPlanned'),
+        seats: document.getElementById('scJiraSeats'),
+        outSafePts: document.getElementById('outSafePts'),
+        outUtilSub: document.getElementById('outUtilSub'),
+        outLoadBadge: document.getElementById('outLoadBadge'),
+        outNetDays: document.getElementById('outNetDays'),
+        outFocusHrs: document.getElementById('outFocusHrs'),
+        outScAnnual: document.getElementById('outScAnnual'),
+        outSavings: document.getElementById('outSavings'),
+        outAdvice: document.getElementById('outAdvice'),
+        copyBtn: document.getElementById('copySprintBtn'),
+        copyStatus: document.getElementById('copySprintStatus')
+      };
+
+      var lastBrief = '';
+
+      function fmtUsd(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function compute() {
+        var team = Math.max(1, Number(els.team.value) || 1);
+        var sprintDays = Math.max(1, Number(els.days.value) || 10);
+        var grossDays = team * sprintDays;
+        var pto = Math.max(0, Math.min(grossDays, Number(els.pto.value) || 0));
+        var focusPct = Math.max(40, Math.min(100, Number(els.focus.value) || 80));
+        var avgVel = Math.max(1, Number(els.velocity.value) || 50);
+        var planned = Math.max(0, Number(els.planned.value) || 0);
+        var seats = Math.max(1, Number(els.seats.value) || 50);
+
+        var netDays = Math.max(0, grossDays - pto);
+        var availabilityRatio = grossDays > 0 ? (netDays / grossDays) : 0;
+        var focusRatio = focusPct / 100;
+        var focusHours = Math.round(netDays * 8 * focusRatio);
+
+        // Velocity scales with PTO availability and relative focus compared to an 80% baseline
+        var safePts = Math.max(0, Math.round(avgVel * availabilityRatio * (focusRatio / 0.80)));
+        var utilPct = safePts > 0 ? Math.round((planned / safePts) * 100) : (planned > 0 ? 999 : 0);
+
+        var scAnnual = seats * 0.65 * 12;
+        var tempoAnnual = seats * 4.50 * 12;
+        var actAnnual = seats * 3.50 * 12;
+        var savingsVsTempo = Math.max(0, tempoAnnual - scAnnual);
+
+        els.outSafePts.textContent = safePts + ' pts';
+        els.outUtilSub.textContent = utilPct + '% OF PTO-ADJUSTED CEILING';
+        els.outNetDays.textContent = netDays.toFixed(1) + ' days';
+        els.outFocusHrs.textContent = focusHours.toLocaleString('en-US') + ' hrs';
+        els.outScAnnual.textContent = fmtUsd(scAnnual) + ' / yr';
+        els.outSavings.textContent = fmtUsd(savingsVsTempo) + ' / yr';
+
+        var badgeText = 'HEALTHY';
+        var badgeClass = 'st-ok';
+        var advice = '';
+        if (planned > safePts * 1.08) {
+          badgeText = 'OVERBOOKED';
+          badgeClass = 'st-over';
+          var excess = Math.max(1, planned - safePts);
+          advice = 'De-scope ' + excess + ' story points before sprint kickoff or shift stretch issues to the next sprint so PTO does not cause carryover.';
+        } else if (planned > safePts * 0.92) {
+          badgeText = 'STRETCHED';
+          badgeClass = 'st-warn';
+          advice = 'Commitment is close to ceiling (' + planned + ' vs ' + safePts + ' safe pts). Protect focus time and avoid mid-sprint scope additions.';
+        } else {
+          badgeText = 'HEALTHY';
+          badgeClass = 'st-ok';
+          var buffer = Math.max(0, safePts - planned);
+          advice = 'Sprint load is balanced with ' + buffer + ' points of buffer for unplanned bugs, PR reviews, or support triage.';
+        }
+
+        els.outLoadBadge.textContent = badgeText;
+        els.outLoadBadge.className = 'pill-status ' + badgeClass;
+        els.outAdvice.textContent = '';
+        var strong = document.createElement('strong');
+        strong.textContent = 'Planning Recommendation: ';
+        els.outAdvice.appendChild(strong);
+        els.outAdvice.appendChild(document.createTextNode(advice));
+
+        lastBrief = [
+          'Jira Sprint Capacity Brief (SprintCap Calculator)',
+          'Team: ' + team + ' engineers | Sprint: ' + sprintDays + ' days | PTO/Holidays: ' + pto + ' days',
+          'Net Capacity: ' + netDays.toFixed(1) + ' eng days (' + focusHours + ' focus hrs at ' + focusPct + '% focus)',
+          'Safe Commitment Ceiling: ' + safePts + ' pts | Planned: ' + planned + ' pts (' + utilPct + '% | ' + badgeText + ')',
+          'Recommendation: ' + advice,
+          'Tooling Note (' + seats + ' Jira seats): SprintCap ' + fmtUsd(scAnnual) + '/yr vs ActivityTimeline ' + fmtUsd(actAnnual) + '/yr vs Tempo ' + fmtUsd(tempoAnnual) + '/yr'
+        ].join('\n');
+      }
+
+      var inputs = document.querySelectorAll('#sprintCapCalc input, #sprintCapCalc select');
+      for (var i = 0; i < inputs.length; i++) {
+        inputs[i].addEventListener('change', compute);
+        inputs[i].addEventListener('input', compute);
+      }
+
+      els.copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastBrief).then(function () {
+            els.copyStatus.textContent = 'Brief copied';
+            setTimeout(function () { els.copyStatus.textContent = ''; }, 2400);
+          }).catch(function () {
+            els.copyStatus.textContent = 'Brief ready';
+          });
+        } else {
+          els.copyStatus.textContent = 'Brief ready';
+        }
+      });
+
+      compute();
+    })();
+  </script>
+</body>
+</html>
