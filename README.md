@@ -102,6 +102,46 @@ Custom data engineering engagements on Contra:
 
 ***
 
+## Run in Claude Desktop / Cursor / Windsurf in 30 Seconds (MCP Server)
+
+Run our zero-dependency Node.js 22+ stdio MCP server directly via `npx` (zero `npm install` bloat) or via Docker (`Dockerfile` / `smithery.yaml`).
+
+Add this block to your `claude_desktop_config.json`, `.cursor/mcp.json`, or Windsurf MCP settings and set your own `APIFY_TOKEN` from [Apify Console Integrations](https://console.apify.com/account/integrations):
+
+```json
+{
+  "mcpServers": {
+    "signalvault-b2b-mcp": {
+      "command": "npx",
+      "args": ["-y", "github:shashwat282002/b2b-data-mcp-tools"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Or run locally after cloning this repository:
+
+```bash
+export APIFY_TOKEN="YOUR_APIFY_API_TOKEN"
+node mcp-server/index.mjs
+```
+
+### 6 Built-In B2B Intelligence Tools
+
+| MCP Tool Name | Live Apify Store Actor | Pricing & Guarantee | What It Returns |
+| :- | :- | :-: | :- |
+| `find_funded_us_startups` | [`shashwatbindal/sec-startup-funding-leads`](https://apify.com/shashwatbindal/sec-startup-funding-leads) | `$1.95 / 1K`, `$0` start fee | Fresh SEC Form D and Form C operating US startups (auto-drops pooled funds and SPVs) |
+| `verify_b2b_emails` | [`shashwatbindal/b2b-website-contact-email-verifier`](https://apify.com/shashwatbindal/b2b-website-contact-email-verifier) | `$0.75 / 1K`, `$0` empty domains | Live MX/SMTP decision-maker emails, founder profiles, tech stacks, and SPF/DMARC grades |
+| `search_ats_jobs` | [`shashwatbindal/unified-ats-jobs-hiring-leads`](https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads) | `$0.95 / 1K`, `$0` board check | Live open roles and disclosed USD salaries across Greenhouse, Lever, Ashby, Workday, and 8 more ATS platforms |
+| `audit_shopify_stores` | [`shashwatbindal/shopify-store-catalog-intelligence`](https://apify.com/shashwatbindal/shopify-store-catalog-intelligence) | `$1.20 / 1K`, `$0` non-matches | Shopify and WooCommerce tech stacks, tracking pixels, installed apps, SKU catalogs, and contact emails |
+| `scrape_app_store_reviews` | [`shashwatbindal/app-store-play-store-reviews`](https://apify.com/shashwatbindal/app-store-play-store-reviews) | `$0.09 / 1K`, `$0` start fee | iOS Apple App Store and Android Google Play churn risk, bug flags, and sentiment reviews |
+| `fetch_google_news_markdown` | [`shashwatbindal/google-news-rss-markdown-feed`](https://apify.com/shashwatbindal/google-news-rss-markdown-feed) | `$0.49 / 1K`, `$0` start fee | Decoded canonical publisher URLs and clean AI-ready news Markdown |
+
+***
+
 ## Connect via Hosted MCP (Cline, Claude Desktop, Claude Code, Cursor, Windsurf)
 
 Copy [`examples/mcp_cursor_config.json`](examples/mcp_cursor_config.json) into your MCP client settings (`cline_mcp_settings.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`) and replace `YOUR_APIFY_API_TOKEN`:
@@ -188,9 +228,17 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 ```text
 .
 ├── README.md
+├── package.json                                            # Root bin entry ("signalvault-b2b-mcp") for npx execution
+├── Dockerfile                                              # Zero-dependency Node 22 Alpine container for Smithery & Glama
 ├── server.json                                             # Official MCP Registry manifest (schema 2025-10-17)
 ├── glama.json                                              # Glama.ai directory manifest
-├── smithery.yaml                                           # Smithery.ai remote HTTP config schema
+├── smithery.yaml                                           # Smithery.ai stdio container config schema
+├── mcp-server/
+│   ├── index.mjs                                           # Zero-dependency JSON-RPC 2.0 MCP stdio server (6 Apify tools)
+│   ├── package.json                                        # Standalone MCP server package metadata
+│   ├── smithery.yaml                                       # Smithery.ai subdirectory config schema
+│   ├── Dockerfile                                          # Standalone MCP server container image
+│   └── test_mcp.mjs                                        # Automated MCP protocol, security, and copy-law test suite
 ├── docs/
 │   ├── index.html                                          # Live Swiss editorial product & services storefront hub
 │   ├── apify-benchmarks.html                               # Apify reliability & cost migration benchmarks guide

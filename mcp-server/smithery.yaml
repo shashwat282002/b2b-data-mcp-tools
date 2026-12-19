@@ -1,0 +1,24 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: "Your personal Apify API token. Create one at https://console.apify.com/account/integrations"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["/app/index.mjs"],
+      env: {
+        APIFY_TOKEN: config.apifyToken
+      }
+    })
+  exampleConfig:
+    apifyToken: "YOUR_APIFY_API_TOKEN"
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .

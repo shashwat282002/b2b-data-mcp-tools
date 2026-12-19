@@ -1,0 +1,37 @@
+{
+  "name": "signalvault-b2b-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP stdio server wrapping 6 live Apify B2B intelligence Actors (SEC Form D startups, MX/SMTP email verifier, 12-ATS jobs, Shopify store audits, App Store reviews, Google News Markdown).",
+  "type": "module",
+  "main": "./index.mjs",
+  "bin": {
+    "signalvault-b2b-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node ./index.mjs",
+    "test": "node ./test_mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "apify",
+    "b2b-leads",
+    "sec-form-d",
+    "email-verifier",
+    "ats-jobs",
+    "shopify",
+    "app-store-reviews",
+    "google-news"
+  ],
+  "author": "Shashwat Bindal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shashwat282002/b2b-data-mcp-tools.git",
+    "directory": "mcp-server"
+  },
+  "homepage": "https://github.com/shashwat282002/b2b-data-mcp-tools"
+}

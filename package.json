@@ -1,0 +1,43 @@
+{
+  "name": "signalvault-b2b-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP stdio server for Claude Desktop, Cursor, and Windsurf wrapping 6 live Apify B2B intelligence Actors.",
+  "type": "module",
+  "main": "./mcp-server/index.mjs",
+  "bin": {
+    "signalvault-b2b-mcp": "./mcp-server/index.mjs"
+  },
+  "files": [
+    "mcp-server/index.mjs",
+    "mcp-server/package.json",
+    "mcp-server/smithery.yaml",
+    "mcp-server/Dockerfile",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node ./mcp-server/index.mjs",
+    "test": "node ./mcp-server/test_mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "apify",
+    "b2b-data",
+    "sec-form-d",
+    "email-verifier",
+    "shopify"
+  ],
+  "author": "Shashwat Bindal",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shashwat282002/b2b-data-mcp-tools.git"
+  },
+  "homepage": "https://shashwat282002.github.io/b2b-data-mcp-tools/"
+}

@@ -1,5 +1,5 @@
 startCommand:
-  type: http
+  type: stdio
   configSchema:
     type: object
     required:
@@ -8,6 +8,17 @@ startCommand:
       apifyToken:
         type: string
         title: Apify API Token
-        description: "Your Apify personal API token (Bearer auth). Get one at https://apify.com/shashwatbindal?utm_source=mcp_directories&utm_medium=organic&utm_campaign=launch_dec2026"
+        description: "Your personal Apify API token. Create one at https://console.apify.com/account/integrations"
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["/app/mcp-server/index.mjs"],
+      env: {
+        APIFY_TOKEN: config.apifyToken
+      }
+    })
   exampleConfig:
     apifyToken: "YOUR_APIFY_API_TOKEN"
+build:
+  dockerfile: Dockerfile
+  dockerBuildPath: .
