@@ -16,7 +16,7 @@
 
 Public product index, hosted remote MCP configuration, no-code connectors (Google Sheets Apps Script, OpenAPI 3.1, Make.com blueprints, n8n workflows including **Official Approved n8n Template #25191**, Clay HTTP recipes), and zero-dependency Python/Node.js wrappers for **4 flagship commerce and developer apps**, **10 live zero-proxy Apify Actors** (under [`shashwatbindal`](https://apify.com/shashwatbindal)), and **fixed-price Contra productized services**.
 
-> **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **Apify Benchmarks:** [Reliability & Cost Migration Guide](https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html) | **YouTube 4K Demos:** [@SignalVaultTools](https://www.youtube.com/@SignalVaultTools) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
+> **Live Storefront Hub:** [shashwat282002.github.io/b2b-data-mcp-tools](https://shashwat282002.github.io/b2b-data-mcp-tools/) | **Apify Benchmarks:** [Reliability & Cost Migration Guide](https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html) | **Free Blueprints:** [Copy-Paste Clay, Make.com & n8n (`blueprints/`)](blueprints/README.md) | **YouTube 4K Demos:** [@SignalVaultTools](https://www.youtube.com/@SignalVaultTools) | **Wix App Market:** [TierLock: Volume & Wholesale (Live)](https://www.wix.com/app-market/899a8387-b60e-41c0-bd90-3e198d7f4e1d) | **Whop Storefront:** [SignalVault B2B (Live)](https://whop.com/signalvault-b2b/)
 >
 > **Verified Ecosystem:** [Official Approved n8n Template #25191](https://n8n.io/workflows/25191-generate-mx-verified-b2b-startup-leads-with-apify-google-sheets-hubspot-and-slack/) | [Agensi v2.0.0](https://www.agensi.io/creators/shashwat-bindal) | [Official MCP Registry (`io.github.shashwat282002/b2b-data-mcp-tools@1.0.0`)](https://registry.modelcontextprotocol.io/v0/servers?search=b2b-data-mcp-tools) | [Glama Healthy Connector](https://glama.ai/mcp/connectors/io.github.shashwat282002/b2b-data-mcp-tools) | [mcpservers.org Listing](https://mcpservers.org/servers/shashwat282002/b2b-data-mcp-tools) | [Kaggle Datasets (9 CC0)](https://www.kaggle.com/shashwatbindal/datasets)
 
@@ -175,6 +175,16 @@ Copy [`examples/mcp_cursor_config.json`](examples/mcp_cursor_config.json) into y
 
 ***
 
+## Free Copy-Paste Clay, Make.com & n8n Blueprints
+
+Import zero-secret, strictly validated JSON templates pre-wired to our highest-demand live Zero-URL Apify Actors (see [`blueprints/README.md`](blueprints/README.md) for 60-second setup instructions, the [$0 Free B2B Signal Sample Vault on Whop](https://whop.com/signalvault-b2b/free-b2b-signal-sample-vault-dec-2026/), and the [Apify Benchmarks Guide](https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html#blueprints)):
+
+- **Clay HTTP Enrichment Recipes ([`blueprints/clay_http_enrichment_recipes.json`](blueprints/clay_http_enrichment_recipes.json))**: Ready-to-paste Method, Endpoint, `Bearer {{APIFY_TOKEN}}` Headers, Body, and column paths for **Zero-URL ATS Tech Hiring Leads (`$0.95/1K`)**, **Live MX B2B Contact & Email Verifier (`$0.75/1K`, `$0` empty)**, and **Zero-URL Shopify Store Stack & Pixel Audit (`$1.20/1K`, `$0` non-match)**.
+- **Make.com Scenario Blueprint ([`blueprints/make_com_shopify_dtc_pixel_audit_blueprint.json`](blueprints/make_com_shopify_dtc_pixel_audit_blueprint.json))**: Scheduled Zero-URL audit of 20 US `beauty_skincare` Shopify brands (`shashwatbindal~shopify-store-catalog-intelligence`) -> Iterator -> Google Sheets Add Row + Slack alerts on missing Consent Mode v2 gating or duplicate tracking pixels.
+- **n8n Cloud & Self-Hosted Templates ([`blueprints/n8n_sec_form_d_and_shopify_templates/`](blueprints/n8n_sec_form_d_and_shopify_templates/))**: Validated 16px-grid JSON templates for [SEC Form D Funded Startups -> MX Verified Emails -> Sheets & Slack](blueprints/n8n_sec_form_d_and_shopify_templates/02_sec_form_d_funded_startups_verified_emails_sheets_slack.json) and [Shopify Tech Stack, Pixel & Catalog Tracker -> Sheets & Slack](blueprints/n8n_sec_form_d_and_shopify_templates/03_shopify_tech_stack_pixel_catalog_tracker_sheets_slack.json).
+
+***
+
 ## No-Code & AI Agent Connectors Included
 
 Everything in this repository is ready to copy, import, or wire directly into your stack with zero proxy infrastructure and zero custom backend servers:
@@ -264,6 +274,11 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 ├── assets/
 │   ├── logo_400.png                                        # 400x400 brand icon
 │   └── demos/                                              # 5 lightweight silent console demo GIFs (<100 KB)
+├── blueprints/
+│   ├── README.md                                           # 60-second Clay, Make.com & n8n setup guide
+│   ├── clay_http_enrichment_recipes.json                   # Copy-paste Clay HTTP API columns for top 3 Zero-URL Actors
+│   ├── make_com_shopify_dtc_pixel_audit_blueprint.json     # Make.com Zero-URL Shopify pixel & Consent Mode v2 audit scenario
+│   └── n8n_sec_form_d_and_shopify_templates/               # Validated 16px-grid SEC Form D & Shopify n8n workflow JSONs
 ├── connectors/
 │   ├── google_sheets/
 │   │   ├── ApifyB2BSuite.gs                                # One-click Google Sheets Apps Script suite

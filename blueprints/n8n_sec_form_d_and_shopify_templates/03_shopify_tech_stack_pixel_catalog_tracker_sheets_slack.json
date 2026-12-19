@@ -1,0 +1,553 @@
+{
+  "name": "Automated Shopify Store Tech Stack, Pixel & Catalog Intelligence Tracker to Google Sheets & Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# Shopify Tech Stack, Pixel & Catalog Intelligence Tracker\n\n## Who's it for\nE-commerce agencies, competitive analysts, and SaaS sales teams monitoring Shopify, Shopify Plus, and WooCommerce storefronts for app installs, pixel changes, and pricing shifts.\n\n## How it works\n1. Runs every Monday at 9:00 AM (or manually) and reads target domains from the `Target_Stores` tab in Google Sheets.\n2. Normalizes and deduplicates domains, then batches 25 stores through Apify (`shashwatbindal/shopify-store-catalog-intelligence`) with zero headless browsers ($0 on non-matches).\n3. Extracts installed apps, tracking Pixel IDs (Meta, TikTok, GA4, GTM), Web Pixels Manager status, CIPA risk, SKU count, median price, and sale share, then diffs against prior snapshots.\n4. Upserts metrics into `Store_Intelligence_Tracker` in Google Sheets and posts one Slack digest of every store with detected shifts.\n5. Catches runtime errors via **Error Trigger** and alerts Slack immediately.\n\n## How to set up\n- [ ] Add an Apify **HTTP Header Auth** credential (`Authorization: Bearer YOUR_APIFY_TOKEN`) from https://apify.com/shashwatbindal?utm_source=n8n\n- [ ] Connect **Google Sheets OAuth2** with tabs `Target_Stores` (column `domain`) and `Store_Intelligence_Tracker`.\n- [ ] Connect **Slack Bot Token** and replace `REPLACE_WITH_GOOGLE_SHEET_ID` and `REPLACE_WITH_SLACK_CHANNEL_ID`.\n- [ ] Watch the 4K walkthrough (https://youtu.be/RTAEyws1fyk) and run **Manual Test Trigger**.\n\n## Requirements\nApify API Token (standard HTTP nodes), Google Sheets OAuth2, Slack Bot Token.\n\n## How to customize\nTune the 5% price shift or 10-SKU delta thresholds in **Compute Pricing, App Stack & Pixel Alerts**, or switch the schedule to daily.",
+        "height": 1088,
+        "width": 592,
+        "color": 7
+      },
+      "id": "7c98ac29-19e5-59f0-960b-7f2d652d548d",
+      "name": "Workflow Overview & Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & Watchlist Intake\n\nFires every Monday at 9:00 AM or manually, reads store domains from Target_Stores in Google Sheets, strips URL protocols/paths, and deduplicates domains.",
+        "height": 624,
+        "width": 992,
+        "color": 4
+      },
+      "id": "2f661475-597b-598a-962f-cb09dcf77104",
+      "name": "Stage 1: Trigger & Watchlist Intake",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Batched Apify Stack, Pixel & Catalog Diff\n\nBatches 25 stores through Apify to inspect live apps, Pixel IDs, CIPA risk, SKU counts, and median pricing, then compares results against prior snapshots.",
+        "height": 624,
+        "width": 960,
+        "color": 5
+      },
+      "id": "a5226234-fe3b-5282-99c8-7ecfc2ad45d8",
+      "name": "Stage 2: Batched Apify Stack, Pixel & Catalog Diff",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Google Sheets Sync & Slack Change Digest\n\nUpserts each tracked store row into Store_Intelligence_Tracker matched by domain, filters stores with detected shifts, and posts one clean Slack digest.",
+        "height": 624,
+        "width": 1280,
+        "color": 1
+      },
+      "id": "8a8246d3-4009-56ee-bbe3-623ceb1b1c7b",
+      "name": "Stage 3: Google Sheets Sync & Slack Change Digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Error Handling & Ops Alerting\n\nCatches any unexpected API or runtime error across the workflow and sends an immediate diagnostic alert to your operations Slack channel.",
+        "height": 400,
+        "width": 1280,
+        "color": 3
+      },
+      "id": "34a11b83-7163-5e62-adf0-af9460fc5158",
+      "name": "Stage 4: Error Handling & Ops Alerting",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "shop-trigger-schedule",
+      "name": "Schedule Trigger (Weekly Mon 9AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        32
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "shop-trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Target_Stores",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "shop-sheets-read",
+      "name": "Google Sheets: Read Target Stores",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        384,
+        144
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Normalize store domains read from Google Sheets (supports domain, storeUrl, or website columns).\nfunction cleanDomain(raw) {\n  if (!raw || typeof raw !== 'string') return '';\n  let v = raw.trim().toLowerCase();\n  v = v.replace(/^https?:\\/\\//, '').replace(/^www\\./, '');\n  v = v.split('/')[0].split('?')[0].split('#')[0].split(':')[0];\n  if (!v || !v.includes('.') || v.length < 4) return '';\n  return v;\n}\n\nconst seen = new Set();\nconst out = [];\n\nfor (const item of $input.all()) {\n  const row = item.json || {};\n  const domain = cleanDomain(row.domain || row.storeUrl || row.website || row.url || '');\n  if (!domain || seen.has(domain)) continue;\n  seen.add(domain);\n  out.push({\n    json: {\n      domain,\n      watchLabel: String(row.watchLabel || row.segment || 'Tracked Store').trim(),\n      accountOwner: String(row.accountOwner || row.owner || '').trim()\n    }\n  });\n}\n\nreturn out.slice(0, 100);"
+      },
+      "id": "shop-code-normalize",
+      "name": "Normalize Store Domains",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 25,
+        "options": {}
+      },
+      "id": "shop-split-batches",
+      "name": "Split In Batches (25 Stores)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1136,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: 'STORE_INTELLIGENCE', domains: $('Split In Batches (25 Stores)').all().map(i => i.json.domain).filter(Boolean), skipNonShopify: true, includeWooCommerce: true, inspectSampleProductPage: true, maxProductsPerStore: 250, detectShopifyApps: true, extractContacts: true, verifyEmailDns: true, outputFormat: 'structured', maxResults: 25 }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "shop-apify-intel",
+      "name": "Apify: Shopify Stack & Pixel Audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        208
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Compute app stack additions/removals, live Pixel ID / CIPA alerts, and pricing or SKU shifts vs prior run.\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.storeSnapshots || typeof staticData.storeSnapshots !== 'object') {\n  staticData.storeSnapshots = {};\n}\n\nconst metaByDomain = new Map();\nfor (const item of $('Split In Batches (25 Stores)').all()) {\n  const m = item.json || {};\n  if (m.domain) {\n    metaByDomain.set(String(m.domain).toLowerCase(), m);\n  }\n}\n\nfunction flattenPixelIds(livePixelIds) {\n  if (!livePixelIds || typeof livePixelIds !== 'object') return [];\n  const tags = [];\n  for (const [provider, ids] of Object.entries(livePixelIds)) {\n    if (Array.isArray(ids)) {\n      for (const id of ids) {\n        if (id) tags.push(provider + ':' + String(id));\n      }\n    }\n  }\n  return Array.from(new Set(tags)).sort();\n}\n\nconst results = [];\nconst nowIso = new Date().toISOString();\n\nfor (const item of $input.all()) {\n  const s = item.json || {};\n  const domain = String(s.domain || '').toLowerCase().trim();\n  if (!domain) continue;\n\n  const meta = metaByDomain.get(domain) || {};\n  const prev = staticData.storeSnapshots[domain] || null;\n\n  const detectedApps = Array.isArray(s.detectedShopifyApps)\n    ? Array.from(new Set(s.detectedShopifyApps.map(String))).sort()\n    : [];\n  const prevApps = prev && Array.isArray(prev.detectedApps) ? prev.detectedApps : [];\n  const prevAppSet = new Set(prevApps);\n  const currAppSet = new Set(detectedApps);\n\n  const addedApps = prev ? detectedApps.filter((a) => !prevAppSet.has(a)) : [];\n  const removedApps = prev ? prevApps.filter((a) => !currAppSet.has(a)) : [];\n\n  const livePixels = flattenPixelIds(s.livePixelIds);\n  const prevPixels = prev && Array.isArray(prev.livePixels) ? prev.livePixels : [];\n  const prevPixelSet = new Set(prevPixels);\n  const currPixelSet = new Set(livePixels);\n\n  const addedPixels = prev ? livePixels.filter((p) => !prevPixelSet.has(p)) : [];\n  const removedPixels = prev ? prevPixels.filter((p) => !currPixelSet.has(p)) : [];\n\n  const medianPrice = Number(s.medianPrice || 0);\n  const prevMedianPrice = prev ? Number(prev.medianPrice || 0) : medianPrice;\n  const medianPriceDeltaPct = prev && prevMedianPrice > 0\n    ? Math.round(((medianPrice - prevMedianPrice) / prevMedianPrice) * 1000) / 10\n    : 0;\n\n  const pctOnSale = Number(s.pctOnSale || 0);\n  const prevPctOnSale = prev ? Number(prev.pctOnSale || 0) : pctOnSale;\n  const saleShiftPts = prev ? Math.round((pctOnSale - prevPctOnSale) * 10) / 10 : 0;\n\n  const skuCount = Math.max(\n    Number(s.sitemapProductCount || 0),\n    Number(s.productCountSampled || 0)\n  );\n  const prevSkuCount = prev ? Number(prev.skuCount || 0) : skuCount;\n  const skuDelta = prev ? skuCount - prevSkuCount : 0;\n\n  const cipaRisk = Boolean(s.cipaPreConsentRisk);\n  const prevCipaRisk = prev ? Boolean(prev.cipaPreConsentRisk) : false;\n\n  const alerts = [];\n  if (addedApps.length > 0) alerts.push('Apps added: ' + addedApps.join(', '));\n  if (removedApps.length > 0) alerts.push('Apps removed: ' + removedApps.join(', '));\n  if (addedPixels.length > 0) alerts.push('Pixels added: ' + addedPixels.join(', '));\n  if (removedPixels.length > 0) alerts.push('Pixels removed: ' + removedPixels.join(', '));\n  if (Math.abs(medianPriceDeltaPct) >= 5) {\n    alerts.push('Median price shifted ' + (medianPriceDeltaPct > 0 ? '+' : '') + medianPriceDeltaPct + '%');\n  }\n  if (Math.abs(saleShiftPts) >= 10) {\n    alerts.push('On-sale share shifted ' + (saleShiftPts > 0 ? '+' : '') + saleShiftPts + ' pts');\n  }\n  if (Math.abs(skuDelta) >= 10) {\n    alerts.push('Catalog SKUs changed ' + (skuDelta > 0 ? '+' : '') + skuDelta);\n  }\n  if (cipaRisk && (!prev || !prevCipaRisk)) {\n    alerts.push('Pre-consent tracking pixel risk detected');\n  }\n\n  const isFirstSnapshot = !prev;\n  const hasChanges = alerts.length > 0;\n\n  staticData.storeSnapshots[domain] = {\n    detectedApps,\n    livePixels,\n    medianPrice,\n    pctOnSale,\n    skuCount,\n    cipaPreConsentRisk: cipaRisk,\n    updatedAt: nowIso\n  };\n\n  results.push({\n    json: {\n      domain,\n      shopName: String(s.shopName || domain),\n      storeUrl: String(s.storeUrl || ('https://' + domain)),\n      watchLabel: meta.watchLabel || 'Tracked Store',\n      accountOwner: meta.accountOwner || '',\n      ecommercePlatform: String(s.ecommercePlatform || (s.isShopify ? 'shopify' : 'unknown')),\n      isShopifyPlus: Boolean(s.isShopifyPlus),\n      shopifyThemeName: String(s.shopifyThemeName || ''),\n      currency: String(s.currency || 'USD'),\n      skuCount,\n      skuDelta,\n      medianPrice,\n      medianPriceDeltaPct,\n      pctOnSale,\n      avgDiscountPct: Number(s.avgDiscountPct || 0),\n      pctInStock: Number(s.pctInStock || 0),\n      appCount: detectedApps.length,\n      detectedAppsList: detectedApps.join(', '),\n      addedAppsList: addedApps.join(', '),\n      removedAppsList: removedApps.join(', '),\n      webPixelsManagerDetected: Boolean(s.webPixelsManagerDetected),\n      livePixelsList: livePixels.join(', '),\n      cmpProviders: Array.isArray(s.cmpProvidersDetected) ? s.cmpProvidersDetected.join(', ') : '',\n      cipaPreConsentRisk: cipaRisk,\n      contactEmail: Array.isArray(s.contactEmails) && s.contactEmails.length > 0 ? String(s.contactEmails[0]) : '',\n      emailMxValid: Boolean(s.emailMxValid),\n      ecommerceLeadScore: Number(s.ecommerceLeadScore || 0),\n      isFirstSnapshot,\n      hasChanges,\n      alertSummary: alerts.length > 0 ? alerts.join(' | ') : (isFirstSnapshot ? 'Baseline snapshot recorded' : 'No material change'),\n      lastCheckedAt: nowIso\n    }\n  });\n}\n\nconst snapKeys = Object.keys(staticData.storeSnapshots);\nif (snapKeys.length > 2000) {\n  snapKeys\n    .sort((a, b) => String(staticData.storeSnapshots[a].updatedAt || '').localeCompare(String(staticData.storeSnapshots[b].updatedAt || '')))\n    .slice(0, snapKeys.length - 2000)\n    .forEach((k) => delete staticData.storeSnapshots[k]);\n}\n\nreturn results;"
+      },
+      "id": "shop-code-diff",
+      "name": "Compute Pricing, App Stack & Pixel Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1776,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Store_Intelligence_Tracker",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $json.domain }}",
+            "shopName": "={{ $json.shopName }}",
+            "watchLabel": "={{ $json.watchLabel }}",
+            "accountOwner": "={{ $json.accountOwner }}",
+            "ecommercePlatform": "={{ $json.ecommercePlatform }}",
+            "isShopifyPlus": "={{ $json.isShopifyPlus }}",
+            "shopifyThemeName": "={{ $json.shopifyThemeName }}",
+            "currency": "={{ $json.currency }}",
+            "skuCount": "={{ $json.skuCount }}",
+            "skuDelta": "={{ $json.skuDelta }}",
+            "medianPrice": "={{ $json.medianPrice }}",
+            "medianPriceDeltaPct": "={{ $json.medianPriceDeltaPct }}",
+            "pctOnSale": "={{ $json.pctOnSale }}",
+            "avgDiscountPct": "={{ $json.avgDiscountPct }}",
+            "pctInStock": "={{ $json.pctInStock }}",
+            "appCount": "={{ $json.appCount }}",
+            "detectedAppsList": "={{ $json.detectedAppsList }}",
+            "addedAppsList": "={{ $json.addedAppsList }}",
+            "removedAppsList": "={{ $json.removedAppsList }}",
+            "webPixelsManagerDetected": "={{ $json.webPixelsManagerDetected }}",
+            "livePixelsList": "={{ $json.livePixelsList }}",
+            "cmpProviders": "={{ $json.cmpProviders }}",
+            "cipaPreConsentRisk": "={{ $json.cipaPreConsentRisk }}",
+            "contactEmail": "={{ $json.contactEmail }}",
+            "emailMxValid": "={{ $json.emailMxValid }}",
+            "alertSummary": "={{ $json.alertSummary }}",
+            "lastCheckedAt": "={{ $json.lastCheckedAt }}"
+          },
+          "matchingColumns": [
+            "domain"
+          ]
+        },
+        "options": {}
+      },
+      "id": "shop-sheets-update",
+      "name": "Google Sheets: Update Store Tracker",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2160,
+        144
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-has-changes",
+              "leftValue": "={{ $json.hasChanges }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "shop-if-changes",
+      "name": "Has App, Pixel or Price Changes?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2464,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Compile all store app, pixel, and price shift alerts into one scannable Slack digest.\nconst items = $input.all().map((i) => i.json || {}).filter((r) => r.domain);\nif (items.length === 0) {\n  return [];\n}\n\nconst lines = [\n  '*Shopify Tech Stack, Pixel & Catalog Intelligence Digest*',\n  'Stores with detected changes: *' + items.length + '*',\n  ''\n];\n\nfor (const st of items.slice(0, 25)) {\n  const plusTag = st.isShopifyPlus ? ' [Shopify Plus]' : '';\n  lines.push(\n    '- *' + st.shopName + '* (`' + st.domain + '`)' + plusTag +\n    ' | SKUs: ' + st.skuCount +\n    ' | Median: ' + st.currency + ' ' + st.medianPrice +\n    ' | Alerts: ' + st.alertSummary\n  );\n}\n\nif (items.length > 25) {\n  lines.push('...and ' + (items.length - 25) + ' additional changed stores logged in Google Sheets.');\n}\n\nreturn [{\n  json: {\n    changedStoreCount: items.length,\n    slackText: lines.join('\\n'),\n    generatedAt: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "shop-code-digest",
+      "name": "Format Slack Change Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {}
+      },
+      "id": "shop-slack-digest",
+      "name": "Slack: Send App & Price Shift Digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        3072,
+        144
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "shop-error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Shopify Intelligence Tracker Error*\n- *Failed Node:* {{ $json.execution ? $json.execution.lastNodeExecuted : 'Unknown' }}\n- *Message:* {{ ($json.execution && $json.execution.error) ? $json.execution.error.message : 'Check execution logs in n8n' }}",
+        "otherOptions": {}
+      },
+      "id": "shop-slack-error",
+      "name": "Slack: Tracker Error Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2864,
+        688
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger (Weekly Mon 9AM)": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Read Target Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Read Target Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Read Target Stores": {
+      "main": [
+        [
+          {
+            "node": "Normalize Store Domains",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Store Domains": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Stores)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches (25 Stores)": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Update Store Tracker",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apify: Shopify Stack & Pixel Audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Shopify Stack & Pixel Audit": {
+      "main": [
+        [
+          {
+            "node": "Compute Pricing, App Stack & Pixel Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Pricing, App Stack & Pixel Alerts": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Stores)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Update Store Tracker": {
+      "main": [
+        [
+          {
+            "node": "Has App, Pixel or Price Changes?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has App, Pixel or Price Changes?": {
+      "main": [
+        [
+          {
+            "node": "Format Slack Change Digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format Slack Change Digest": {
+      "main": [
+        [
+          {
+            "node": "Slack: Send App & Price Shift Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack: Tracker Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "33333333-3333-4333-8333-333333333301",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "E-commerce"
+    },
+    {
+      "name": "Shopify"
+    },
+    {
+      "name": "Google Sheets"
+    },
+    {
+      "name": "Slack"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}

@@ -1,0 +1,758 @@
+{
+  "name": "Weekly Newly Funded US Startups (SEC Form D) + Verified Decision-Maker Emails to Google Sheets & Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "# Newly Funded US Startups (SEC Form D) to Verified Emails\n\n## Who's it for\nB2B sales reps, recruiters, and venture scouts who want verified executive emails from newly funded US operating startups raising $5M+ each week.\n\n## How it works\n1. Runs every Monday at 8:00 AM (or manually) and loads thresholds from **Set Workflow Config**.\n2. Fetches fresh SEC Form D operating startup raises via Apify (`shashwatbindal/sec-startup-funding-leads`), excluding funds/SPVs, and deduplicates for 30 days.\n3. Batches valid domains (25 at a time) through Apify (`shashwatbindal/b2b-website-contact-email-verifier`) for executive emails and live DNS MX/SPF/DMARC checks ($0 on empty domains).\n4. Upserts MX Grade A/B contacts into Google Sheets (`SEC_Funded_Verified_Leads`) and alerts Slack. Unverified rows go to `SEC_Manual_Review_Queue`.\n5. Posts a weekly summary digest to Slack and alerts ops on errors.\n\n## How to set up\n- [ ] Add an Apify **HTTP Header Auth** credential (`Authorization: Bearer YOUR_APIFY_TOKEN`) from https://apify.com/shashwatbindal?utm_source=n8n\n- [ ] Connect **Google Sheets OAuth2** and replace `REPLACE_WITH_GOOGLE_SHEET_ID` (tabs: `SEC_Funded_Verified_Leads`, `SEC_Manual_Review_Queue`).\n- [ ] Connect **Slack Bot Token** and replace `REPLACE_WITH_SLACK_CHANNEL_ID`.\n- [ ] Watch the 4K walkthrough (https://youtu.be/tZE7dYDX6zw) and run **Manual Test Trigger**.\n\n## Requirements\nApify API Token (standard HTTP nodes), Google Sheets OAuth2, Slack Bot Token.\n\n## How to customize\nEdit `minFundingUsd`, `daysBack`, and `allowedMxGrades` in **Set Workflow Config**, or switch the schedule to daily.",
+        "height": 1088,
+        "width": 592,
+        "color": 7
+      },
+      "id": "7c98ac29-19e5-59f0-960b-7f2d652d548d",
+      "name": "Workflow Overview & Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Trigger & SEC Form D Intake\n\nRuns every Monday at 8:00 AM or manually, loads thresholds from Set Workflow Config, fetches fresh US operating startup raises via Apify, and deduplicates for 30 days.",
+        "height": 624,
+        "width": 1088,
+        "color": 4
+      },
+      "id": "6a99049d-bcef-58f7-b6cf-35385b48e486",
+      "name": "Stage 1: Trigger & SEC Form D Intake",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Domain Gate & Batched Email Verification\n\nSkips empty domains ($0 cost) and batches valid domains 25 at a time through Apify to verify decision-maker emails and live DNS MX/SPF/DMARC grades.",
+        "height": 624,
+        "width": 1184,
+        "color": 5
+      },
+      "id": "756facc3-d71c-5b57-b54a-e96922f51161",
+      "name": "Stage 2: Domain Gate & Batched Email Verification",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. MX Qualification, Sheets Export & Slack Alerts\n\nUpserts deliverable MX Grade A/B leads into Google Sheets and posts instant Slack alerts. Routes unverified or no-website filings to the Manual Review Queue.",
+        "height": 800,
+        "width": 1088,
+        "color": 1
+      },
+      "id": "35f37cc4-90c2-55ca-a275-8b4ffcfb07d6",
+      "name": "Stage 3: MX Qualification, Sheets Export & Slack Alerts",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Weekly Run Summary Digest\n\nAggregates total filings processed, verified emails, and manual review counts once all batches finish, then sends one clean summary message to Slack.",
+        "height": 400,
+        "width": 1184,
+        "color": 6
+      },
+      "id": "49c6b060-42a4-5bc8-bd24-92692cc6814c",
+      "name": "Stage 4: Weekly Run Summary Digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Error Handling & Ops Alerting\n\nCatches any unexpected API or runtime error across the workflow and sends an immediate diagnostic alert to your operations Slack channel.",
+        "height": 400,
+        "width": 1088,
+        "color": 3
+      },
+      "id": "1ea5ced5-600a-507d-965d-7fa5507197db",
+      "name": "Stage 5: Error Handling & Ops Alerting",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "sec-trigger-schedule",
+      "name": "Schedule Trigger (Weekly Mon 8AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        32
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "sec-trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        64,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-min-funding",
+              "name": "minFundingUsd",
+              "value": 5000000,
+              "type": "number"
+            },
+            {
+              "id": "cfg-days-back",
+              "name": "daysBack",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "cfg-max-results",
+              "name": "maxResults",
+              "value": 40,
+              "type": "number"
+            },
+            {
+              "id": "cfg-mx-grades",
+              "name": "allowedMxGrades",
+              "value": "={{ ['A', 'B'] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sec-set-config",
+      "name": "Set Workflow Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~sec-startup-funding-leads/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ forms: ['D', 'C'], daysBack: $json.daysBack || 7, excludePooledFunds: true, excludeRealEstate: true, minAmountRaisedUsd: $json.minFundingUsd || 5000000, minLeadScore: 50, outputFormat: 'structured', maxResults: $json.maxResults || 40 }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "sec-apify-formd",
+      "name": "Apify: Fetch SEC Form D Raises",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        144
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Filter $5M+ operating US startups from SEC Form D filings and deduplicate across 30 days.\nconst cfg = $('Set Workflow Config').first().json || {};\nconst minFundingUsd = Number(cfg.minFundingUsd || 5000000);\nconst isManualRun = $('Manual Test Trigger').isExecuted;\n\nconst staticData = $getWorkflowStaticData('global');\nif (!staticData.seenFilings || typeof staticData.seenFilings !== 'object') {\n  staticData.seenFilings = {};\n}\n\nconst nowMs = Date.now();\nconst thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;\nfor (const [key, ts] of Object.entries(staticData.seenFilings)) {\n  if (typeof ts !== 'number' || nowMs - ts > thirtyDaysMs) {\n    delete staticData.seenFilings[key];\n  }\n}\n\nconst BLOCKED_DOMAINS = new Set([\n  'sec.gov', 'edgar.gov', 'linkedin.com', 'twitter.com', 'x.com', 'facebook.com',\n  'instagram.com', 'youtube.com', 'github.com', 'gmail.com', 'yahoo.com',\n  'hotmail.com', 'outlook.com', 'icloud.com', 'protonmail.com'\n]);\n\nfunction cleanDomain(raw) {\n  if (!raw || typeof raw !== 'string') return '';\n  let v = raw.trim().toLowerCase();\n  v = v.replace(/^https?:\\/\\//, '').replace(/^www\\./, '');\n  v = v.split('/')[0].split('?')[0].split('#')[0].split(':')[0];\n  if (!v || !v.includes('.') || v.length < 4) return '';\n  const parts = v.split('.');\n  const root = parts.length >= 2 ? parts.slice(-2).join('.') : v;\n  if (BLOCKED_DOMAINS.has(v) || BLOCKED_DOMAINS.has(root)) return '';\n  return v;\n}\n\nfunction splitName(fullName) {\n  const parts = String(fullName || '').trim().split(/\\s+/).filter(Boolean);\n  if (parts.length === 0) return { firstName: '', lastName: '' };\n  if (parts.length === 1) return { firstName: parts[0], lastName: '' };\n  return { firstName: parts[0], lastName: parts[parts.length - 1] };\n}\n\nconst seenInRun = new Set();\nconst output = [];\n\nfor (const item of $input.all()) {\n  const f = item.json || {};\n  if (f.isPooledFund === true || f.isRealEstate === true || f.isOperatingStartup === false) {\n    continue;\n  }\n\n  const amountSoldUsd = Number(f.amountSoldUsd || 0);\n  const totalOfferingUsd = Number(f.totalOfferingUsd || f.maxOfferingUsd || 0);\n  const effectiveRaiseUsd = Math.max(amountSoldUsd, totalOfferingUsd);\n  if (effectiveRaiseUsd < minFundingUsd) {\n    continue;\n  }\n\n  const accessionNumber = String(f.accessionNumber || '').trim();\n  const cik = String(f.cik || '').trim();\n  const domain = cleanDomain(f.website || '');\n  const dedupKey = String(f.dedupKey || accessionNumber || cik || domain || '').trim();\n  if (!dedupKey) continue;\n\n  if (seenInRun.has(dedupKey)) continue;\n  if (!isManualRun && staticData.seenFilings[dedupKey]) continue;\n\n  seenInRun.add(dedupKey);\n  staticData.seenFilings[dedupKey] = nowMs;\n\n  const signerName = String(f.primarySignerName || '').trim();\n  const signerTitle = String(f.primarySignerTitle || '').trim();\n  const parsed = splitName(signerName);\n\n  output.push({\n    json: {\n      dedupKey,\n      accessionNumber: accessionNumber || dedupKey,\n      cik,\n      formType: String(f.formType || 'D'),\n      filingDate: String(f.filingDate || ''),\n      filingUrl: String(f.filingUrl || f.edgarIndexUrl || ''),\n      companyName: String(f.companyName || domain || 'Unknown Startup').trim(),\n      industry: String(f.industry || ''),\n      city: String(f.city || ''),\n      state: String(f.state || ''),\n      phone: String(f.phone || ''),\n      website: String(f.website || ''),\n      domain,\n      hasWebsiteDomain: Boolean(domain),\n      amountSoldUsd,\n      totalOfferingUsd,\n      effectiveRaiseUsd,\n      effectiveRaiseMillions: Math.round((effectiveRaiseUsd / 1000000) * 100) / 100,\n      investorCount: Number(f.investorCount || 0),\n      primarySignerName: signerName,\n      primarySignerTitle: signerTitle,\n      signerFirstName: parsed.firstName,\n      signerLastName: parsed.lastName,\n      secLeadScore: Number(f.leadScore || 0),\n      processedAt: new Date().toISOString()\n    }\n  });\n}\n\nconst keys = Object.keys(staticData.seenFilings);\nif (keys.length > 5000) {\n  keys\n    .sort((a, b) => staticData.seenFilings[a] - staticData.seenFilings[b])\n    .slice(0, keys.length - 5000)\n    .forEach((k) => delete staticData.seenFilings[k]);\n}\n\nreturn output.slice(0, 100);"
+      },
+      "id": "sec-code-filter",
+      "name": "Filter & Deduplicate $5M+ Raises",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        912,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-has-domain",
+              "leftValue": "={{ $json.hasWebsiteDomain }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "sec-if-domain",
+      "name": "Has Website Domain?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1232,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 25,
+        "options": {}
+      },
+      "id": "sec-split-batches",
+      "name": "Split In Batches (25 Domains)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1504,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ domains: $('Split In Batches (25 Domains)').all().map(i => i.json.domain).filter(Boolean), people: $('Split In Batches (25 Domains)').all().filter(i => i.json.domain && i.json.signerFirstName && i.json.signerLastName).map(i => ({ firstName: i.json.signerFirstName, lastName: i.json.signerLastName, domain: i.json.domain })), maxPagesPerDomain: 5, includePeople: true, defaultPhoneCountry: 'US', verifyDnsEmail: true, detectTechStack: true, excludeRoleEmails: false, minEnrichmentScore: 20, outputFormat: 'structured', maxResults: 25 }) }}",
+        "options": {
+          "timeout": 240000
+        }
+      },
+      "id": "sec-apify-verifier",
+      "name": "Apify: Verify Decision-Maker Emails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1792,
+        208
+      ],
+      "executeOnce": true,
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_APIFY_HEADER_AUTH_ID",
+          "name": "Apify API Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Join SEC Form D funding records with Apify MX-verified decision-maker contacts.\nconst cfg = $('Set Workflow Config').first().json || {};\nconst allowedMxGrades = Array.isArray(cfg.allowedMxGrades) ? cfg.allowedMxGrades : ['A', 'B'];\n\nconst filingByDomain = new Map();\nfor (const item of $('Split In Batches (25 Domains)').all()) {\n  const f = item.json || {};\n  if (f.domain) {\n    filingByDomain.set(String(f.domain).toLowerCase(), f);\n  }\n}\n\nconst enrichedByDomain = new Map();\nfor (const item of $input.all()) {\n  const e = item.json || {};\n  const dom = String(e.domain || '').toLowerCase().trim();\n  if (dom) {\n    enrichedByDomain.set(dom, e);\n  }\n}\n\nconst results = [];\nfor (const [dom, filing] of filingByDomain.entries()) {\n  const e = enrichedByDomain.get(dom) || {};\n  const bestEmail = String(e.bestEmail || '').trim();\n  const acceptsEmail = Boolean(e.acceptsEmail);\n  const mxGrade = String(e.mxGrade || 'F').toUpperCase();\n  const peopleList = Array.isArray(e.peopleFound) ? e.peopleFound : [];\n  const topPerson = peopleList.length > 0 ? peopleList[0] : {};\n  const techStack = Array.isArray(e.techStack) ? e.techStack : [];\n  const isDeliverable = Boolean(\n    bestEmail &&\n    acceptsEmail &&\n    !e.isDisposableDomain &&\n    allowedMxGrades.includes(mxGrade)\n  );\n\n  let statusNote = 'VERIFIED_DELIVERABLE';\n  if (!bestEmail) {\n    statusNote = 'NO_EMAIL_FOUND';\n  } else if (!acceptsEmail) {\n    statusNote = 'DOMAIN_NO_MX';\n  } else if (e.isDisposableDomain) {\n    statusNote = 'DISPOSABLE_DOMAIN';\n  } else if (!allowedMxGrades.includes(mxGrade)) {\n    statusNote = 'LOW_MX_GRADE_' + mxGrade;\n  }\n\n  results.push({\n    json: {\n      accessionNumber: filing.accessionNumber,\n      filingDate: filing.filingDate,\n      formType: filing.formType,\n      companyName: filing.companyName || e.companyName || dom,\n      domain: dom,\n      websiteUrl: e.websiteUrl || ('https://' + dom),\n      industry: filing.industry,\n      state: filing.state,\n      effectiveRaiseUsd: filing.effectiveRaiseUsd,\n      effectiveRaiseMillions: filing.effectiveRaiseMillions,\n      amountSoldUsd: filing.amountSoldUsd,\n      totalOfferingUsd: filing.totalOfferingUsd,\n      investorCount: filing.investorCount,\n      primarySignerName: filing.primarySignerName,\n      primarySignerTitle: filing.primarySignerTitle,\n      decisionMakerName: String(topPerson.name || filing.primarySignerName || ''),\n      decisionMakerTitle: String(topPerson.title || filing.primarySignerTitle || ''),\n      bestEmail,\n      acceptsEmail,\n      mxGrade,\n      hasSpf: Boolean(e.hasSpf),\n      hasDmarc: Boolean(e.hasDmarc),\n      mailProvider: String(e.mailProvider || ''),\n      techStack: techStack.slice(0, 12).join(', '),\n      linkedinUrl: String(e.linkedinUrl || ''),\n      filingUrl: filing.filingUrl,\n      secLeadScore: filing.secLeadScore,\n      enrichmentScore: Number(e.enrichmentScore || 0),\n      isDeliverable,\n      statusNote,\n      processedAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "sec-code-merge",
+      "name": "Merge SEC Filing & Verified Email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-deliverable",
+              "leftValue": "={{ $json.isDeliverable }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "sec-if-deliverable",
+      "name": "Filter Deliverable MX (Grade A/B)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2480,
+        192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_Funded_Verified_Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "accessionNumber": "={{ $json.accessionNumber }}",
+            "filingDate": "={{ $json.filingDate }}",
+            "companyName": "={{ $json.companyName }}",
+            "domain": "={{ $json.domain }}",
+            "industry": "={{ $json.industry }}",
+            "state": "={{ $json.state }}",
+            "effectiveRaiseUsd": "={{ $json.effectiveRaiseUsd }}",
+            "effectiveRaiseMillions": "={{ $json.effectiveRaiseMillions }}",
+            "decisionMakerName": "={{ $json.decisionMakerName }}",
+            "decisionMakerTitle": "={{ $json.decisionMakerTitle }}",
+            "bestEmail": "={{ $json.bestEmail }}",
+            "mxGrade": "={{ $json.mxGrade }}",
+            "mailProvider": "={{ $json.mailProvider }}",
+            "techStack": "={{ $json.techStack }}",
+            "linkedinUrl": "={{ $json.linkedinUrl }}",
+            "filingUrl": "={{ $json.filingUrl }}",
+            "processedAt": "={{ $json.processedAt }}"
+          },
+          "matchingColumns": [
+            "accessionNumber"
+          ]
+        },
+        "options": {}
+      },
+      "id": "sec-sheets-verified",
+      "name": "Google Sheets: Upsert Verified Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2784,
+        64
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*New $5M+ Funded US Startup Verified*\n- *Company:* {{ $json.companyName }} ({{ $json.state || 'US' }} | {{ $json.industry || 'Operating Startup' }})\n- *Raise Disclosed:* ${{ $json.effectiveRaiseMillions }}M (Form {{ $json.formType }} on {{ $json.filingDate }})\n- *Decision Maker:* {{ $json.decisionMakerName || 'Listed on filing' }} ({{ $json.decisionMakerTitle || 'Executive' }})\n- *Verified Email:* {{ $json.bestEmail }} (MX Grade {{ $json.mxGrade }} | {{ $json.mailProvider || 'Verified MX' }})\n- *Website:* {{ $json.websiteUrl }}\n- *SEC Filing:* {{ $json.filingUrl }}",
+        "otherOptions": {}
+      },
+      "id": "sec-slack-lead",
+      "name": "Slack: Alert Funded Startup Lead",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        3104,
+        64
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SEC_Manual_Review_Queue",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "accessionNumber": "={{ $json.accessionNumber }}",
+            "filingDate": "={{ $json.filingDate }}",
+            "companyName": "={{ $json.companyName }}",
+            "state": "={{ $json.state }}",
+            "effectiveRaiseMillions": "={{ $json.effectiveRaiseMillions }}",
+            "primarySignerName": "={{ $json.primarySignerName }}",
+            "domain": "={{ $json.domain || '' }}",
+            "statusNote": "={{ $json.statusNote || 'NO_WEBSITE_LISTED_ON_FILING' }}",
+            "filingUrl": "={{ $json.filingUrl }}",
+            "processedAt": "={{ $json.processedAt }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sec-sheets-review",
+      "name": "Google Sheets: Manual Review Queue",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2784,
+        352
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_GOOGLE_SHEETS_CRED_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "accessionNumber"
+            },
+            {
+              "fieldToAggregate": "isDeliverable"
+            },
+            {
+              "fieldToAggregate": "effectiveRaiseMillions"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sec-aggregate-summary",
+      "name": "Aggregate Weekly Run Stats",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*Weekly SEC Form D Funding Digest*\n- *Domains Checked:* {{ ($json.accessionNumber || []).length }}\n- *MX-Verified Deliverable Leads:* {{ ($json.isDeliverable || []).filter(Boolean).length }}\n- *Total Funding Tracked:* ${{ Math.round(($json.effectiveRaiseMillions || []).reduce((a, b) => a + Number(b || 0), 0) * 10) / 10 }}M",
+        "otherOptions": {}
+      },
+      "id": "sec-slack-summary",
+      "name": "Slack: Weekly Funding Digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        1824,
+        688
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "sec-error-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        304,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SLACK_CHANNEL_ID",
+          "mode": "id"
+        },
+        "text": "=*SEC Form D Workflow Error*\n- *Failed Node:* {{ $json.execution ? $json.execution.lastNodeExecuted : 'Unknown' }}\n- *Message:* {{ ($json.execution && $json.execution.error) ? $json.execution.error.message : 'Check execution logs in n8n' }}",
+        "otherOptions": {}
+      },
+      "id": "sec-slack-error",
+      "name": "Slack: Error Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        688
+      ],
+      "credentials": {
+        "slackApi": {
+          "id": "REPLACE_WITH_SLACK_CRED_ID",
+          "name": "Slack Bot Token"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger (Weekly Mon 8AM)": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Workflow Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Workflow Config": {
+      "main": [
+        [
+          {
+            "node": "Apify: Fetch SEC Form D Raises",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Fetch SEC Form D Raises": {
+      "main": [
+        [
+          {
+            "node": "Filter & Deduplicate $5M+ Raises",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter & Deduplicate $5M+ Raises": {
+      "main": [
+        [
+          {
+            "node": "Has Website Domain?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Website Domain?": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Domains)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: Manual Review Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches (25 Domains)": {
+      "main": [
+        [
+          {
+            "node": "Filter Deliverable MX (Grade A/B)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Weekly Run Stats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apify: Verify Decision-Maker Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify: Verify Decision-Maker Emails": {
+      "main": [
+        [
+          {
+            "node": "Merge SEC Filing & Verified Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge SEC Filing & Verified Email": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (25 Domains)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Deliverable MX (Grade A/B)": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Upsert Verified Leads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets: Manual Review Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Upsert Verified Leads": {
+      "main": [
+        [
+          {
+            "node": "Slack: Alert Funded Startup Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Weekly Run Stats": {
+      "main": [
+        [
+          {
+            "node": "Slack: Weekly Funding Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Slack: Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "22222222-2222-4222-8222-222222222201",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": [
+    {
+      "name": "Lead Generation"
+    },
+    {
+      "name": "Sales"
+    },
+    {
+      "name": "Google Sheets"
+    },
+    {
+      "name": "Slack"
+    },
+    {
+      "name": "Apify"
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "1.1.0",
+  "title": "Clay HTTP API Enrichment Recipes for Top 3 Zero-URL Apify B2B Actors",
+  "description": "Copy-paste Clay HTTP API column configurations calling synchronous Apify run-sync-get-dataset-items endpoints ($0 proxy overhead, $0 charge on empty or non-matching targets). Replace {{APIFY_TOKEN}} with your Apify API token from https://console.apify.com/account/integrations.",
+  "links": {
+    "apifyStore": "https://apify.com/shashwatbindal?utm_source=github&utm_medium=clay_blueprints",
+    "benchmarksGuide": "https://shashwat282002.github.io/b2b-data-mcp-tools/apify-benchmarks.html",
+    "freeSampleVault": "https://whop.com/signalvault-b2b/free-b2b-signal-sample-vault-dec-2026/"
+  },
+  "recipes": [
+    {
+      "id": "ats_hiring_leads_zero_url",
+      "name": "1. Zero-URL ATS Tech Hiring Leads (12 ATS Platforms, $0.95/1K jobs, $0 board check)",
+      "actorId": "shashwatbindal~unified-ats-jobs-hiring-leads",
+      "actorStoreUrl": "https://apify.com/shashwatbindal/unified-ats-jobs-hiring-leads?utm_source=github&utm_medium=clay_blueprints",
+      "pricing": "$0.95 / 1K jobs ($0 empty-board fee)",
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/shashwatbindal~unified-ats-jobs-hiring-leads/run-sync-get-dataset-items?memory=256&timeout=120&format=json&clean=true",
+      "headers": {
+        "Authorization": "Bearer {{APIFY_TOKEN}}",
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "searchKeyword": "{{job_keyword}}",
+        "presetPacks": [
+          "TECH_AND_AI"
+        ],
+        "postedWithinDays": 14,
+        "remoteOnly": false,
+        "descriptionFormat": "none",
+        "maxItemsPerCompany": 5,
+        "outputFormat": "structured",
+        "maxResults": 20
+      },
+      "optionalDomainLookupBody": {
+        "domains": [
+          "{{company_domain}}"
+        ],
+        "postedWithinDays": 30,
+        "descriptionFormat": "none",
+        "maxItemsPerCompany": 10,
+        "outputFormat": "structured",
+        "maxResults": 10
+      },
+      "clayColumnMappings": {
+        "Company Name": "0.companyName",
+        "Company Domain": "0.companyDomain",
+        "ATS Platform": "0.atsPlatform",
+        "Job Title": "0.jobTitle",
+        "Seniority": "0.seniorityLevel",
+        "Department": "0.department",
+        "Location": "0.location",
+        "Workplace Type": "0.workplaceType",
+        "Salary Min USD": "0.salaryMinUsd",
+        "Salary Max USD": "0.salaryMaxUsd",
+        "Hiring Surge Score": "0.hiringSurgeScore",
+        "Lead Signal Score": "0.leadSignalScore",
+        "Detected Tech Stack": "0.detectedTechStack",
+        "B2B Hiring Signals": "0.b2bHiringSignals",
+        "Posted Date": "0.postedDate",
+        "Apply URL": "0.applyUrl"
+      },
+      "notes": "Use the primary body for Zero-URL discovery across 85 curated TECH_AND_AI boards (or switch presetPacks to [\"ALL_CURATED\"] for all 151 boards across Greenhouse, Ashby, Lever, Workday, SmartRecruiters, Workable, Teamtailor, Recruitee, BreezyHR, Pinpoint, Personio, and Rippling). Use optionalDomainLookupBody to enrich an existing Clay company domain column."
+    },
+    {
+      "id": "b2b_contact_email_verifier_mx",
+      "name": "2. Live MX B2B Contact & Email Verifier ($0.75/1K domains, $0 on empty/unreachable)",
+      "actorId": "shashwatbindal~b2b-website-contact-email-verifier",
+      "actorStoreUrl": "https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github&utm_medium=clay_blueprints",
+      "pricing": "$0.75 / 1K domains ($0 empty or unreachable domains)",
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/shashwatbindal~b2b-website-contact-email-verifier/run-sync-get-dataset-items?memory=256&timeout=60&format=json&clean=true",
+      "headers": {
+        "Authorization": "Bearer {{APIFY_TOKEN}}",
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "domains": [
+          "{{company_domain}}"
+        ],
+        "maxPagesPerDomain": 5,
+        "includePeople": true,
+        "defaultPhoneCountry": "US",
+        "verifyDnsEmail": true,
+        "detectTechStack": true,
+        "excludeRoleEmails": false,
+        "outputFormat": "structured",
+        "maxResults": 1
+      },
+      "clayColumnMappings": {
+        "Best Verified Email": "0.bestEmail",
+        "Accepts Email (MX)": "0.acceptsEmail",
+        "MX Deliverability Grade": "0.mxGrade",
+        "Mail Provider": "0.mailProvider",
+        "Has SPF": "0.hasSpf",
+        "Has DMARC": "0.hasDmarc",
+        "Disposable Domain": "0.isDisposableDomain",
+        "Primary Phone": "0.phones.0",
+        "Decision Maker Name": "0.peopleFound.0.name",
+        "Decision Maker Title": "0.peopleFound.0.title",
+        "Decision Maker LinkedIn": "0.peopleFound.0.linkedinUrl",
+        "Company LinkedIn": "0.linkedinUrl",
+        "Tech Stack": "0.techStack",
+        "Enrichment Score": "0.enrichmentScore"
+      },
+      "notes": "Map {{company_domain}} to your Clay company domain column (or chain directly from 0.companyDomain returned by Recipe 1). Dead, parked, or empty domains return cleanly with $0.00 billed."
+    },
+    {
+      "id": "shopify_store_stack_pixel_audit_zero_url",
+      "name": "3. Zero-URL Shopify Store Stack & Pixel Audit ($1.20/1K stores, $0 on non-match)",
+      "actorId": "shashwatbindal~shopify-store-catalog-intelligence",
+      "actorStoreUrl": "https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github&utm_medium=clay_blueprints",
+      "pricing": "$1.20 / 1K stores ($0 non-match)",
+      "method": "POST",
+      "endpoint": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items?memory=256&timeout=120&format=json&clean=true",
+      "headers": {
+        "Authorization": "Bearer {{APIFY_TOKEN}}",
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      "body": {
+        "discoveryNiche": "beauty_skincare",
+        "discoveryCountry": "US",
+        "mode": "STORE_INTELLIGENCE",
+        "skipNonShopify": true,
+        "includeWooCommerce": true,
+        "inspectSampleProductPage": true,
+        "detectShopifyApps": true,
+        "extractContacts": true,
+        "verifyEmailDns": true,
+        "outputFormat": "structured",
+        "maxResults": 20
+      },
+      "optionalDomainLookupBody": {
+        "domains": [
+          "{{store_domain}}"
+        ],
+        "mode": "STORE_INTELLIGENCE",
+        "skipNonShopify": true,
+        "includeWooCommerce": true,
+        "inspectSampleProductPage": true,
+        "detectShopifyApps": true,
+        "extractContacts": true,
+        "verifyEmailDns": true,
+        "outputFormat": "structured",
+        "maxResults": 1
+      },
+      "clayColumnMappings": {
+        "Store Domain": "0.domain",
+        "Shop Name": "0.shopName",
+        "Platform": "0.ecommercePlatform",
+        "Shopify Plus": "0.isShopifyPlus",
+        "Theme Name": "0.shopifyThemeName",
+        "Installed App Count": "0.appCount",
+        "Detected Apps": "0.detectedShopifyApps",
+        "Web Pixels Manager": "0.webPixelsManagerDetected",
+        "CMP Providers": "0.cmpProvidersDetected",
+        "CIPA Pre-Consent Risk": "0.cipaPreConsentRisk",
+        "Meta Pixel IDs": "0.livePixelIds.meta",
+        "GA4 IDs": "0.livePixelIds.ga4",
+        "GTM IDs": "0.livePixelIds.gtm",
+        "TikTok Pixel IDs": "0.livePixelIds.tiktok",
+        "Store Contact Email": "0.contactEmails.0",
+        "Email MX Valid": "0.emailMxValid",
+        "Catalog SKU Count": "0.sitemapProductCount",
+        "Median Price": "0.medianPrice",
+        "Ecommerce Lead Score": "0.ecommerceLeadScore"
+      },
+      "notes": "Use the primary body for Zero-URL discovery across 344 live-verified DTC Shopify brands (supported discoveryNiche values: all, beauty_skincare, apparel_fashion, food_beverage, supplements_wellness, home_kitchen, fitness_outdoor, pets, tech_accessories, jewelry_watches; discoveryCountry: US, UK, CA, AU, EU). Use optionalDomainLookupBody to audit a single Clay store domain column."
+    }
+  ]
+}

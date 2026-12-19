@@ -1,0 +1,300 @@
+{
+  "name": "Zero-URL Shopify DTC Pixel & Consent Mode v2 Audit to Google Sheets + Slack Alerts",
+  "flow": [
+    {
+      "id": 1,
+      "module": "util:SetMultipleVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "discoveryNiche",
+            "value": "beauty_skincare"
+          },
+          {
+            "name": "discoveryCountry",
+            "value": "US"
+          },
+          {
+            "name": "maxResults",
+            "value": 20
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Schedule Trigger: Configure Zero-URL DTC Niche"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~shopify-store-catalog-intelligence/run-sync-get-dataset-items?timeout=240&memory=256&format=json&clean=true",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{APIFY_TOKEN}}"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "timeout": 240,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "data": "{\"discoveryNiche\": \"beauty_skincare\", \"discoveryCountry\": \"US\", \"mode\": \"STORE_INTELLIGENCE\", \"skipNonShopify\": true, \"includeWooCommerce\": true, \"inspectSampleProductPage\": true, \"detectShopifyApps\": true, \"extractContacts\": true, \"verifyEmailDns\": true, \"outputFormat\": \"structured\", \"maxResults\": 20}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Apify: Zero-URL Shopify Store Stack & Pixel Audit"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{2.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Iterate Audited Shopify Stores"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Route to Google Sheets + Pixel Risk Alerts"
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": "REPLACE_WITH_GOOGLE_SHEETS_CONNECTION_ID"
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "spreadsheetId": "REPLACE_WITH_GOOGLE_SPREADSHEET_ID",
+                "sheetId": "Shopify_Pixel_Audit",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "valueInputOption": "USER_ENTERED",
+                "tableFirstRow": "A1:S1",
+                "values": {
+                  "0": "{{3.domain}}",
+                  "1": "{{3.shopName}}",
+                  "2": "{{3.ecommercePlatform}}",
+                  "3": "{{3.isShopifyPlus}}",
+                  "4": "{{3.shopifyThemeName}}",
+                  "5": "{{3.appCount}}",
+                  "6": "{{join(3.detectedShopifyApps; \", \")}}",
+                  "7": "{{3.webPixelsManagerDetected}}",
+                  "8": "{{join(3.cmpProvidersDetected; \", \")}}",
+                  "9": "{{3.cipaPreConsentRisk}}",
+                  "10": "{{join(3.livePixelIds.meta; \", \")}}",
+                  "11": "{{join(3.livePixelIds.ga4; \", \")}}",
+                  "12": "{{join(3.livePixelIds.gtm; \", \")}}",
+                  "13": "{{join(3.livePixelIds.tiktok; \", \")}}",
+                  "14": "{{first(3.contactEmails)}}",
+                  "15": "{{3.emailMxValid}}",
+                  "16": "{{3.sitemapProductCount}}",
+                  "17": "{{3.medianPrice}}",
+                  "18": "{{3.ecommerceLeadScore}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": -140,
+                  "name": "Google Sheets: Add Store Audit Row"
+                },
+                "expect": [
+                  {
+                    "name": "spreadsheetId",
+                    "type": "text",
+                    "label": "Spreadsheet ID"
+                  },
+                  {
+                    "name": "sheetId",
+                    "type": "text",
+                    "label": "Sheet Name"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": "REPLACE_WITH_SLACK_CONNECTION_ID"
+              },
+              "filter": {
+                "name": "Missing Consent Mode v2 / Pre-Consent Risk OR Duplicate Pixels",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{3.cipaPreConsentRisk}}",
+                      "b": "CRITICAL",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.cipaPreConsentRisk}}",
+                      "b": "ELEVATED",
+                      "o": "text:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{length(3.cmpProvidersDetected)}}",
+                      "b": "0",
+                      "o": "number:equal"
+                    },
+                    {
+                      "a": "{{3.webPixelsManagerDetected}}",
+                      "b": "false",
+                      "o": "boolean:equal"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{length(3.livePixelIds.meta)}}",
+                      "b": "1",
+                      "o": "number:greater"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{length(3.livePixelIds.ga4)}}",
+                      "b": "1",
+                      "o": "number:greater"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{length(3.livePixelIds.gtm)}}",
+                      "b": "1",
+                      "o": "number:greater"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{length(3.livePixelIds.tiktok)}}",
+                      "b": "1",
+                      "o": "number:greater"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "enterChannel": "manual",
+                "channelId": "REPLACE_WITH_SLACK_CHANNEL_ID",
+                "text": "*Shopify DTC Pixel & Consent Audit Alert: {{3.shopName}}* (`{{3.domain}}`)\n*Platform:* {{3.ecommercePlatform}} | *Shopify Plus:* {{3.isShopifyPlus}} | *Lead Score:* `{{3.ecommerceLeadScore}}/100`\n*Consent & CIPA Risk:* `{{3.cipaPreConsentRisk}}` | *Web Pixels Manager:* `{{3.webPixelsManagerDetected}}` | *CMPs:* {{if(length(3.cmpProvidersDetected) > 0; join(3.cmpProvidersDetected; \", \"); \"None Detected (Missing Consent Mode v2 Gate)\")}}\n*Live Pixel IDs:* Meta (`{{length(3.livePixelIds.meta)}}`): {{join(3.livePixelIds.meta; \", \")}} | GA4 (`{{length(3.livePixelIds.ga4)}}`): {{join(3.livePixelIds.ga4; \", \")}} | GTM (`{{length(3.livePixelIds.gtm)}}`): {{join(3.livePixelIds.gtm; \", \")}} | TikTok (`{{length(3.livePixelIds.tiktok)}}`): {{join(3.livePixelIds.tiktok; \", \")}}\n*Contact:* {{first(3.contactEmails)}} (MX Valid: `{{3.emailMxValid}}`) | *Catalog:* {{3.sitemapProductCount}} SKUs (Median: {{3.currency}} {{3.medianPrice}})",
+                "mrkdwn": true,
+                "unfurlLinks": false,
+                "unfurlMedia": false
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 140,
+                  "name": "Slack: Alert on Missing Consent Mode v2 or Duplicate Pixels"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "notes": [
+      {
+        "moduleIds": [
+          2
+        ],
+        "content": "Replace {{APIFY_TOKEN}} in the Authorization header with your personal Apify API token from https://console.apify.com/account/integrations. This Zero-URL run audits 20 US beauty_skincare Shopify brands at $1.20/1K stores ($0 on non-matches). Swap discoveryNiche to apparel_fashion, food_beverage, supplements_wellness, home_kitchen, fitness_outdoor, pets, tech_accessories, jewelry_watches, or all.",
+        "isFilterNote": false,
+        "metadata": {
+          "color": "#0F172A"
+        }
+      },
+      {
+        "moduleIds": [
+          5,
+          6
+        ],
+        "content": "Connect your Google Sheets spreadsheet (tab: Shopify_Pixel_Audit) and Slack channel. Route 1 logs every store. Route 2 fires a Slack alert whenever a store lacks Consent Mode v2 / CMP gating (CRITICAL or ELEVATED CIPA risk or missing CMP + Web Pixels Manager) or loads duplicate Meta, GA4, GTM, or TikTok pixel IDs.",
+        "isFilterNote": false,
+        "metadata": {
+          "color": "#1D4ED8"
+        }
+      }
+    ]
+  }
+}
