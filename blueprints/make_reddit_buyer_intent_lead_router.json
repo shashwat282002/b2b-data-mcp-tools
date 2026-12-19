@@ -1,0 +1,290 @@
+{
+  "name": "Wave-3 Jan 1 Ready: Reddit Buyer-Intent Signal & Lead Router to Google Sheets + Slack",
+  "flow": [
+    {
+      "id": 1,
+      "module": "util:SetMultipleVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "mode",
+            "value": "search"
+          },
+          {
+            "name": "query",
+            "value": "alternative OR looking for OR recommend"
+          },
+          {
+            "name": "timeFilter",
+            "value": "week"
+          },
+          {
+            "name": "maxResults",
+            "value": 25
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Schedule Trigger: Configure Reddit Buyer-Intent Query"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~reddit-fast-no-login-scraper/run-sync-get-dataset-items?timeout=240&memory=256&format=json&clean=true",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer {{APIFY_TOKEN}}"
+          },
+          {
+            "name": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "timeout": 240,
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "data": "{\"mode\": \"search\", \"subreddits\": [\"shopify\", \"wix\", \"saas\", \"ecommerce\"], \"query\": \"alternative OR looking for OR recommend\", \"sort\": \"new\", \"timeFilter\": \"week\", \"minComments\": 1, \"includeNsfw\": false, \"includeComments\": true, \"emitCommentItems\": false, \"maxCommentsPerPost\": 15, \"maxCommentDepth\": 4, \"includeRagMarkdown\": true, \"allowArchiveFallback\": true, \"maxResults\": 25}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "Apify: Reddit Subreddit Signal & Buyer-Intent Miner (#21)"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{2.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Iterate Discovered Reddit Threads"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "mapper": null,
+      "metadata": {
+        "designer": {
+          "x": 900,
+          "y": 0,
+          "name": "Route to Google Sheets + High-Intent Slack Alerts"
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "google-sheets:addRow",
+              "version": 2,
+              "parameters": {
+                "__IMTCONN__": "REPLACE_WITH_GOOGLE_SHEETS_CONNECTION_ID"
+              },
+              "mapper": {
+                "from": "drive",
+                "mode": "select",
+                "spreadsheetId": "REPLACE_WITH_GOOGLE_SPREADSHEET_ID",
+                "sheetId": "Reddit_Buyer_Intent_Signals",
+                "includesHeaders": true,
+                "insertDataOption": "INSERT_ROWS",
+                "valueInputOption": "USER_ENTERED",
+                "tableFirstRow": "A1:L1",
+                "values": {
+                  "0": "{{3.id}}",
+                  "1": "{{3.subreddit}}",
+                  "2": "{{3.title}}",
+                  "3": "{{3.author}}",
+                  "4": "{{3.score}}",
+                  "5": "{{3.numComments}}",
+                  "6": "{{3.flair}}",
+                  "7": "{{3.permalink}}",
+                  "8": "{{3.createdAtIso}}",
+                  "9": "{{3.sourceEndpoint}}",
+                  "10": "{{3.extractionStatus}}",
+                  "11": "{{3.ragMarkdown}}"
+                }
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": -140,
+                  "name": "Google Sheets: Log Buyer-Intent Thread"
+                },
+                "expect": [
+                  {
+                    "name": "spreadsheetId",
+                    "type": "text",
+                    "label": "Spreadsheet ID"
+                  },
+                  {
+                    "name": "sheetId",
+                    "type": "text",
+                    "label": "Sheet Name"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 6,
+              "module": "slack:CreateMessage",
+              "version": 4,
+              "parameters": {
+                "__IMTCONN__": "REPLACE_WITH_SLACK_CONNECTION_ID"
+              },
+              "filter": {
+                "name": "High Buyer-Intent Keywords or Active Discussion",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{lower(3.title)}}",
+                      "b": "alternative",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{lower(3.title)}}",
+                      "b": "looking for",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{lower(3.title)}}",
+                      "b": "recommend",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{lower(3.title)}}",
+                      "b": "pricing",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{lower(3.title)}}",
+                      "b": "migrate",
+                      "o": "text:contain"
+                    }
+                  ],
+                  [
+                    {
+                      "a": "{{3.numComments}}",
+                      "b": "5",
+                      "o": "number:greaterOrEqual"
+                    },
+                    {
+                      "a": "{{3.score}}",
+                      "b": "3",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "enterChannel": "manual",
+                "channelId": "REPLACE_WITH_SLACK_CHANNEL_ID",
+                "text": "*High-Intent Reddit Buyer Signal in r/{{3.subreddit}}*\n*Title:* {{3.title}}\n*Author:* u/{{3.author}} | *Score:* `{{3.score}}` | *Comments:* `{{3.numComments}}` | *Source:* `{{3.sourceEndpoint}}`\n*Thread:* {{3.permalink}}\n*Summary Preview:* {{substring(3.body; 0; 320)}}",
+                "mrkdwn": true,
+                "unfurlLinks": false,
+                "unfurlMedia": false
+              },
+              "metadata": {
+                "designer": {
+                  "x": 1200,
+                  "y": 140,
+                  "name": "Slack: Route High-Intent Buyer Thread"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com",
+    "notes": [
+      {
+        "moduleIds": [
+          2
+        ],
+        "content": "Wave-3 Jan 1 Launch Ready: Replace {{APIFY_TOKEN}} in the Authorization header with your Apify API token from https://console.apify.com/account/integrations. Pre-wired to shashwatbindal/reddit-fast-no-login-scraper ($0.49/1K items, 256 MB RAM, zero login, zero Chrome, 3-tier JSON/RSS/Archive fallback, $0 on blocked/empty targets). Customize the subreddits array and query to match your niche.",
+        "isFilterNote": false,
+        "metadata": {
+          "color": "#0F172A"
+        }
+      },
+      {
+        "moduleIds": [
+          5,
+          6
+        ],
+        "content": "Connect your Google Sheets spreadsheet (tab: Reddit_Buyer_Intent_Signals, columns A through L) and Slack channel. Route 1 logs every discovered thread with clean ragMarkdown. Route 2 alerts Slack whenever a post matches active buying phrases (alternative, looking for, recommend, pricing, migrate) or gains active comment traction.",
+        "isFilterNote": false,
+        "metadata": {
+          "color": "#1D4ED8"
+        }
+      }
+    ]
+  }
+}

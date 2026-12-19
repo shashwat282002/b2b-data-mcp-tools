@@ -14,6 +14,8 @@ Drop-in, zero-secret automation templates pre-wired to our live Zero-URL Apify B
 | **Make.com Scenario** | [`make_com_shopify_dtc_pixel_audit_blueprint.json`](make_com_shopify_dtc_pixel_audit_blueprint.json) | [`shopify-store-catalog-intelligence`](https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github&utm_medium=blueprints_readme) (`$1.20/1K`, Zero-URL `beauty_skincare` US discovery -> Google Sheets + Slack Consent Mode v2 / Duplicate Pixel Alerts) | `$0` on non-matching stores |
 | **n8n Workflow #1** | [`n8n_sec_form_d_and_shopify_templates/02_sec_form_d_funded_startups_verified_emails_sheets_slack.json`](n8n_sec_form_d_and_shopify_templates/02_sec_form_d_funded_startups_verified_emails_sheets_slack.json) | [`sec-startup-funding-leads`](https://apify.com/shashwatbindal/sec-startup-funding-leads?utm_source=github&utm_medium=blueprints_readme) + [`b2b-website-contact-email-verifier`](https://apify.com/shashwatbindal/b2b-website-contact-email-verifier?utm_source=github&utm_medium=blueprints_readme) | `$0` empty domains, drops pooled funds/SPVs pre-billing |
 | **n8n Workflow #2** | [`n8n_sec_form_d_and_shopify_templates/03_shopify_tech_stack_pixel_catalog_tracker_sheets_slack.json`](n8n_sec_form_d_and_shopify_templates/03_shopify_tech_stack_pixel_catalog_tracker_sheets_slack.json) | [`shopify-store-catalog-intelligence`](https://apify.com/shashwatbindal/shopify-store-catalog-intelligence?utm_source=github&utm_medium=blueprints_readme) | `$0` on non-matching stores |
+| **n8n Wave-3 (Jan 1 Ready)** | [`n8n_youtube_viral_hook_ai_brief.json`](n8n_youtube_viral_hook_ai_brief.json) | `youtube-transcript-comments-fast` (`$0.39/1K` videos, Wave-3 `#20` Jan 1 Launch Ready: 0-30s viral hook extraction + chapter RAG Markdown + top audience questions -> Google Sheets + Slack) | `$0` on unavailable, private, or bot-blocked videos |
+| **Make.com Wave-3 (Jan 1 Ready)** | [`make_reddit_buyer_intent_lead_router.json`](make_reddit_buyer_intent_lead_router.json) | `reddit-fast-no-login-scraper` (`$0.49/1K` items, Wave-3 `#21` Jan 1 Launch Ready: multi-subreddit buyer-intent keyword miner + nested comment trees -> Google Sheets + high-intent Slack router) | `$0` on blocked, private, or empty targets |
 
 ***
 
@@ -46,6 +48,11 @@ Drop-in, zero-secret automation templates pre-wired to our live Zero-URL Apify B
 2. In n8n, open a new workflow, click **`...` -> Import from File**, and select the JSON.
 3. Create one **HTTP Header Auth** credential (`Name: Authorization`, `Value: Bearer YOUR_APIFY_TOKEN`), connect your **Google Sheets OAuth2** and **Slack Bot Token** credentials, and replace the `REPLACE_WITH_*` sheet and channel placeholders.
 4. Click **Test workflow** via the included **Manual Test Trigger** node.
+
+### 4. Wave-3 Jan 1 Launch Ready Blueprints (Actors #20 YouTube & #21 Reddit)
+
+1. **YouTube Viral Hook & AI Brief Pipeline (`n8n_youtube_viral_hook_ai_brief.json`):** Import into n8n, add your Apify HTTP Header Auth token, connect Google Sheets (`YouTube_Hook_Briefs`) and Slack, and extract 0-30s opening hooks, chapter outlines, top audience questions, and LLM-ready `aiBriefPrompt` briefs from any video, Short, channel, or playlist (`$0.39/1K`, 256 MB RAM).
+2. **Reddit Buyer-Intent Signal & Lead Router (`make_reddit_buyer_intent_lead_router.json`):** Import into Make.com, replace `{{APIFY_TOKEN}}`, connect Google Sheets (`Reddit_Buyer_Intent_Signals`) and Slack, and route active buying threads (`alternative`, `looking for`, `recommend`, `pricing`, `migrate`) across `r/shopify`, `r/wix`, `r/saas`, and `r/ecommerce` (`$0.49/1K`, zero login, 3-tier JSON/RSS/Archive fallback).
 
 ***
 
