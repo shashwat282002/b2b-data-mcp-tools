@@ -1,5 +1,5 @@
 {
-  "name": "Wave-3 Jan 1 Ready: Reddit Buyer-Intent Signal & Lead Router to Google Sheets + Slack",
+  "name": "Reddit Buyer-Intent Signal & Lead Router to Google Sheets + Slack",
   "flow": [
     {
       "id": 1,
@@ -44,7 +44,7 @@
         "useNewZLibDeCompress": true
       },
       "mapper": {
-        "url": "https://api.apify.com/v2/acts/shashwatbindal~reddit-fast-no-login-scraper/run-sync-get-dataset-items?timeout=240&memory=256&format=json&clean=true",
+        "url": "https://api.apify.com/v2/acts/shashwatbindal~reddit-scraper-fast/run-sync-get-dataset-items?timeout=240&memory=256&format=json&clean=true",
         "method": "post",
         "headers": [
           {
@@ -68,7 +68,7 @@
         "useQuerystring": false,
         "gzip": true,
         "useMtls": false,
-        "data": "{\"mode\": \"search\", \"subreddits\": [\"shopify\", \"wix\", \"saas\", \"ecommerce\"], \"query\": \"alternative OR looking for OR recommend\", \"sort\": \"new\", \"timeFilter\": \"week\", \"minComments\": 1, \"includeNsfw\": false, \"includeComments\": true, \"emitCommentItems\": false, \"maxCommentsPerPost\": 15, \"maxCommentDepth\": 4, \"includeRagMarkdown\": true, \"allowArchiveFallback\": true, \"maxResults\": 25}"
+        "data": "{\"mode\": \"search\", \"subreddits\": [\"shopify\", \"wix\", \"saas\", \"ecommerce\"], \"searchQueries\": [\"looking for alternative\", \"best tool for\", \"switched from\"], \"sort\": \"new\", \"timeFilter\": \"week\", \"minComments\": 1, \"includeNsfw\": false, \"includeComments\": true, \"emitCommentItems\": false, \"maxCommentsPerPost\": 15, \"maxCommentDepth\": 4, \"enableBuyerIntent\": true, \"includeRagMarkdown\": true, \"allowArchiveFallback\": true, \"maxResults\": 25}"
       },
       "metadata": {
         "designer": {
@@ -268,7 +268,7 @@
         "moduleIds": [
           2
         ],
-        "content": "Wave-3 Jan 1 Launch Ready: Replace {{APIFY_TOKEN}} in the Authorization header with your Apify API token from https://console.apify.com/account/integrations. Pre-wired to shashwatbindal/reddit-fast-no-login-scraper ($0.49/1K items, 256 MB RAM, zero login, zero Chrome, 3-tier JSON/RSS/Archive fallback, $0 on blocked/empty targets). Customize the subreddits array and query to match your niche.",
+        "content": "Replace {{APIFY_TOKEN}} in the Authorization header with your Apify API token from https://console.apify.com/account/integrations. Pre-wired to shashwatbindal/reddit-scraper-fast ($0.49/1K items, $0 start fee, 256 MB RAM, zero login, zero Chrome, free Buyer-Intent lead scoring, 3-tier JSON/RSS/Archive fallback, $0 on blocked/empty targets). Customize subreddits, startUrls, and searchQueries to match your niche.",
         "isFilterNote": false,
         "metadata": {
           "color": "#0F172A"

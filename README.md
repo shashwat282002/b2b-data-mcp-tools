@@ -286,8 +286,8 @@ Public repository: [`shashwat282002/b2b-data-mcp-tools`](https://github.com/shas
 │   ├── README.md                                           # 60-second Clay, Make.com & n8n setup guide
 │   ├── clay_http_enrichment_recipes.json                   # Copy-paste Clay HTTP API columns for top 3 Zero-URL Actors
 │   ├── make_com_shopify_dtc_pixel_audit_blueprint.json     # Make.com Zero-URL Shopify pixel & Consent Mode v2 audit scenario
-│   ├── make_reddit_buyer_intent_lead_router.json           # Wave-3 Jan 1 Ready Make.com Reddit buyer-intent router (Actor #21)
-│   ├── n8n_youtube_viral_hook_ai_brief.json                # Wave-3 Jan 1 Ready n8n YouTube viral hook AI brief pipeline (Actor #20)
+│   ├── make_reddit_buyer_intent_lead_router.json           # Make.com Reddit buyer-intent router (shashwatbindal/reddit-scraper-fast)
+│   ├── n8n_youtube_viral_hook_ai_brief.json                # n8n YouTube viral hook & transcript brief pipeline (shashwatbindal/youtube-transcript-scraper)
 │   └── n8n_sec_form_d_and_shopify_templates/               # Validated 16px-grid SEC Form D & Shopify n8n workflow JSONs
 ├── connectors/
 │   ├── google_sheets/
