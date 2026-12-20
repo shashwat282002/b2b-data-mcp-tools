@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shashwat282002.github.io/b2b-data-mcp-tools/sitemap.xml
