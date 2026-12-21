@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | ClockGrid for monday.com</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #323338;
+      --muted: #535768;
+      --border: #d0d4e4;
+      --accent: #0060c7;
+      --accent-soft: #e6f2ff;
+      --success: #00663b;
+      --success-soft: #e3f7ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+    }
+    .header-inner, main {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+    main {
+      padding: 32px 24px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin: 0 0 24px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 16px 18px;
+      margin: 0 0 28px;
+      font-size: 14.5px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 28px 0 10px;
+      padding-top: 18px;
+      border-top: 1px solid #eceff7;
+    }
+    h2:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    code {
+      background: #f1f3f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f8f9fc;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 20px; }
+      h1 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./how-to-use.html">
+        <span class="brand-mark">CG</span>
+        <span>ClockGrid</span>
+      </a>
+      <nav aria-label="Site navigation">
+        <a href="./how-to-use.html">How to Use</a>
+        <a href="./privacy.html" class="active">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <div class="badge">100% Native monday code &amp; monday.storage Architecture</div>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 21, 2026</p>
+
+      <div class="callout">
+        <strong>Plain-language summary:</strong> ClockGrid runs natively on <strong>monday code</strong> and stores all time logs, weekly timesheets, rate cards, and client budgets exclusively inside <strong>monday.storage</strong> and <strong>monday SecureStorage</strong> within your monday.com account boundary. We do not run an external database, we set zero advertising or analytics tracking cookies, and uninstalling ClockGrid automatically purges all stored app data for your account.
+      </div>
+
+      <h2>1. Data Residency &amp; Zero External Database</h2>
+      <p>
+        ClockGrid is architected exclusively on monday.com's official app hosting and storage platform:
+      </p>
+      <ul>
+        <li><strong>Compute Hosting:</strong> All server logic executes on <strong>monday code</strong> (serverless runtime operated by monday.com).</li>
+        <li><strong>Application Storage:</strong> Time entries, running timers, weekly approval lock states, billable rate cards, client budgets, and monthly usage counters are stored strictly inside account-scoped <strong>monday.storage</strong>.</li>
+        <li><strong>Credential Storage:</strong> Per-user monday.com OAuth 2.0 access tokens (used to enforce your native board access permissions) are encrypted inside <strong>monday SecureStorage</strong>.</li>
+        <li><strong>Zero Tracking Cookies:</strong> ClockGrid uses zero advertising cookies, zero third-party analytics scripts, and zero cross-site trackers. During OAuth authorization, a single short-lived, strictly necessary <code>HttpOnly; SameSite=Lax; Secure</code> CSRF state cookie (<code>cg_oauth_state</code>, 5-minute expiry) protects the OAuth callback flow and is immediately cleared upon completion.</li>
+      </ul>
+
+      <h2>2. Data ClockGrid Accesses &amp; Stores</h2>
+      <p>ClockGrid accesses only the minimum monday.com workspace fields needed to track time, compute billable budgets, and analyze stage dwell times:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Purpose</th>
+            <th>Storage Location</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Account ID, Board ID, Item ID &amp; Item Names</td>
+            <td>Links timers, time entries, weekly timesheet rows, client budgets, and Time-in-Status reports to the correct board items.</td>
+            <td>monday.storage (account-scoped)</td>
+          </tr>
+          <tr>
+            <td>User IDs &amp; Display Names</td>
+            <td>Attributes time entries, enforces one active timer per user, and records manager approval/rejection audit trails.</td>
+            <td>monday.storage (account-scoped)</td>
+          </tr>
+          <tr>
+            <td>Time Entries, Notes, Rate Cards &amp; Client Budgets</td>
+            <td>Computes Mon&ndash;Sun timesheets, rounding rules, multi-currency billable fees, budget burn alerts, and CSV/Invoice exports.</td>
+            <td>monday.storage (account-scoped)</td>
+          </tr>
+          <tr>
+            <td>Board Activity Logs (Status Changes)</td>
+            <td>Reconstructs Calendar and Business-Hours stage durations and identifies stuck items exceeding SLA thresholds.</td>
+            <td>Read on demand via monday.com GraphQL API (2026-10)</td>
+          </tr>
+          <tr>
+            <td>Per-User OAuth 2.0 Token</td>
+            <td>Authenticates GraphQL calls strictly under the signed-in user's board permissions so private or restricted boards are never exposed.</td>
+            <td>monday SecureStorage (encrypted)</td>
+          </tr>
+          <tr>
+            <td>Marketplace Subscription Tier</td>
+            <td>Verifies active Free, Team Flat, or Business (Agency Pro Flat) entitlement to apply monthly entry limits.</td>
+            <td>Read from monday.com billing events and subscription API</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. OAuth 2.0 Scopes &amp; Least-Privilege Access</h2>
+      <p>ClockGrid requests only the specific monday.com OAuth 2.0 scopes required for its features:</p>
+      <ul>
+        <li><code>me:read</code> &mdash; Identifies the signed-in user and timezone for accurate timer and weekly timesheet attribution.</li>
+        <li><code>boards:read</code> &mdash; Reads board names, items, board membership/ACL, and status activity logs for Time-in-Status analytics.</li>
+        <li><code>boards:write</code> &mdash; Optional write-back of logged item hours to a designated Numbers column when enabled by a board admin.</li>
+        <li><code>users:read</code> &mdash; Displays workspace member names in the Weekly Timesheet Grid, Rate Card editor, and Executive Utilization Dashboard.</li>
+        <li><code>notifications:write</code> &mdash; Sends optional Friday timesheet reminders and 75%/90%/100% client budget burn alerts.</li>
+      </ul>
+      <p>
+        All API requests verify signed monday.com HS256 session tokens. Users with <strong>Viewer</strong> or <strong>Read-Only Guest</strong> access are strictly enforced as read-only on both client and server (HTTP 403 on write attempts).
+      </p>
+
+      <h2>4. Subprocessors &amp; Third-Party Sharing</h2>
+      <p>
+        We never sell, rent, advertise against, or disclose your workspace data to third parties. Because ClockGrid does not use any external database, telemetry vendor, or third-party AI API, our sole infrastructure subprocessor for live app execution and data storage is <strong>monday.com Ltd.</strong> (via <strong>monday code</strong>, <strong>monday.storage</strong>, and <strong>monday SecureStorage</strong>, covered by monday.com's SOC 2 Type II, ISO 27001, and GDPR compliance controls). Static documentation pages (this site) contain no customer data.
+      </p>
+
+      <h2>5. Retention &amp; Automatic Deletion on Uninstall</h2>
+      <p>
+        Your time logs, timesheets, budgets, and configuration remain inside your account's <code>monday.storage</code> while ClockGrid is installed. When a monday.com administrator uninstalls ClockGrid, monday.com sends a signed <code>uninstall</code> lifecycle webhook to our monday code backend, which immediately purges all stored account records, monthly time shards, active timers, budgets, and encrypted OAuth tokens from <code>monday.storage</code> and <code>SecureStorage</code>.
+      </p>
+
+      <h2>6. GDPR, UK GDPR &amp; CCPA Privacy Rights</h2>
+      <p>
+        Workspace administrators can export complete time logs and client timesheet/invoice summaries at any time via the built-in <strong>CSV Export</strong> and <strong>Print / Client Invoice</strong> tools. Because no personal data is stored outside your monday.com account boundary, requests for access, rectification, portability, or erasure under GDPR, UK GDPR, or CCPA can be completed directly inside monday.com or by emailing us below.
+      </p>
+
+      <h2>7. Policy Updates &amp; Contact</h2>
+      <p>
+        We may update this Privacy Policy to reflect product or legal changes and will revise the "Last updated" date above when doing so.
+      </p>
+      <p>
+        For privacy, GDPR, security, or data deletion inquiries regarding ClockGrid, contact:<br />
+        <strong>Email:</strong> <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a>
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    ClockGrid for monday.com &middot; 100% Native monday code &amp; monday.storage Architecture
+  </footer>
+</body>
+</html>

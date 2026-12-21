@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use SignOff Grid | 3-Step Quick Start Guide</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --subtle: #f1f3f9;
+      --text: #323338;
+      --muted: #5b606d;
+      --border: #d0d4e4;
+      --accent: #0073ea;
+      --accent-soft: #e6f2ff;
+      --success: #007f4e;
+      --success-soft: #e8f7f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .header-inner, main {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+    main {
+      padding: 28px 24px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 680px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-card h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .step-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .step-list li {
+      margin-bottom: 5px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .feature-box {
+      background: var(--subtle);
+      border: 1px solid #e1e5f0;
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+    .feature-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    .feature-box span {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .trust-bar {
+      background: var(--success-soft);
+      border: 1px solid #b6e4cf;
+      border-radius: 8px;
+      padding: 16px 20px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .trust-bar strong {
+      color: var(--success);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 24px 32px;
+    }
+    @media (max-width: 600px) {
+      .hero, .section-card { padding: 20px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./how-to-use.html">
+        <span class="brand-mark">SG</span>
+        <span>SignOff Grid</span>
+      </a>
+      <nav aria-label="Site navigation">
+        <a href="./how-to-use.html" class="active">How to Use</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill">30-Second Setup &middot; Unlimited Seats</div>
+      <h1>Get Started with SignOff Grid in 3 Steps</h1>
+      <p>
+        Turn any monday.com board into a structured multi-stage sign-off system with automatic Status column sync, out-of-office delegates, deadline reminders, and verified audit certificates.
+      </p>
+    </section>
+
+    <section class="steps" aria-label="3-step quick start">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h2>Add SignOff Grid to Your Board</h2>
+        <p>Open any monday.com board where your team approves purchase orders, creative assets, contracts, or leave requests.</p>
+        <ul class="step-list">
+          <li>Click <strong>+ Add View</strong> at the top of your board and choose <strong>SignOff Grid</strong>.</li>
+          <li>Optional: Add the <strong>Item Approval View</strong> inside any item card for inline reviews.</li>
+          <li>Optional: Add the <strong>Executive Approval Overview</strong> widget to any monday.com Dashboard.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h2>Launch a Template or Build a Rule</h2>
+        <p>Start immediately with 4 ready-made workflow templates or build your own multi-stage routing sequence.</p>
+        <ul class="step-list">
+          <li>Pick <strong>Expense &amp; PO Sign-Off</strong>, <strong>Creative Asset Approval</strong>, <strong>Contract &amp; Legal Review</strong>, or <strong>HR / Leave Request</strong>.</li>
+          <li>Set sequential, parallel, or quorum (M-of-N) stages and optional conditions (for example, <em>Amount &gt;= 5000</em>).</li>
+          <li>Map your board's Status column so approved, changes-requested, and rejected labels update automatically.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h2>Review, Sign Off, and Export Proof</h2>
+        <p>Approvers see everything waiting on them in one clean inbox and never lose track of revisions or compliance records.</p>
+        <ul class="step-list">
+          <li>Click <strong>Approve</strong>, <strong>Request changes</strong> (with mandatory notes), or <strong>Reject</strong>.</li>
+          <li>When electronic sign-off is enabled on a stage, approvers confirm and type their name in the review drawer.</li>
+          <li>Export tamper-verified <strong>Compliance Certificates</strong> or formula-safe <strong>CSV Audit Logs</strong> in one click.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Key Capabilities Included</h2>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <strong>Clean Revision Loops</strong>
+          <span>When an approver requests changes, owners update the item and click Resubmit for Review (#2) while preserving every past note.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Out-of-Office Delegates</strong>
+          <span>Assign backup approvers with start and end dates. Circular delegation loops are blocked automatically so approvals never stall.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Business-Hours SLA Reminders</strong>
+          <span>Track target deadlines (for example, 24h or 48h business hours) and automatically alert approvers when a review runs overdue.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Tamper-Verified Audit Trail</strong>
+          <span>Every approval start, stage decision, delegation, and revision is sealed in an immutable SHA-256 verification chain.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Read-Only Viewer Safety</strong>
+          <span>Board Viewers and Guests can follow approval progress and verify certificates while all write and approval controls stay locked.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Light, Dark, Black &amp; RTL Ready</strong>
+          <span>Adapts automatically to monday.com Light, Dark, and Black themes as well as localized and right-to-left workspaces.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <strong>100% Native Data Security:</strong> SignOff Grid runs entirely on monday code and stores all workflow data inside monday.storage. Your data never leaves monday.com, and uninstalling the app automatically removes all stored app records. Need help? Email <a href="mailto:support@signoffgrid.app">support@signoffgrid.app</a>.
+    </div>
+  </main>
+
+  <footer>
+    SignOff Grid for monday.com &middot; <a href="./privacy.html" style="color: inherit;">Privacy Policy</a> &middot; <a href="./terms.html" style="color: inherit;">Terms of Service</a>
+  </footer>
+</body>
+</html>

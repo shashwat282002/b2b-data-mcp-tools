@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use ClockGrid | 5-Minute Setup Guide</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --subtle: #f1f3f9;
+      --text: #323338;
+      --muted: #535768;
+      --border: #d0d4e4;
+      --accent: #0060c7;
+      --accent-soft: #e6f2ff;
+      --success: #00663b;
+      --success-soft: #e3f7ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .header-inner, main {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+    }
+    main {
+      padding: 28px 24px 56px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-card h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .step-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .step-list li {
+      margin-bottom: 5px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .section-card h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .feature-box {
+      background: var(--subtle);
+      border: 1px solid #e1e5f0;
+      border-radius: 8px;
+      padding: 15px 16px;
+    }
+    .feature-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    .feature-box span {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .trust-bar {
+      background: var(--success-soft);
+      border: 1px solid #7ad3ae;
+      border-radius: 8px;
+      padding: 16px 20px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .trust-bar strong {
+      color: var(--success);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 24px 32px;
+    }
+    @media (max-width: 600px) {
+      .hero, .section-card { padding: 20px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./how-to-use.html">
+        <span class="brand-mark">CG</span>
+        <span>ClockGrid</span>
+      </a>
+      <nav aria-label="Site navigation">
+        <a href="./how-to-use.html" class="active">How to Use</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill">5-Minute Setup &middot; Flat-Rate Unlimited Seats</div>
+      <h1>Get Started with ClockGrid in 5 Minutes</h1>
+      <p>
+        Track live time inside any monday.com item, approve and lock weekly team timesheets, monitor real-time client budget burn, inspect Time-in-Status bottlenecks, and export client-ready invoices &mdash; without paying per-seat fees.
+      </p>
+    </section>
+
+    <section class="steps" aria-label="5-step setup guide">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h2>Start Your 1-Click Item Timer</h2>
+        <p>Open any board item and add the <strong>ClockGrid Item Timer</strong> Item View.</p>
+        <ul class="step-list">
+          <li>Click <strong>Start timer</strong> to launch a live chronometer (<code>00:00:00</code>) with Pause, Resume, Stop, and Discard controls.</li>
+          <li>Toggle <strong>Billable</strong> on or off and add an optional work note.</li>
+          <li>Prefer manual logging? Enter natural durations like <code>1h 30m</code>, <code>1.5h</code>, or <code>01:30</code> in <strong>Quick manual log</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h2>Run Weekly Timesheet Approvals</h2>
+        <p>Click <strong>+ Add View</strong> on your board and choose <strong>ClockGrid</strong> to open the 4-tab workspace.</p>
+        <ul class="step-list">
+          <li>In <strong>Weekly Timesheet</strong>, click any Mon&ndash;Sun cell to log or edit hours directly in the grid. Overtime cells (&gt; 8h/day or &gt; 40h/week) highlight automatically.</li>
+          <li>Team members click <strong>Submit week</strong> when Friday logging is complete.</li>
+          <li>Managers click <strong>Approve &amp; lock</strong> (sealing the week against silent retroactive edits) or <strong>Reject</strong> with a required revision reason.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h2>Set Client Budgets &amp; Rate Cards</h2>
+        <p>Open the <strong>Budgets &amp; Rates</strong> tab to protect agency and project margins in real time.</p>
+        <ul class="step-list">
+          <li>Choose your board currency (<code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>INR</code>, <code>JPY</code>, <code>KWD</code>) and billing rounding rule (<code>1m</code>, <code>6m</code>, <code>15m</code>, <code>30m</code>).</li>
+          <li>Add <strong>Client Budgets</strong> by hours, fee, or both &mdash; burn bars turn amber at 75% and red at 90%/100% with effective hourly rate tracking.</li>
+          <li>Configure board defaults, member overrides, or item-specific hourly rates with effective dates so past invoices stay untouched.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">4</span>
+        <h2>Spot Time-in-Status Bottlenecks</h2>
+        <p>Switch to the <strong>Time in Status</strong> tab to uncover where work stalls across your workflow.</p>
+        <ul class="step-list">
+          <li>Toggle between <strong>Business Hours</strong> (Mon&ndash;Fri working window) and <strong>Calendar Hours</strong>.</li>
+          <li>Compare average, median, and max dwell times per status column stage.</li>
+          <li>Review the <strong>Stuck Items</strong> SLA spotlight and click <strong>Open item</strong> to jump straight to stalled deliverables.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <span class="step-num">5</span>
+        <h2>Export Invoices &amp; Executive Rollups</h2>
+        <p>Turn approved hours into client invoices and leadership dashboards in seconds.</p>
+        <ul class="step-list">
+          <li>Open <strong>Plans &amp; Export</strong> to download a formula-safe <strong>CSV</strong> or preview a clean <strong>Print / Client Invoice</strong> PDF summary.</li>
+          <li>Filter exports by <strong>Billable only</strong>, custom Client Name, and Invoice Number.</li>
+          <li>Add the <strong>ClockGrid Executive Utilization</strong> widget to any monday.com Dashboard to monitor team capacity, billable revenue, and budget health across multiple boards.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2>Built for Everyday monday.com Reliability</h2>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <strong>Zero Double-Counted Timers</strong>
+          <span>ClockGrid enforces one active timer per user and splits midnight-crossing sessions cleanly into the exact local calendar days.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Exact Minor-Unit Money Math</strong>
+          <span>Hourly rates and billable totals compute in integer minor units (0-, 2-, and 3-decimal currencies) with zero floating-point rounding drift.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Read-Only Viewer Safety</strong>
+          <span>Board Viewers and Read-Only Guests can inspect timesheets, budgets, and utilization widgets while all timer, editing, and lock controls stay disabled.</span>
+        </div>
+        <div class="feature-box">
+          <strong>Light, Dark, Black &amp; RTL Native</strong>
+          <span>Matches monday.com Light, Dark, and Black themes automatically and supports English, German, French, Spanish, Portuguese, Hebrew (RTL), and Arabic (RTL).</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <strong>100% Native Security:</strong> ClockGrid runs entirely on monday code and stores all workspace data inside monday.storage and SecureStorage. Your board data never leaves monday.com, and uninstalling removes all stored app records automatically. Need help? Email <a href="mailto:shashwat.bindal2002@gmail.com">shashwat.bindal2002@gmail.com</a>.
+    </div>
+  </main>
+
+  <footer>
+    ClockGrid for monday.com &middot; <a href="./privacy.html" style="color: inherit;">Privacy Policy</a> &middot; <a href="./terms.html" style="color: inherit;">Terms of Service</a>
+  </footer>
+</body>
+</html>
