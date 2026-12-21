@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Documentation — EnvShield Pro v1.0.0 for JetBrains IDEs</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --text: #181a1f;
+      --muted: #555b66;
+      --border: #dfe3ea;
+      --accent: #067647;
+      --accent-soft: #e6f5ee;
+      --blue: #2758c9;
+      --code-bg: #f1f3f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161a;
+        --surface: #1d2026;
+        --text: #e6e8ec;
+        --muted: #9da4b0;
+        --border: #2f343e;
+        --accent: #57b87c;
+        --accent-soft: #1a2d23;
+        --blue: #6ea1ff;
+        --code-bg: #262a32;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 24px 20px; }
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-left: 18px;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+      font-size: 15.5px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--code-bg);
+      color: var(--text);
+    }
+    .pill.green {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    h2 {
+      margin: 30px 0 12px;
+      font-size: 19px;
+      letter-spacing: -0.015em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 { margin: 20px 0 8px; font-size: 15.5px; }
+    p { margin: 0 0 13px; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code, kbd {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+      font-size: 12.8px;
+      background: var(--code-bg);
+      padding: 1.5px 6px;
+      border-radius: 4px;
+    }
+    kbd { border: 1px solid var(--border); font-weight: 600; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+      font-size: 12.8px;
+      line-height: 1.55;
+      margin: 12px 0 18px;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    code, kbd { word-break: break-word; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { background: var(--code-bg); font-weight: 600; }
+    .tier {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .tier.free { background: var(--accent-soft); color: var(--accent); }
+    .tier.pro { background: var(--code-bg); color: var(--blue); border: 1px solid var(--border); }
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <nav class="top-nav" aria-label="EnvShield Pro navigation">
+        <a class="brand" href="docs.html">EnvShield Pro — SignalVault Tools</a>
+        <div class="nav-links">
+          <a href="docs.html" class="active">Documentation</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </nav>
+
+      <h1>EnvShield Pro v1.0.0 Documentation</h1>
+      <p class="subtitle">Read-only <code>.env</code> secret masking, real-time Run/Debug console redaction, pre-commit leak blocking, multi-env drift auditing, AI-agent context shielding, and zero-cloud encrypted team onboarding for all JetBrains IDEs.</p>
+
+      <div class="pill-row">
+        <span class="pill green">100% Local JVM • $0 Cloud</span>
+        <span class="pill">IntelliJ Platform 2024.3 – 2026.3.*</span>
+        <span class="pill">Zero File Mutation</span>
+        <span class="pill">Product Code: PENVSHIELDPRO</span>
+      </div>
+
+      <h2>1. Quick Start &amp; Installation</h2>
+      <ol>
+        <li>Open your JetBrains IDE (IntelliJ IDEA, PyCharm, WebStorm, DataGrip, Rider, GoLand, PhpStorm, CLion, or RubyMine).</li>
+        <li>Go to <strong>Settings / Preferences &rarr; Plugins &rarr; Marketplace</strong> and search for <strong>EnvShield Pro</strong>.</li>
+        <li>Click <strong>Install</strong> and open any <code>.env</code>, <code>.env.local</code>, or <code>.env.production</code> file.</li>
+        <li>Secret values automatically fold into read-only masked pills (<code>sk_l••••9f2a</code> or <code>••••••••</code>) without touching a single byte on disk.</li>
+      </ol>
+
+      <h2>2. Keyboard Shortcuts &amp; Controls</h2>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Action</th>
+            <th>macOS</th>
+            <th>Windows / Linux</th>
+            <th>Alternative Trigger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Toggle <code>.env*</code> Secret Masking</td>
+            <td><kbd>Cmd+Alt+Shift+M</kbd></td>
+            <td><kbd>Ctrl+Alt+Shift+M</kbd></td>
+            <td>Click <code>EnvShield: Masked</code> in Status Bar, or <strong>Tools &rarr; EnvShield: Toggle .env Secret Masking</strong></td>
+          </tr>
+          <tr>
+            <td>Open 3-Tab Security Tool Window</td>
+            <td colspan="2">Bottom Tool Window Bar &rarr; <strong>EnvShield Pro</strong></td>
+            <td>Includes Multi-Env Matrix, AI Context Shield &amp; Encrypted Onboarding Pack</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h2>3. Feature Reference (Free vs. Pro)</h2>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Module</th>
+            <th>Tier</th>
+            <th>How It Works</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Read-Only Screen-Share Masking</strong></td>
+            <td><span class="tier free">FREE</span></td>
+            <td>Uses native <code>FoldingBuilderEx</code> (<code>DumbAware</code>) via a non-intrusive <code>MetaLanguage</code>. Never rewrites disk files and never hijacks <code>process.env</code> autocomplete.</td>
+          </tr>
+          <tr>
+            <td><strong>Non-Destructive <code>.env</code> Diagnostics</strong></td>
+            <td><span class="tier free">FREE</span></td>
+            <td>Flags duplicate keys, unclosed quotes, unquoted spaces, invalid POSIX names, and live credentials pasted into <code>.env.example</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Basic <code>.env</code> vs <code>.env.example</code> Diff</strong></td>
+            <td><span class="tier free">FREE</span></td>
+            <td>Highlights missing or undocumented keys inside the Multi-Env Matrix tab.</td>
+          </tr>
+          <tr>
+            <td><strong>Live Run/Debug Console Redactor</strong></td>
+            <td><span class="tier pro">PRO</span></td>
+            <td>O(N) Aho-Corasick automaton indexes live <code>.env*</code> secrets (<code>&ge; 8</code> chars) alongside 70+ verified signatures (AWS, Stripe, OpenAI, Anthropic, GitHub, DB URIs, multi-line PEM blocks) and redacts lines in <code>&lt; 0.5ms/line</code> before rendering.</td>
+          </tr>
+          <tr>
+            <td><strong>Pre-Commit Git Secret Blocker</strong></td>
+            <td><span class="tier pro">PRO</span></td>
+            <td>Scans staged/selected commit files off-EDT inside a cancelable progress task, blocking tracked <code>.env*</code>/<code>.pem</code>/<code>.key</code> files or hardcoded secrets with 1-click symlink-safe <code>.gitignore</code> protection.</td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Env Drift Matrix + Infra Audit</strong></td>
+            <td><span class="tier pro">PRO</span></td>
+            <td>Compares all <code>.env*</code> environments against <code>docker-compose.yml</code> and <code>.github/workflows/*.yml</code>, catching shared production secrets and exporting sanitized <code>.env.example</code> templates.</td>
+          </tr>
+          <tr>
+            <td><strong>AI-Agent Context Shield</strong></td>
+            <td><span class="tier pro">PRO</span></td>
+            <td>Audits and idempotently syncs <code>.aiignore</code> (JetBrains AI / Junie), <code>.claudeignore</code>, <code>.cursorignore</code>, <code>.copilotignore</code>, and <code>.gitignore</code> while explicitly preserving <code>!.env.example</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Encrypted Local Onboarding Pack</strong></td>
+            <td><span class="tier pro">PRO</span></td>
+            <td>Exports and imports encrypted <code>.envshield</code> bundles locally using <code>AES-256-GCM</code> + <code>PBKDF2WithHmacSHA256</code> (600,000 iterations) with overwrite preview and strict path-traversal rejection.</td>
+          </tr>
+        </tbody>
+      </table></div>
+
+      <h2>4. Console Redaction Output Format</h2>
+      <p>When enabled, secrets printed to Run or Debug consoles are replaced before rendering:</p>
+      <pre>INFO  [stripe-client] Initialized Stripe SDK key=[REDACTED:ENV:STRIPE_SECRET_KEY]
+WARN  [db-pool] Reconnecting primary pool url=[REDACTED:POSTGRES_URI_CRED]
+ERROR [s3-uploader] SigV4 auth failed accessKey=[REDACTED:AWS_ACCESS_KEY_ID]</pre>
+
+      <h2>5. Encrypted Onboarding Pack Cryptography Spec</h2>
+      <ul>
+        <li><strong>Cipher:</strong> <code>AES/GCM/NoPadding</code> (256-bit derived key, 128-bit authentication tag, 96-bit <code>SecureRandom</code> IV).</li>
+        <li><strong>Key Derivation:</strong> <code>PBKDF2WithHmacSHA256</code>, <code>600,000</code> iterations, 128-bit <code>SecureRandom</code> salt, minimum 12-character passphrase enforcement.</li>
+        <li><strong>Metadata Privacy:</strong> Outer <code>.envshield</code> envelope exposes zero filenames or secret keys in plaintext; header parameters are authenticated via GCM AAD.</li>
+        <li><strong>Memory &amp; Filesystem Safety:</strong> Derived key bytes are explicitly zeroed in <code>finally</code> blocks; import validates canonical project-root containment and rejects symlinks or path traversal (<code>..</code>).</li>
+      </ul>
+
+      <h2>6. Pricing &amp; Licensing</h2>
+      <ul>
+        <li><strong>Free Core:</strong> $0 forever — no account required.</li>
+        <li><strong>Personal Pro:</strong> $3.90/month or $39.00/year (14-day free trial via JetBrains Marketplace).</li>
+        <li><strong>Organization Pro:</strong> $9.90/seat/month or $99.00/seat/year (annual PO-ready commercial billing via JetBrains Marketplace).</li>
+      </ul>
+
+      <h2>7. Support &amp; Troubleshooting</h2>
+      <p><strong>Masking did not apply to a custom filename?</strong> EnvShield Pro automatically protects standard <code>.env</code>, <code>.env.*</code>, and <code>*.env</code> files while intentionally leaving template files (<code>.env.example</code>, <code>.env.sample</code>, <code>.env.template</code>) unmasked so placeholders remain visible.</p>
+      <p><strong>Need help or enterprise onboarding guidance?</strong> Email <a href="mailto:support@signalvault.dev">support@signalvault.dev</a>.</p>
+
+      <footer>
+        &copy; 2026 SignalVault Tools &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="mailto:support@signalvault.dev">support@signalvault.dev</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
