@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>End-User License Agreement (EULA) | EnvShield Pro for JetBrains IDEs</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --text: #181a1f;
+      --muted: #555b66;
+      --border: #dfe3ea;
+      --accent: #067647;
+      --accent-soft: #e6f5ee;
+      --code-bg: #f1f3f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161a;
+        --surface: #1d2026;
+        --text: #e6e8ec;
+        --muted: #9da4b0;
+        --border: #2f343e;
+        --accent: #57b87c;
+        --accent-soft: #1a2d23;
+        --code-bg: #262a32;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 24px 20px; }
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-left: 18px;
+      font-weight: 500;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 0 0 28px;
+      font-size: 14.5px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p { margin: 0 0 14px; }
+    ul { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      word-break: break-word;
+    }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+    th { background: var(--code-bg); font-weight: 600; }
+    footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <nav class="top-nav" aria-label="EnvShield Pro navigation">
+        <a class="brand" href="docs.html">EnvShield Pro | SignalVault Tools</a>
+        <div class="nav-links">
+          <a href="docs.html">Documentation</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="eula.html" class="active">License (EULA)</a>
+        </div>
+      </nav>
+
+      <h1>End-User License Agreement (EULA)</h1>
+      <div class="meta">Effective Date: December 23, 2026 &middot; Plugin ID: <code>com.signalvault.envshield.pro</code> &middot; Product Code: <code>PENVSHIELDPRO</code> &middot; Vendor: SignalVault Tools</div>
+
+      <div class="callout">
+        <strong>Summary:</strong> By installing, accessing, or using <strong>EnvShield Pro</strong> for JetBrains IntelliJ Platform IDEs, you agree to this End-User License Agreement. EnvShield Pro offers Free Core capabilities alongside optional Paid Pro Commercial Subscriptions (Personal and Organization tiers) billed via JetBrains Marketplace, and executes 100% locally with zero telemetry.
+      </div>
+
+      <h2>1. Agreement &amp; Definitions</h2>
+      <p>This End-User License Agreement ("Agreement" or "EULA") is a legal agreement between you (an individual developer or the legal entity on whose behalf you act, referred to as "Customer" or "You") and <strong>SignalVault Tools</strong> (operated by Shashwat Bindal, referred to as "Licensor" or "We") governing your use of the <strong>EnvShield Pro</strong> software plugin (<code>com.signalvault.envshield.pro</code>), including any updates, documentation, and related assets ("Software").</p>
+      <p>If you download, install, or use the Software on behalf of a company or organization, you represent that you have authority to bind that organization to this Agreement.</p>
+
+      <h2>2. Grant of License</h2>
+      <p>Subject to your compliance with this Agreement and, where applicable, timely payment of subscription fees through JetBrains Marketplace, Licensor grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to install and use the Software in supported JetBrains IntelliJ Platform IDEs according to your license tier:</p>
+      <div class="table-wrap"><table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Distribution &amp; Billing</th>
+            <th>Scope of Licensed Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free Core</strong></td>
+            <td>Free via JetBrains Marketplace</td>
+            <td>Personal and internal commercial software development for core local secret-masking and safety features.</td>
+          </tr>
+          <tr>
+            <td><strong>Pro Personal</strong></td>
+            <td>Paid subscription via JetBrains Marketplace</td>
+            <td>Licensed to a single named individual for personal or work use across machines used exclusively by that individual.</td>
+          </tr>
+          <tr>
+            <td><strong>Pro Organization</strong></td>
+            <td>Paid commercial seats via JetBrains Marketplace</td>
+            <td>Licensed to a legal entity for assignment to authorized employees or contractors up to the number of active seats purchased.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p>Where paid subscriptions or free evaluation trials are offered via JetBrains Marketplace, <strong>JetBrains s.r.o.</strong> acts as Merchant of Record and handles billing, invoicing, renewals, and refunds under the JetBrains Marketplace payment terms. Within the IDE, paid entitlement status is verified locally using the official <code>com.intellij.ui.LicensingFacade</code> API.</p>
+
+      <h2>3. Permitted Use &amp; Restrictions</h2>
+      <p>You may install and operate the Software solely for lawful software development, debugging, security hygiene, and internal team onboarding workflows. You agree that you will <strong>not</strong>:</p>
+      <ul>
+        <li>Copy, modify, translate, adapt, or create derivative works based on the Software, except as expressly permitted by this Agreement.</li>
+        <li>Reverse engineer, decompile, disassemble, or attempt to extract the source code of the Software, except to the limited extent expressly permitted by mandatory applicable law.</li>
+        <li>Bypass, disable, circumvent, or tamper with license verification mechanisms or JetBrains Marketplace entitlement controls.</li>
+        <li>Rent, lease, lend, sell, redistribute, repackage, sublicense, or make the Software available as a standalone hosted or competing product to third parties.</li>
+        <li>Remove, obscure, or alter any copyright, trademark, or proprietary notices included in the Software or its documentation.</li>
+      </ul>
+
+      <h2>4. Intellectual Property &amp; Customer Data Ownership</h2>
+      <p>The Software is licensed, not sold. Licensor retains all right, title, and interest in and to the Software, including all copyrights, trade secrets, trademarks, and other intellectual property rights. All rights not expressly granted to you are reserved by Licensor.</p>
+      <p>You retain 100% ownership and control over your source code, <code>.env</code> files, project configurations, console outputs, and locally encrypted <code>.envshield</code> onboarding packs created using the Software.</p>
+      <p>EnvShield Pro is an independent plugin for the JetBrains IntelliJ Platform. JetBrains, IntelliJ, IntelliJ IDEA, and JetBrains Marketplace are trademarks of JetBrains s.r.o.</p>
+
+      <h2>5. Local-First Zero-Telemetry Privacy</h2>
+      <p>EnvShield Pro is engineered to run 100% locally inside your JetBrains IDE JVM. The Software makes zero outbound telemetry requests and does not transmit your secrets, source code, passphrases, or environment files to SignalVault Tools or third-party servers. For full details on local processing and support email handling, please review our <a href="privacy.html">Privacy Policy</a>.</p>
+
+      <h2>6. Updates, Compatibility &amp; Support</h2>
+      <p>Licensor may release updates, bug fixes, security patches, and IDE compatibility improvements through JetBrains Marketplace. Updates provided to you are governed by this Agreement unless accompanied by a separate written license.</p>
+      <p>While we strive to maintain timely compatibility with current JetBrains IDE releases and respond promptly to support requests, Licensor does not guarantee uninterrupted compatibility with pre-release, Early Access Program (EAP), or deprecated IDE versions. For technical assistance or licensing inquiries, contact <a href="mailto:signalvaulttools@gmail.com">signalvaulttools@gmail.com</a>.</p>
+
+      <h2>7. Term &amp; Termination</h2>
+      <p>This Agreement takes effect when you first download, install, or use the Software and remains in force until terminated. You may terminate this Agreement at any time by uninstalling and permanently deleting all copies of the Software from your devices.</p>
+      <p>Licensor may terminate your license immediately if you materially breach this Agreement. Upon expiration or cancellation of a Paid Pro subscription, Pro-only functionality may cease to operate while any applicable Free Core functionality remains subject to this Agreement. Sections 3, 4, 8, 9, and 10 survive termination.</p>
+
+      <h2>8. Disclaimer of Warranties</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITH ALL FAULTS AND WITHOUT WARRANTY OF ANY KIND. LICENSOR DISCLAIMS ALL EXPRESS, IMPLIED, AND STATUTORY WARRANTIES, INCLUDING WITHOUT LIMITATION IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, AND NON-INFRINGEMENT.</p>
+      <p>EnvShield Pro is a developer productivity and visual-safety aid designed to reduce accidental secret exposure during screen sharing, logging, and Git commits. It does not guarantee absolute security, and you remain solely responsible for safeguarding production credentials, rotating exposed keys, verifying commits before pushing, and maintaining secure backups of your files and encryption passphrases.</p>
+
+      <h2>9. Limitation of Liability</h2>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, CREDENTIALS, GOODWILL, OR BUSINESS INTERRUPTION ARISING OUT OF OR RELATED TO YOUR USE OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.</p>
+      <p>TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, LICENSOR'S TOTAL AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE SOFTWARE SHALL NOT EXCEED THE GREATER OF (A) THE TOTAL LICENSE FEES ACTUALLY PAID BY YOU FOR THE SOFTWARE DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR (B) FIFTY U.S. DOLLARS (USD $50).</p>
+
+      <h2>10. Changes to This Agreement</h2>
+      <p>We may update this Agreement from time to time to reflect changes in the Software, JetBrains Marketplace requirements, or applicable law. The updated Agreement will be posted at this URL with a revised Effective Date. Continued use of the Software after the Effective Date constitutes your acceptance of the updated Agreement.</p>
+
+      <h2>11. Governing Law &amp; Contact Information</h2>
+      <p>This Agreement is governed by and construed in accordance with the laws of India, without regard to its conflict-of-law principles. Nothing in this Agreement limits mandatory consumer protection rights that cannot be waived under the laws of your jurisdiction of residence.</p>
+      <p><strong>Vendor:</strong> SignalVault Tools (Shashwat Bindal)<br />
+      <strong>Support &amp; Licensing Contact:</strong> <a href="mailto:signalvaulttools@gmail.com">signalvaulttools@gmail.com</a><br />
+      <strong>Documentation:</strong> <a href="docs.html">EnvShield Pro Documentation</a><br />
+      <strong>Privacy Policy:</strong> <a href="privacy.html">EnvShield Pro Privacy Policy</a></p>
+
+      <footer>
+        &copy; 2026 SignalVault Tools. EnvShield Pro is an independent plugin for the JetBrains IntelliJ Platform.
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
